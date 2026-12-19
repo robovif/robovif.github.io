@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pour Manner (Tabletop, Process): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="referrer" content="no-referrer">
+<title>Pour Manner · RoboVIF</title>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css?v=v2-20261219">
+<script src="../../site.js?v=v2-20261219" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Guide &amp; Data</a></nav>
+  <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
+</header>
+<main id="main">
+
+<section class="page-head wrap">
+  <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#pour-manner">Pour Manner</a> / <span>Pour Manner</span></div>
+  <div class="tags" style="margin-bottom:10px">
+    <span class="tag process">Process · Sequence &amp; approach manner</span>
+    <span class="tag">Tabletop</span>
+    <span class="tag lite">RoboVIF-Lite</span>
+  </div>
+  <h1>Pour Manner</h1>
+  <p class="lead">Pour tea into 1–5 cups in the instructed sequence and from the instructed spout-approach side while carrying the teapot continuously.</p>
+  
+  <div class="meta-grid">
+    <div><div class="meta-k">Family key</div><div class="meta-v"><code>pour_manner/pour_tea</code></div></div>
+    <div><div class="meta-k">Step budget (20 Hz)</div><div class="meta-v">2,175 controls (108.8 s)</div></div>
+    <div><div class="meta-k">Counterfactual siblings</div><div class="meta-v">K = 3 (blind bound 33.3)</div></div>
+    <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/pour_manner-pour_tea">robovif/pour_manner-pour_tea ↗</a></div></div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="media-heading">
+  <div class="intro">
+    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <p>Held-out environment case (seed 1000, sibling 0): white → green → blue → yellow cups poured across rearranged trays; all three siblings of this case are interactive on the homepage. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+  </div>
+  <div class="player" data-pair="pour-manner" data-label="Pour Manner" data-autoplay="false">
+    <div class="pair">
+      <figure>
+        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/pour_manner-inst-poster.jpg" src="../../media/pour_manner-inst.mp4" aria-label="Pour Manner video instruction"></video>
+      </figure>
+      <figure>
+        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/pour_manner-exec-poster.jpg" src="../../media/pour_manner-exec.mp4" aria-label="Pour Manner scripted execution in test environment"></video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="spec-heading">
+  <p class="eyebrow">Task Specification</p>
+  <h2 id="spec-heading">Rules, transfer &amp; evaluation.</h2>
+  <div class="spec-grid">
+    <div class="spec-block"><h3>Information to infer from video</h3><p>The serving order over 1–5 colored cups and, for each cup, which of three robot-frame sides the teapot spout approaches from (opposite the robot, back, or back corner opposite the robot).</p></div>
+    <div class="spec-block"><h3>Required manipulation behavior</h3><p>Grasp the teapot handle, carry it continuously from cup to cup without setting it down or colliding with cups, tilt to pour each cup in sequence from its instructed side, and return the pot to its mat once finished.</p></div>
+    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Cup positions on the tray are rearranged between the instruction and test environments; cup color establishes identity while approach sides remain anchored to the fixed robot/table reference frame.</p></div>
+    <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>A mission is an ordered list of (cup, approach side) pairs covering 40,695 possible missions. All K=3 siblings of a test case finish with the exact same cups filled, so final visual state cannot distinguish siblings—only trajectory order and approach side can.</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Every instructed cup must receive 5–18 units of tea (of 12 simulated liquid particles) in exact mission order and from the instructed approach side (within 25° of its reference bearing), with at most two spilled units, no pot–cup contact, and no intermediate set-down between cups. Progress is the fraction of cups filled in order with the requested manner. Under the Tabletop scoring protocol, non-critical end-state checks (release, settle, holder/mat return) are logged diagnostically without overriding completed-unit success absent wrong actions or physical invalidity (contact penetration beyond the 20 mm policy-evaluation limit is physics-invalid).</p></div>
+    <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Five directed adjacent (cup, side) → (cup, side) transition pairs are reserved from training (4,045 held-out missions); every held-out mission contains at least one reserved consecutive pair.</p></div>
+  </div>
+  <div class="meta-grid" style="margin-top:26px">
+    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (desired tool state [-1, +1])</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">Native 224 × 224 center crop</div></div>
+    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main, validation (1,787 train / 90 val)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">3.98 GB (LeRobot v3.0)</div></div>
+  </div>
+  <div class="callout"><strong>Protocol note:</strong> CPU numeric kernel pinning (OPENBLAS_CORETYPE=Haswell, AVX-512 disabled) is essential for reproducible pour verdicts; live CPU oracle rendering can exceed 20 minutes per clip.</div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="splits-heading">
+  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <h2 id="splits-heading">Evaluation splits for Pour Manner.</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td><code>0–599</code></td><td class="num">600</td><td>Excludes the five reserved adjacent (cup, side) transitions</td></tr><tr><td><strong>Validation</strong></td><td><code>600–629</code></td><td class="num">30</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>1000–1049</code></td><td class="num">50</td><td>Trained (cup, side) sequences on rearranged trays</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>2000–2049</code></td><td class="num">50</td><td>Withheld combinations of eligible cup/side sequences</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>3000–3049</code></td><td class="num">50</td><td>Contains at least one reserved adjacent (cup, side) pair</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+</section>
+
+<section class="wrap chapter" aria-labelledby="scores-heading">
+  <p class="eyebrow">Paper Benchmark Reference</p>
+  <h2 id="scores-heading">Baseline performance on Pour Manner.</h2>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="sticky-col" rowspan="2">Split</th>
+          <th colspan="2" class="group-th">BC-Aux</th>
+          <th colspan="2" class="group-th">X-VLA</th>
+          <th colspan="2" class="group-th">π<sub>0.5</sub></th>
+          <th class="group-th">ICRT</th>
+          <th colspan="2" class="group-th">VLM agent (zero-shot)</th>
+        </tr>
+        <tr>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sticky-col"><strong>Held-out environment (HE)</strong></td>
+          <td class="num"><span class="sr">0.7</span><span class="pg">(0.9)</span></td><td class="num"><span class="sr">11.3</span><span class="pg">(36.1)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(1.7)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(2.2)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.5)</span></td>
+          <td class="num">—</td><td class="num">—</td>
+        </tr>
+        <tr>
+          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.3)</span></td><td class="num"><span class="sr">15.3</span><span class="pg">(39.5)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(1.8)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.9)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.6)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+        </tr>
+        <tr><td><strong>Unseen combination (UC)</strong></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.7)</span></td><td class="num"><span class="sr">12.7</span><span class="pg">(38.5)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.5)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.6)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.5)</span></td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap chapter no-border" aria-labelledby="run-heading">
+  <p class="eyebrow">Run Locally</p>
+  <h2 id="run-heading">Smoke-test Pour Manner.</h2>
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
+robovif-eval --policy examples.random_policy:RandomPolicy \
+  --families pour_manner/pour_tea --splits heldout_scene \
+  --cases 1 --rollout-seeds 0 --allow-generated \
+  --out results/pour-manner</code></pre></div>
+  <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
+  <nav class="prev-next" aria-label="Family pagination">
+    <a href="../organize-desk-zones/"><small>← Previous family</small><span>Organize Desk Zones</span></a>
+    <a href="../"><small>Catalog</small><span>All 22 families</span></a>
+    <a href="../coloring-basic/" style="text-align:right"><small>Next family →</small><span>Coloring Basic</span></a>
+  </nav>
+</section>
+
+</main>
+<footer class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <div class="foot-links">
+    <a href="../../families/">22 Families</a>
+    <a href="../../benchmark/">Protocol &amp; Results</a>
+    <a href="../../guide/">Guide &amp; Datasets</a>
+    <a href="../../#citation">Citation</a>
+    <a href="https://github.com/robovif/robovif">GitHub ↗</a>
+    <a href="https://huggingface.co/robovif">Hugging Face ↗</a>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+</body>
+</html>

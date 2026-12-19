@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Coloring Basic (Tabletop, Result): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="referrer" content="no-referrer">
+<title>Coloring Basic · RoboVIF</title>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css?v=v2-20261219">
+<script src="../../site.js?v=v2-20261219" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Guide &amp; Data</a></nav>
+  <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
+</header>
+<main id="main">
+
+<section class="page-head wrap">
+  <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#coloring">Coloring</a> / <span>Coloring Basic</span></div>
+  <div class="tags" style="margin-bottom:10px">
+    <span class="tag result">Result · Region–shade assignment</span>
+    <span class="tag">Tabletop</span>
+    
+  </div>
+  <h1>Coloring Basic</h1>
+  <p class="lead">Pick close-shade markers from open cups to fill 1–2 target regions of a printed line drawing while keeping non-target regions blank.</p>
+  <div class="variant-switch" aria-label="Families in Coloring"><a href="../coloring-basic/" aria-current="page">Coloring Basic</a><a href="../coloring-advanced/">Coloring Advanced</a></div>
+  <div class="meta-grid">
+    <div><div class="meta-k">Family key</div><div class="meta-v"><code>coloring/basic</code></div></div>
+    <div><div class="meta-k">Step budget (20 Hz)</div><div class="meta-v">864 controls (43.2 s)</div></div>
+    <div><div class="meta-k">Counterfactual siblings</div><div class="meta-v">K = 3 (blind bound 33.3)</div></div>
+    <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/coloring-basic">robovif/coloring-basic ↗</a></div></div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="media-heading">
+  <div class="intro">
+    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <p>Held-out environment case (seed 11000): one-to-two region assignment transferred across rearranged marker slots. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+  </div>
+  <div class="player" data-pair="coloring-basic" data-label="Coloring Basic" data-autoplay="false">
+    <div class="pair">
+      <figure>
+        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 1.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/coloring_basic-inst-poster.jpg" src="../../media/coloring_basic-inst.mp4" aria-label="Coloring Basic video instruction"></video>
+      </figure>
+      <figure>
+        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 1.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/coloring_basic-exec-poster.jpg" src="../../media/coloring_basic-exec.mp4" aria-label="Coloring Basic scripted execution in test environment"></video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="spec-heading">
+  <p class="eyebrow">Task Specification</p>
+  <h2 id="spec-heading">Rules, transfer &amp; evaluation.</h2>
+  <div class="spec-grid">
+    <div class="spec-block"><h3>Information to infer from video</h3><p>Which 1–2 regions of a line drawing are filled and which specific close-shade marker from an 8-marker rack paints each region.</p></div>
+    <div class="spec-block"><h3>Required manipulation behavior</h3><p>Grasp the matching marker from its cup, touch the target region with the nib (filling the whole region), and return markers off the page.</p></div>
+    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Marker slot order in the eight-cup rack and board/holder poses change between instruction and test environments, while both environments share the same palette family of subtle shades.</p></div>
+    <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>A mission assigns 1–2 (region, shade) pairs on a printed illustration; the final contact on a region sets its shade. Sibling missions specify mutually exclusive region–shade assignments on the same drawing.</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Every named region matches its instructed shade in simulator state and every unnamed region stays blank. Progress is the fraction of instructed regions painted with the exact requested shade. Under the Tabletop scoring protocol, non-critical end-state checks (release, settle, holder/mat return) are logged diagnostically without overriding completed-unit success absent wrong actions or physical invalidity (contact penetration beyond the 20 mm policy-evaluation limit is physics-invalid).</p></div>
+    <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>One exact shade per color family is reserved for each (picture, region) pair; training excludes every reserved (picture, region, shade) triple, whereas each held-out mission includes exactly one.</p></div>
+  </div>
+  <div class="meta-grid" style="margin-top:26px">
+    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (desired tool state [-1, +1])</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">Native 224 × 224 center crop</div></div>
+    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main, validation (1,786 train / 89 val)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">1.52 GB (LeRobot v3.0)</div></div>
+  </div>
+  
+</section>
+
+<section class="wrap chapter" aria-labelledby="splits-heading">
+  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <h2 id="splits-heading">Evaluation splits for Coloring Basic.</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td><code>0–599</code></td><td class="num">600</td><td>Excludes reserved (picture, region, shade) triples</td></tr><tr><td><strong>Validation</strong></td><td><code>600–629</code></td><td class="num">30</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>11000–11049</code></td><td class="num">50</td><td>Trained region–shade assignments with rearranged marker cups</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>13000–13049</code></td><td class="num">50</td><td>Withheld combinations of eligible region–shade assignments</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>12000–12049</code></td><td class="num">50</td><td>Contains exactly one reserved (picture, region, shade) triple</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+</section>
+
+<section class="wrap chapter" aria-labelledby="scores-heading">
+  <p class="eyebrow">Paper Benchmark Reference</p>
+  <h2 id="scores-heading">Baseline performance on Coloring Basic.</h2>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="sticky-col" rowspan="2">Split</th>
+          <th colspan="2" class="group-th">BC-Aux</th>
+          <th colspan="2" class="group-th">X-VLA</th>
+          <th colspan="2" class="group-th">π<sub>0.5</sub></th>
+          <th class="group-th">ICRT</th>
+          <th colspan="2" class="group-th">VLM agent (zero-shot)</th>
+        </tr>
+        <tr>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sticky-col"><strong>Held-out environment (HE)</strong></td>
+          <td class="num"><span class="sr">8.7</span><span class="pg">(12.8)</span></td><td class="num"><span class="sr">4.7</span><span class="pg">(9.0)</span></td>
+          <td class="num"><span class="sr">2.0</span><span class="pg">(3.4)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.0)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.4)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.2)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num">—</td><td class="num">—</td>
+        </tr>
+        <tr>
+          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="num"><span class="sr">4.0</span><span class="pg">(9.7)</span></td><td class="num"><span class="sr">5.3</span><span class="pg">(8.7)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(1.7)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.7)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(1.2)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.8)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num"><span class="sr">30.0</span><span class="pg">(40.0)</span></td><td class="num"><span class="sr">30.0</span><span class="pg">(45.0)</span></td>
+        </tr>
+        <tr><td><strong>Unseen combination (UC)</strong></td><td class="num"><span class="sr">0.0</span><span class="pg">(6.7)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(7.7)</span></td><td class="num"><span class="sr">0.7</span><span class="pg">(2.7)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.4)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap chapter no-border" aria-labelledby="run-heading">
+  <p class="eyebrow">Run Locally</p>
+  <h2 id="run-heading">Smoke-test Coloring Basic.</h2>
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
+robovif-eval --policy examples.random_policy:RandomPolicy \
+  --families coloring/basic --splits heldout_scene \
+  --cases 1 --rollout-seeds 0 --allow-generated \
+  --out results/coloring-basic</code></pre></div>
+  <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
+  <nav class="prev-next" aria-label="Family pagination">
+    <a href="../pour-manner/"><small>← Previous family</small><span>Pour Manner</span></a>
+    <a href="../"><small>Catalog</small><span>All 22 families</span></a>
+    <a href="../coloring-advanced/" style="text-align:right"><small>Next family →</small><span>Coloring Advanced</span></a>
+  </nav>
+</section>
+
+</main>
+<footer class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <div class="foot-links">
+    <a href="../../families/">22 Families</a>
+    <a href="../../benchmark/">Protocol &amp; Results</a>
+    <a href="../../guide/">Guide &amp; Datasets</a>
+    <a href="../../#citation">Citation</a>
+    <a href="https://github.com/robovif/robovif">GitHub ↗</a>
+    <a href="https://huggingface.co/robovif">Hugging Face ↗</a>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+</body>
+</html>

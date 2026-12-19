@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Block Build Bridge (Tabletop, Result): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="referrer" content="no-referrer">
+<title>Block Build Bridge · RoboVIF</title>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css?v=v2-20261219">
+<script src="../../site.js?v=v2-20261219" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Guide &amp; Data</a></nav>
+  <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
+</header>
+<main id="main">
+
+<section class="page-head wrap">
+  <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#block-build">Block Build</a> / <span>Block Build Bridge</span></div>
+  <div class="tags" style="margin-bottom:10px">
+    <span class="tag result">Result · Structural assembly</span>
+    <span class="tag">Tabletop</span>
+    
+  </div>
+  <h1>Block Build Bridge</h1>
+  <p class="lead">Construct a multi-span block bridge matching instructed opening count (1–3), pier height (1–3 cubes), and beam color order.</p>
+  <div class="variant-switch" aria-label="Families in Block Build"><a href="../block-build-bridge/" aria-current="page">Block Build Bridge</a><a href="../block-build-castle/">Block Build Castle</a></div>
+  <div class="meta-grid">
+    <div><div class="meta-k">Family key</div><div class="meta-v"><code>block_build/bridge</code></div></div>
+    <div><div class="meta-k">Step budget (20 Hz)</div><div class="meta-v">4,255 controls (212.8 s)</div></div>
+    <div><div class="meta-k">Counterfactual siblings</div><div class="meta-v">K = 3 (blind bound 33.3)</div></div>
+    <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/block_build-bridge">robovif/block_build-bridge ↗</a></div></div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="media-heading">
+  <div class="intro">
+    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <p>Held-out environment case (seed 20000): two-opening, two-cube-pier bridge with slate blue then rust beams read from the reference house. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+  </div>
+  <div class="player" data-pair="block-build-bridge" data-label="Block Build Bridge" data-autoplay="false">
+    <div class="pair">
+      <figure>
+        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 3×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/block_bridge-inst-poster.jpg" src="../../media/block_bridge-inst.mp4" aria-label="Block Build Bridge video instruction"></video>
+      </figure>
+      <figure>
+        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 3×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/block_bridge-exec-poster.jpg" src="../../media/block_bridge-exec.mp4" aria-label="Block Build Bridge scripted execution in test environment"></video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="spec-heading">
+  <p class="eyebrow">Task Specification</p>
+  <h2 id="spec-heading">Rules, transfer &amp; evaluation.</h2>
+  <div class="spec-grid">
+    <div class="spec-block"><h3>Information to infer from video</h3><p>The number of bridge openings (1–3), uniform pier height (1–3 cubes), and ordered sequence of colored beams read outward from the reference house landmark.</p></div>
+    <div class="spec-block"><h3>Required manipulation behavior</h3><p>Stack support piers and lay colored beams across the building mat so every beam is stably supported at both ends, leaving unused blocks in the supply zone.</p></div>
+    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>The building mat and loose block supply translate between environments without rotating; the reference house fixes the reading direction of the beam color sequence.</p></div>
+    <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>A mission specifies (openings, pier height, ordered beam colors). K=3 siblings share the supply and mat while requiring mutually exclusive bridge designs.</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>The instructed bridge stands stably on the mat with every beam dual-supported and unused pieces apart in the supply area. Progress is the fraction of bridge pieces correctly placed and supported. Under the Tabletop scoring protocol, non-critical end-state checks (release, settle, holder/mat return) are logged diagnostically without overriding completed-unit success absent wrong actions or physical invalidity (contact penetration beyond the 20 mm policy-evaluation limit is physics-invalid).</p></div>
+    <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Five directed adjacent beam-color pairs (read away from the reference house) are excluded from training. Because all 345 training-eligible missions appear in training, this family has no unseen-combination split.</p></div>
+  </div>
+  <div class="meta-grid" style="margin-top:26px">
+    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (desired tool state, continuous opening)</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">Native 224 × 224 center crop</div></div>
+    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main, validation (1,793 train / 90 val)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">7.10 GB (LeRobot v3.0)</div></div>
+  </div>
+  <div class="callout"><strong>Protocol note:</strong> Uses a tiny C11 box-box penetration library compiled via gcc on first use to backport MuJoCo 3.4.0 contact-distance fixes into MuJoCo 3.3.2.</div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="splits-heading">
+  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <h2 id="splits-heading">Evaluation splits for Block Build Bridge.</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td><code>10000–10599</code></td><td class="num">600</td><td>Covers all 345 training-eligible bridge designs</td></tr><tr><td><strong>Validation</strong></td><td><code>10600–10629</code></td><td class="num">30</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>20000–20049</code></td><td class="num">50</td><td>Trained bridge specifications with shifted mat and supply</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>None</code></td><td class="num">—</td><td>All eligible designs occur in training</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>30000–30049</code></td><td class="num">50</td><td>Contains a reserved directed adjacent beam-color pair</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+</section>
+
+<section class="wrap chapter" aria-labelledby="scores-heading">
+  <p class="eyebrow">Paper Benchmark Reference</p>
+  <h2 id="scores-heading">Baseline performance on Block Build Bridge.</h2>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="sticky-col" rowspan="2">Split</th>
+          <th colspan="2" class="group-th">BC-Aux</th>
+          <th colspan="2" class="group-th">X-VLA</th>
+          <th colspan="2" class="group-th">π<sub>0.5</sub></th>
+          <th class="group-th">ICRT</th>
+          <th colspan="2" class="group-th">VLM agent (zero-shot)</th>
+        </tr>
+        <tr>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sticky-col"><strong>Held-out environment (HE)</strong></td>
+          <td class="num"><span class="sr">2.7</span><span class="pg">(23.4)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(24.3)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(24.7)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(29.4)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.4)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(6.4)</span></td>
+          <td class="num">—</td><td class="num">—</td>
+        </tr>
+        <tr>
+          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(23.1)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(19.6)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(26.1)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(28.1)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.1)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.2)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(7.9)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(26.5)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(18.7)</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap chapter no-border" aria-labelledby="run-heading">
+  <p class="eyebrow">Run Locally</p>
+  <h2 id="run-heading">Smoke-test Block Build Bridge.</h2>
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
+robovif-eval --policy examples.random_policy:RandomPolicy \
+  --families block_build/bridge --splits heldout_scene \
+  --cases 1 --rollout-seeds 0 --allow-generated \
+  --out results/block-build-bridge</code></pre></div>
+  <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
+  <nav class="prev-next" aria-label="Family pagination">
+    <a href="../coloring-advanced/"><small>← Previous family</small><span>Coloring Advanced</span></a>
+    <a href="../"><small>Catalog</small><span>All 22 families</span></a>
+    <a href="../block-build-castle/" style="text-align:right"><small>Next family →</small><span>Block Build Castle</span></a>
+  </nav>
+</section>
+
+</main>
+<footer class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <div class="foot-links">
+    <a href="../../families/">22 Families</a>
+    <a href="../../benchmark/">Protocol &amp; Results</a>
+    <a href="../../guide/">Guide &amp; Datasets</a>
+    <a href="../../#citation">Citation</a>
+    <a href="https://github.com/robovif/robovif">GitHub ↗</a>
+    <a href="https://huggingface.co/robovif">Hugging Face ↗</a>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+</body>
+</html>

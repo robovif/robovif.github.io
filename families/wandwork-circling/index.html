@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Wandwork Circling (Tabletop, Process): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="referrer" content="no-referrer">
+<title>Wandwork Circling · RoboVIF</title>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css?v=v2-20261219">
+<script src="../../site.js?v=v2-20261219" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Guide &amp; Data</a></nav>
+  <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
+</header>
+<main id="main">
+
+<section class="page-head wrap">
+  <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#wandwork">Wandwork</a> / <span>Wandwork Circling</span></div>
+  <div class="tags" style="margin-bottom:10px">
+    <span class="tag process">Process · Unknown dynamics (signed loops)</span>
+    <span class="tag">Tabletop</span>
+    
+  </div>
+  <h1>Wandwork Circling</h1>
+  <p class="lead">Circle up to four target rune stones in sequence with the instructed turn count (1 or 2) and direction (CW or CCW), then re-dock the wand.</p>
+  <div class="variant-switch" aria-label="Families in Wandwork"><a href="../wandwork-route/">Wandwork Route</a><a href="../wandwork-circling/" aria-current="page">Wandwork Circling</a></div>
+  <div class="meta-grid">
+    <div><div class="meta-k">Family key</div><div class="meta-v"><code>wandwork/circling</code></div></div>
+    <div><div class="meta-k">Step budget (20 Hz)</div><div class="meta-v">2,711 controls (135.6 s)</div></div>
+    <div><div class="meta-k">Counterfactual siblings</div><div class="meta-v">K = 3 (blind bound 33.3)</div></div>
+    <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/wandwork-circling">robovif/wandwork-circling ↗</a></div></div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="media-heading">
+  <div class="intro">
+    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <p>Ordered circling sequence (seed 10000): the wand executes signed local turns around rearranged rune stones while the fading trail leaves turn counts unreadable from the last frame. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+  </div>
+  <div class="player" data-pair="wandwork-circling" data-label="Wandwork Circling" data-autoplay="false">
+    <div class="pair">
+      <figure>
+        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 2.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/wand_circling-inst-poster.jpg" src="../../media/wand_circling-inst.mp4" aria-label="Wandwork Circling video instruction"></video>
+      </figure>
+      <figure>
+        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 2.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/wand_circling-exec-poster.jpg" src="../../media/wand_circling-exec.mp4" aria-label="Wandwork Circling scripted execution in test environment"></video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="spec-heading">
+  <p class="eyebrow">Task Specification</p>
+  <h2 id="spec-heading">Rules, transfer &amp; evaluation.</h2>
+  <div class="spec-grid">
+    <div class="spec-block"><h3>Information to infer from video</h3><p>Which rune stones are circled, their execution order, and each stone&#x27;s signed turn count (1 or 2 full turns, clockwise or counterclockwise).</p></div>
+    <div class="spec-block"><h3>Required manipulation behavior</h3><p>Lift the wand from its holder, maintain board contact and continuous grip while executing local 360° loops within 75 mm of each target stone without touching stone collars, and return the wand to its holder.</p></div>
+    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Rune stones are scattered at new 2D coordinates (≥150 mm apart) between instruction and test boards. Rune identity links the two boards; stones illuminate upon completing their final required turn, but fading trails conceal order, turn count, and direction at rollout end.</p></div>
+    <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>An ordered sequence of up to four (rune, direction, count) subtasks. Standard evaluation uses K=3 mutually exclusive siblings; the paper&#x27;s multimodal video+language experiment pairs 2 motion videos × 2 stone-order sentences for K=4 siblings.</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Signed angular accumulation within each target stone&#x27;s 75 mm disk must match required turn count and direction, completed in exact mission order with zero full turns around non-targets, zero collar contacts, no mid-air drop (≥100 ms), and wand re-seated. Progress is the fraction of targets completed in order. Under the Tabletop scoring protocol, non-critical end-state checks (release, settle, holder return) are logged diagnostically without overriding completed-unit success absent wrong actions or physical invalidity; dropping the wand mid-air remains a process failure, and contact penetration beyond the 20 mm policy-evaluation limit is physics-invalid.</p></div>
+    <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Runes r6 and r7 plus six directed consecutive action pairs (1 CCW turn on r_i immediately followed by 1 CW turn on r_(i+1 mod 6)) are excluded from training; every held-out mission includes at least one.</p></div>
+  </div>
+  <div class="meta-grid" style="margin-top:26px">
+    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (desired tool state [-1, +1])</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">640 × 512 full frame resized to 224 × 224 (PIL BOX)</div></div>
+    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main, validation (1,650 train / 85 val)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">5.19 GB (LeRobot v3.0)</div></div>
+  </div>
+  
+</section>
+
+<section class="wrap chapter" aria-labelledby="splits-heading">
+  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <h2 id="splits-heading">Evaluation splits for Wandwork Circling.</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td><code>10000–10599</code></td><td class="num">600</td><td>Excludes glyphs r6, r7 and six directed CCW→CW action pairs</td></tr><tr><td><strong>Validation</strong></td><td><code>10600–10629</code></td><td class="num">30</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>20000–20049</code></td><td class="num">50</td><td>Trained circling sequences on rearranged stone layouts</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>30000–30049</code></td><td class="num">50</td><td>150 withheld combinations of training-eligible circling actions</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>40000–40049</code></td><td class="num">50</td><td>Contains an unseen glyph (r6/r7) or a reserved consecutive pair</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+</section>
+
+<section class="wrap chapter" aria-labelledby="scores-heading">
+  <p class="eyebrow">Paper Benchmark Reference</p>
+  <h2 id="scores-heading">Baseline performance on Wandwork Circling.</h2>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="sticky-col" rowspan="2">Split</th>
+          <th colspan="2" class="group-th">BC-Aux</th>
+          <th colspan="2" class="group-th">X-VLA</th>
+          <th colspan="2" class="group-th">π<sub>0.5</sub></th>
+          <th class="group-th">ICRT</th>
+          <th colspan="2" class="group-th">VLM agent (zero-shot)</th>
+        </tr>
+        <tr>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sticky-col"><strong>Held-out environment (HE)</strong></td>
+          <td class="num"><span class="sr">24.1</span><span class="pg">(58.7)</span></td><td class="num"><span class="sr">0.7</span><span class="pg">(9.7)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(6.7)</span></td><td class="num"><span class="sr">0.7</span><span class="pg">(9.8)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num">—</td><td class="num">—</td>
+        </tr>
+        <tr>
+          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="num"><span class="sr">3.4</span><span class="pg">(30.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(5.4)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(6.7)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(7.3)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.4)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(2.5)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(4.0)</span></td>
+        </tr>
+        <tr><td><strong>Unseen combination (UC)</strong></td><td class="num"><span class="sr">7.6</span><span class="pg">(41.5)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(6.8)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(7.2)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(6.3)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap chapter no-border" aria-labelledby="run-heading">
+  <p class="eyebrow">Run Locally</p>
+  <h2 id="run-heading">Smoke-test Wandwork Circling.</h2>
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
+robovif-eval --policy examples.random_policy:RandomPolicy \
+  --families wandwork/circling --splits heldout_scene \
+  --cases 1 --rollout-seeds 0 --allow-generated \
+  --out results/wandwork-circling</code></pre></div>
+  <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
+  <nav class="prev-next" aria-label="Family pagination">
+    <a href="../wandwork-route/"><small>← Previous family</small><span>Wandwork Route</span></a>
+    <a href="../"><small>Catalog</small><span>All 22 families</span></a>
+    <a href="../jump-start-basic/" style="text-align:right"><small>Next family →</small><span>Jump Start Basic</span></a>
+  </nav>
+</section>
+
+</main>
+<footer class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <div class="foot-links">
+    <a href="../../families/">22 Families</a>
+    <a href="../../benchmark/">Protocol &amp; Results</a>
+    <a href="../../guide/">Guide &amp; Datasets</a>
+    <a href="../../#citation">Citation</a>
+    <a href="https://github.com/robovif/robovif">GitHub ↗</a>
+    <a href="https://huggingface.co/robovif">Hugging Face ↗</a>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+</body>
+</html>

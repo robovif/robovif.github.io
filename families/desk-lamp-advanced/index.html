@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Desk Lamp Advanced (Furniture, Result): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="referrer" content="no-referrer">
+<title>Desk Lamp Advanced · RoboVIF</title>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css?v=v2-20261219">
+<script src="../../site.js?v=v2-20261219" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Guide &amp; Data</a></nav>
+  <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
+</header>
+<main id="main">
+
+<section class="page-head wrap">
+  <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#desk-lamp">Desk Lamp</a> / <span>Desk Lamp Advanced</span></div>
+  <div class="tags" style="margin-bottom:10px">
+    <span class="tag result">Result · Continuous 5-hinge pose</span>
+    <span class="tag">Furniture</span>
+    
+  </div>
+  <h1>Desk Lamp Advanced</h1>
+  <p class="lead">Adjust a full 5-hinge desk lamp (including base yaw and lateral head motion) with a pointer ball to a 3D head height and beam aim.</p>
+  <div class="variant-switch" aria-label="Families in Desk Lamp"><a href="../desk-lamp-basic/">Desk Lamp Basic</a><a href="../desk-lamp-advanced/" aria-current="page">Desk Lamp Advanced</a></div>
+  <div class="meta-grid">
+    <div><div class="meta-k">Family key</div><div class="meta-v"><code>desk_lamp/advanced</code></div></div>
+    <div><div class="meta-k">Step budget (20 Hz)</div><div class="meta-v">1,344 controls (67.2 s)</div></div>
+    <div><div class="meta-k">Counterfactual siblings</div><div class="meta-v">K = 3 (blind bound 33.3)</div></div>
+    <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/desk_lamp-advanced">robovif/desk_lamp-advanced ↗</a></div></div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="media-heading">
+  <div class="intro">
+    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <p>5-hinge desk lamp case (seed 10502): staged arm reconfiguration and head aiming across distinct visual finish schemes. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+  </div>
+  <div class="player" data-pair="desk-lamp-advanced" data-label="Desk Lamp Advanced" data-autoplay="false">
+    <div class="pair">
+      <figure>
+        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 1.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/lamp_hard-inst-poster.jpg" src="../../media/lamp_hard-inst.mp4" aria-label="Desk Lamp Advanced video instruction"></video>
+      </figure>
+      <figure>
+        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 1.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/lamp_hard-exec-poster.jpg" src="../../media/lamp_hard-exec.mp4" aria-label="Desk Lamp Advanced scripted execution in test environment"></video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="spec-heading">
+  <p class="eyebrow">Task Specification</p>
+  <h2 id="spec-heading">Rules, transfer &amp; evaluation.</h2>
+  <div class="spec-grid">
+    <div class="spec-block"><h3>Information to infer from video</h3><p>Target head height and 3D beam azimuth/elevation, along with the multi-stage nudging sequence over all five friction joints.</p></div>
+    <div class="spec-block"><h3>Required manipulation behavior</h3><p>Reconfigure base yaw, arm links, and shade orientation via pointer contacts until settled head pose meets the 30 mm / 15° criterion.</p></div>
+    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Instruction and test environments share the 5-hinge mechanism and initial pose while swapping room/lamp finishes; advanced cases also vary the lamp&#x27;s initial pose across test cases.</p></div>
+    <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>Continuous 3D head height and beam direction. K=3 siblings are separated beyond 2× tolerance so no rollout can fulfill two siblings simultaneously.</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Settled head height within 30 mm and 3D beam angle within 15° of target (joint redundancy allowed). Progress is the evaluator&#x27;s continuous proximity score. Unlike the three kinematic Furniture groups, Desk Lamp runs MuJoCo contact dynamics (<code>mj_step</code>) under the 20 mm policy-evaluation contact guard and requires the settled head pose to lie within tolerance.</p></div>
+    <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Full-mechanism held-out missions reserve head heights in [975, 1025] mm (all beam directions) with a 35 mm guard band excluding training goals from [940, 1060] mm, paired with new initial poses.</p></div>
+  </div>
+  <div class="meta-grid" style="margin-top:26px">
+    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Contact pointer ball (measured_delta integration; rotation and tool channel inert; arm_qpos = 0)</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">640 × 512 full frame resized to 224 × 224 (cv2.INTER_AREA)</div></div>
+    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main only (1,800 train / Online sim val)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">2.57 GB (LeRobot v3.0)</div></div>
+  </div>
+  <div class="callout"><strong>Protocol note:</strong> In paper benchmarking, 13 Desk Lamp Advanced HE seeds were refused on X-VLA/ICRT generation runs (111 scored rollouts vs. 150 for BC-Aux).</div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="splits-heading">
+  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <h2 id="splits-heading">Evaluation splits for Desk Lamp Advanced.</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td><code>600 recorded seeds from 10000</code></td><td class="num">600</td><td>Heights &gt;35 mm outside [975, 1025] mm</td></tr><tr><td><strong>Validation</strong></td><td><code>10600–10629</code></td><td class="num">30</td><td>Online simulation validation</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>11000–11049</code></td><td class="num">50</td><td>Training goals and start poses under reserved finishes</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>None</code></td><td class="num">—</td><td>Not applicable</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>12000–12049</code></td><td class="num">50</td><td>Reserved [975, 1025] mm head-height band with new initial poses</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+</section>
+
+<section class="wrap chapter" aria-labelledby="scores-heading">
+  <p class="eyebrow">Paper Benchmark Reference</p>
+  <h2 id="scores-heading">Baseline performance on Desk Lamp Advanced.</h2>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="sticky-col" rowspan="2">Split</th>
+          <th colspan="2" class="group-th">BC-Aux</th>
+          <th colspan="2" class="group-th">X-VLA</th>
+          <th colspan="2" class="group-th">π<sub>0.5</sub></th>
+          <th class="group-th">ICRT</th>
+          <th colspan="2" class="group-th">VLM agent (zero-shot)</th>
+        </tr>
+        <tr>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sticky-col"><strong>Held-out environment (HE)</strong></td>
+          <td class="num"><span class="sr">17.3</span><span class="pg">(32.0)</span></td><td class="num"><span class="sr">5.8</span><span class="pg">(20.8)</span></td>
+          <td class="num"><span class="sr">6.3</span><span class="pg">(19.3)</span></td><td class="num"><span class="sr">3.6</span><span class="pg">(10.2)</span></td>
+          <td class="num"><span class="sr">8.3</span><span class="pg">(12.1)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(2.9)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(10.7)</span></td>
+          <td class="num">—</td><td class="num">—</td>
+        </tr>
+        <tr>
+          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="num"><span class="sr">1.1</span><span class="pg">(17.3)</span></td><td class="num"><span class="sr">0.7</span><span class="pg">(14.3)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(10.7)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(7.2)</span></td>
+          <td class="num"><span class="sr">3.3</span><span class="pg">(13.3)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.8)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(16.1)</span></td>
+          <td class="num"><span class="sr">10.0</span><span class="pg">(21.7)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(9.9)</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap chapter no-border" aria-labelledby="run-heading">
+  <p class="eyebrow">Run Locally</p>
+  <h2 id="run-heading">Smoke-test Desk Lamp Advanced.</h2>
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
+robovif-eval --policy examples.random_policy:RandomPolicy \
+  --families desk_lamp/advanced --splits heldout_scene \
+  --cases 1 --rollout-seeds 0 --allow-generated \
+  --out results/desk-lamp-advanced</code></pre></div>
+  <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
+  <nav class="prev-next" aria-label="Family pagination">
+    <a href="../desk-lamp-basic/"><small>← Previous family</small><span>Desk Lamp Basic</span></a>
+    <a href="../"><small>Catalog</small><span>All 22 families</span></a>
+    <a href="../paper-cut-basic/" style="text-align:right"><small>Next family →</small><span>Paper Cut Basic</span></a>
+  </nav>
+</section>
+
+</main>
+<footer class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <div class="foot-links">
+    <a href="../../families/">22 Families</a>
+    <a href="../../benchmark/">Protocol &amp; Results</a>
+    <a href="../../guide/">Guide &amp; Datasets</a>
+    <a href="../../#citation">Citation</a>
+    <a href="https://github.com/robovif/robovif">GitHub ↗</a>
+    <a href="https://huggingface.co/robovif">Hugging Face ↗</a>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+</body>
+</html>

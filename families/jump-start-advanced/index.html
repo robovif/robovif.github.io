@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jump Start Advanced (Tabletop, Process): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="referrer" content="no-referrer">
+<title>Jump Start Advanced · RoboVIF</title>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css?v=v2-20261219">
+<script src="../../site.js?v=v2-20261219" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Guide &amp; Data</a></nav>
+  <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
+</header>
+<main id="main">
+
+<section class="page-head wrap">
+  <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#jump-start">Jump Start</a> / <span>Jump Start Advanced</span></div>
+  <div class="tags" style="margin-bottom:10px">
+    <span class="tag process">Process · Sequence</span>
+    <span class="tag">Tabletop</span>
+    
+  </div>
+  <h1>Jump Start Advanced</h1>
+  <p class="lead">Connect four spring-jaw jumper clamps in sequence between flat and donor cars amidst a third unused distractor car.</p>
+  <div class="variant-switch" aria-label="Families in Jump Start"><a href="../jump-start-basic/">Jump Start Basic</a><a href="../jump-start-advanced/" aria-current="page">Jump Start Advanced</a></div>
+  <div class="meta-grid">
+    <div><div class="meta-k">Family key</div><div class="meta-v"><code>jump_start/advanced</code></div></div>
+    <div><div class="meta-k">Step budget (20 Hz)</div><div class="meta-v">2,733 controls (136.7 s)</div></div>
+    <div><div class="meta-k">Counterfactual siblings</div><div class="meta-v">K = 3 (blind bound 33.3)</div></div>
+    <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/jump_start-advanced">robovif/jump_start-advanced ↗</a></div></div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="media-heading">
+  <div class="intro">
+    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <p>Three-car case (seed 10000): ochre car jump-started by blue donor while plum remains unused across rearranged parking positions. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+  </div>
+  <div class="player" data-pair="jump-start-advanced" data-label="Jump Start Advanced" data-autoplay="false">
+    <div class="pair">
+      <figure>
+        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 2.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/jump_start-inst-poster.jpg" src="../../media/jump_start-inst.mp4" aria-label="Jump Start Advanced video instruction"></video>
+      </figure>
+      <figure>
+        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 2.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/jump_start-exec-poster.jpg" src="../../media/jump_start-exec.mp4" aria-label="Jump Start Advanced scripted execution in test environment"></video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="spec-heading">
+  <p class="eyebrow">Task Specification</p>
+  <h2 id="spec-heading">Rules, transfer &amp; evaluation.</h2>
+  <div class="spec-grid">
+    <div class="spec-block"><h3>Information to infer from video</h3><p>Which two of three colored cars serve as flat and donor, and which car remains unused, read from the four-clamp connection sequence.</p></div>
+    <div class="spec-block"><h3>Required manipulation behavior</h3><p>Execute the four-step clamp sequence (red flat+ → red donor+ → black donor− → black flat−) without contacting wrong terminals or the unused car.</p></div>
+    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Parking templates and car positions change between instruction and test environments while car body colors preserve flat, donor, and distractor identities.</p></div>
+    <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>An ordered pair (flat, donor) chosen from three parked cars, yielding K=3 mutually exclusive siblings per test case (blind bound 33.3).</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Identical 2 ms contact evaluator to Jump Start Basic: exact four-clamp order, zero wrong-post touches, no ≥100 ms removal. Progress is the fraction of clamps placed correctly in order before the first error. Under the Tabletop scoring protocol, non-critical end-state checks (release, settle, holder/mat return) are logged diagnostically without overriding completed-unit success absent wrong actions or physical invalidity (contact penetration beyond the 20 mm policy-evaluation limit is physics-invalid).</p></div>
+    <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Training three-car palettes contain none of the three reserved pairs among blue, rust, and sage; held-out missions use the blue–rust–sage palette. Held-out environments use two reserved parking templates.</p></div>
+  </div>
+  <div class="meta-grid" style="margin-top:26px">
+    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (desired tool state [-1, +1])</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">640 × 512 full frame resized to 224 × 224 (cv2.INTER_AREA)</div></div>
+    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main, validation (1,792 train / 90 val)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">5.91 GB (LeRobot v3.0)</div></div>
+  </div>
+  <div class="callout"><strong>Protocol note:</strong> Both held-out splits publish 100 seeds (50 spares); standard full evaluation uses the first 50 cases.</div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="splits-heading">
+  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <h2 id="splits-heading">Evaluation splits for Jump Start Advanced.</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td><code>10000–10599</code></td><td class="num">600</td><td>3 siblings per environment; excludes reserved color pairs</td></tr><tr><td><strong>Validation</strong></td><td><code>10900–10929</code></td><td class="num">30</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>20000–20099</code></td><td class="num">100</td><td>First 50 cases used in full eval; held-out parking templates</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>None</code></td><td class="num">—</td><td>Not applicable</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>30000–30099</code></td><td class="num">100</td><td>First 50 cases used in full eval; blue–rust–sage palette</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+</section>
+
+<section class="wrap chapter" aria-labelledby="scores-heading">
+  <p class="eyebrow">Paper Benchmark Reference</p>
+  <h2 id="scores-heading">Baseline performance on Jump Start Advanced.</h2>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="sticky-col" rowspan="2">Split</th>
+          <th colspan="2" class="group-th">BC-Aux</th>
+          <th colspan="2" class="group-th">X-VLA</th>
+          <th colspan="2" class="group-th">π<sub>0.5</sub></th>
+          <th class="group-th">ICRT</th>
+          <th colspan="2" class="group-th">VLM agent (zero-shot)</th>
+        </tr>
+        <tr>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sticky-col"><strong>Held-out environment (HE)</strong></td>
+          <td class="num"><span class="sr">96.7</span><span class="pg">(98.2)</span></td><td class="num"><span class="sr">97.3</span><span class="pg">(97.4)</span></td>
+          <td class="num"><span class="sr">98.7</span><span class="pg">(99.7)</span></td><td class="num"><span class="sr">94.7</span><span class="pg">(96.6)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(10.6)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(14.1)</span></td>
+          <td class="num"><span class="sr">91.3</span><span class="pg">(93.9)</span></td>
+          <td class="num">—</td><td class="num">—</td>
+        </tr>
+        <tr>
+          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="num"><span class="sr">100.0</span><span class="pg">(100.0)</span></td><td class="num"><span class="sr">10.0</span><span class="pg">(14.5)</span></td>
+          <td class="num"><span class="sr">100.0</span><span class="pg">(100.0)</span></td><td class="num"><span class="sr">13.3</span><span class="pg">(15.6)</span></td>
+          <td class="num"><span class="sr">48.3</span><span class="pg">(73.3)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(4.4)</span></td>
+          <td class="num"><span class="sr">100.0</span><span class="pg">(100.0)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(10.4)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(8.9)</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap chapter no-border" aria-labelledby="run-heading">
+  <p class="eyebrow">Run Locally</p>
+  <h2 id="run-heading">Smoke-test Jump Start Advanced.</h2>
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
+robovif-eval --policy examples.random_policy:RandomPolicy \
+  --families jump_start/advanced --splits heldout_scene \
+  --cases 1 --rollout-seeds 0 --allow-generated \
+  --out results/jump-start-advanced</code></pre></div>
+  <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
+  <nav class="prev-next" aria-label="Family pagination">
+    <a href="../jump-start-basic/"><small>← Previous family</small><span>Jump Start Basic</span></a>
+    <a href="../"><small>Catalog</small><span>All 22 families</span></a>
+    <a href="../bookcase-shelves-basic/" style="text-align:right"><small>Next family →</small><span>Bookcase Shelves Basic</span></a>
+  </nav>
+</section>
+
+</main>
+<footer class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <div class="foot-links">
+    <a href="../../families/">22 Families</a>
+    <a href="../../benchmark/">Protocol &amp; Results</a>
+    <a href="../../guide/">Guide &amp; Datasets</a>
+    <a href="../../#citation">Citation</a>
+    <a href="https://github.com/robovif/robovif">GitHub ↗</a>
+    <a href="https://huggingface.co/robovif">Hugging Face ↗</a>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+</body>
+</html>

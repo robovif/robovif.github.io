@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paper Cut Basic (Furniture, Result): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="referrer" content="no-referrer">
+<title>Paper Cut Basic · RoboVIF</title>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css?v=v2-20261219">
+<script src="../../site.js?v=v2-20261219" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Guide &amp; Data</a></nav>
+  <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
+</header>
+<main id="main">
+
+<section class="page-head wrap">
+  <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#paper-cut">Paper Cut</a> / <span>Paper Cut Basic</span></div>
+  <div class="tags" style="margin-bottom:10px">
+    <span class="tag result">Result · Continuous window placement</span>
+    <span class="tag">Furniture</span>
+    <span class="tag lite">RoboVIF-Lite</span>
+  </div>
+  <h1>Paper Cut Basic</h1>
+  <p class="lead">Pick two paper doily cutouts with a suction cup and affix them upright at continuous target coordinates on a vertical window pane.</p>
+  <div class="variant-switch" aria-label="Families in Paper Cut"><a href="../paper-cut-basic/" aria-current="page">Paper Cut Basic</a><a href="../paper-cut-advanced/">Paper Cut Advanced</a></div>
+  <div class="meta-grid">
+    <div><div class="meta-k">Family key</div><div class="meta-v"><code>paper_cut/basic</code></div></div>
+    <div><div class="meta-k">Step budget (20 Hz)</div><div class="meta-v">1,952 controls (97.6 s)</div></div>
+    <div><div class="meta-k">Counterfactual siblings</div><div class="meta-v">K = 3 (blind bound 33.3)</div></div>
+    <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/paper_cut-basic">robovif/paper_cut-basic ↗</a></div></div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="media-heading">
+  <div class="intro">
+    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <p>Held-out environment case (seed 14009): two doily motifs placed on the vertical window pane from rearranged and rescaled supply trays. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+  </div>
+  <div class="player" data-pair="paper-cut-basic" data-label="Paper Cut Basic" data-autoplay="false">
+    <div class="pair">
+      <figure>
+        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/paper_basic-inst-poster.jpg" src="../../media/paper_basic-inst.mp4" aria-label="Paper Cut Basic video instruction"></video>
+      </figure>
+      <figure>
+        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/paper_basic-exec-poster.jpg" src="../../media/paper_basic-exec.mp4" aria-label="Paper Cut Basic scripted execution in test environment"></video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="spec-heading">
+  <p class="eyebrow">Task Specification</p>
+  <h2 id="spec-heading">Rules, transfer &amp; evaluation.</h2>
+  <div class="spec-grid">
+    <div class="spec-block"><h3>Information to infer from video</h3><p>Exact continuous window-pane coordinates and upright orientations for the six-fold and twelve-fold paper doily motifs.</p></div>
+    <div class="spec-block"><h3>Required manipulation behavior</h3><p>Locate each doily on the supply tray, acquire it with suction, rotate as needed, and release it within 20 mm and 15° (modulo motif symmetry) on the vertical pane.</p></div>
+    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Supply tray ordering is permuted and kit scale (0.94–1.06×) and translation (±30 mm) are sampled independently between instruction and test environments, while target window coordinates remain fixed.</p></div>
+    <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>Continuous window placements for two motifs. Sibling exclusivity requires every corresponding cutout across K=3 siblings to be separated by ≥55 mm (against a 20 mm tolerance).</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Both cutouts released on the window within 20 mm center error and 15° rotational error (allowing motif rotational symmetry). Progress is the evaluator&#x27;s continuous per-cutout placement score. Unlike Tabletop's end-state relaxation, Furniture result families retain end-of-episode held-object checks (all placed parts must be released, <code>held_at_end == 0</code>) and run as kinematic mocap rigs (<code>mj_forward</code>).</p></div>
+    <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>By default, held-out arrangements are freshly sampled continuous placements rejected unless their max-motif Euclidean center distance exceeds the 20 mm tolerance from every training arrangement in split_train_arrangements.json (an optional reservation-slab mode is also available). Validation and held-out environments reuse complete training arrangements.</p></div>
+  </div>
+  <div class="meta-grid" style="margin-top:26px">
+    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Suction cup (active 0.25 rad rotation; latch &gt;0.5 on / &lt;-0.5 off)</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">640 × 512 full frame resized to 224 × 224 (cv2.INTER_AREA)</div></div>
+    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main only (1,800 train / Online sim val)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">7.97 GB (LeRobot v3.0)</div></div>
+  </div>
+  <div class="callout"><strong>Protocol note:</strong> On Paper Cut Basic HM, ordinary language drops to 3.6 because qualitative window regions lack the 20 mm precision of the evaluator; video reaches 71.3 and technical coordinate text reaches 66.7.</div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="splits-heading">
+  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <h2 id="splits-heading">Evaluation splits for Paper Cut Basic.</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td><code>758 recorded seeds from 10000</code></td><td class="num">758</td><td>1,800 training episodes on main</td></tr><tr><td><strong>Validation</strong></td><td><code>10600–10629</code></td><td class="num">30</td><td>Online simulation validation</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>14000–14049</code></td><td class="num">50</td><td>Trained window arrangements under new kit scale/translation</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>None</code></td><td class="num">—</td><td>Not applicable</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>12000–12049</code></td><td class="num">50</td><td>Fresh continuous arrangements &gt;20 mm from all training goals</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+</section>
+
+<section class="wrap chapter" aria-labelledby="scores-heading">
+  <p class="eyebrow">Paper Benchmark Reference</p>
+  <h2 id="scores-heading">Baseline performance on Paper Cut Basic.</h2>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="sticky-col" rowspan="2">Split</th>
+          <th colspan="2" class="group-th">BC-Aux</th>
+          <th colspan="2" class="group-th">X-VLA</th>
+          <th colspan="2" class="group-th">π<sub>0.5</sub></th>
+          <th class="group-th">ICRT</th>
+          <th colspan="2" class="group-th">VLM agent (zero-shot)</th>
+        </tr>
+        <tr>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sticky-col"><strong>Held-out environment (HE)</strong></td>
+          <td class="num"><span class="sr">85.1</span><span class="pg">(95.1)</span></td><td class="num"><span class="sr">68.7</span><span class="pg">(88.9)</span></td>
+          <td class="num"><span class="sr">55.3</span><span class="pg">(92.0)</span></td><td class="num"><span class="sr">7.3</span><span class="pg">(66.5)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.8)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num"><span class="sr">71.3</span><span class="pg">(92.3)</span></td>
+          <td class="num">—</td><td class="num">—</td>
+        </tr>
+        <tr>
+          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="num"><span class="sr">71.3</span><span class="pg">(92.8)</span></td><td class="num"><span class="sr">3.6</span><span class="pg">(54.6)</span></td>
+          <td class="num"><span class="sr">47.2</span><span class="pg">(91.1)</span></td><td class="num"><span class="sr">4.7</span><span class="pg">(50.3)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.1)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.9)</span></td>
+          <td class="num"><span class="sr">63.9</span><span class="pg">(90.7)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(6.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(5.1)</span></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap chapter no-border" aria-labelledby="run-heading">
+  <p class="eyebrow">Run Locally</p>
+  <h2 id="run-heading">Smoke-test Paper Cut Basic.</h2>
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
+robovif-eval --policy examples.random_policy:RandomPolicy \
+  --families paper_cut/basic --splits heldout_scene \
+  --cases 1 --rollout-seeds 0 --allow-generated \
+  --out results/paper-cut-basic</code></pre></div>
+  <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
+  <nav class="prev-next" aria-label="Family pagination">
+    <a href="../desk-lamp-advanced/"><small>← Previous family</small><span>Desk Lamp Advanced</span></a>
+    <a href="../"><small>Catalog</small><span>All 22 families</span></a>
+    <a href="../paper-cut-advanced/" style="text-align:right"><small>Next family →</small><span>Paper Cut Advanced</span></a>
+  </nav>
+</section>
+
+</main>
+<footer class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <div class="foot-links">
+    <a href="../../families/">22 Families</a>
+    <a href="../../benchmark/">Protocol &amp; Results</a>
+    <a href="../../guide/">Guide &amp; Datasets</a>
+    <a href="../../#citation">Citation</a>
+    <a href="https://github.com/robovif/robovif">GitHub ↗</a>
+    <a href="https://huggingface.co/robovif">Hugging Face ↗</a>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+</body>
+</html>

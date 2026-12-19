@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Organize Placement (Tabletop, Result): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="referrer" content="no-referrer">
+<title>Organize Placement · RoboVIF</title>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css?v=v2-20261219">
+<script src="../../site.js?v=v2-20261219" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Guide &amp; Data</a></nav>
+  <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
+</header>
+<main id="main">
+
+<section class="page-head wrap">
+  <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#organize">Organize</a> / <span>Organize Placement</span></div>
+  <div class="tags" style="margin-bottom:10px">
+    <span class="tag result">Result · Final arrangement</span>
+    <span class="tag">Tabletop</span>
+    <span class="tag lite">RoboVIF-Lite</span>
+  </div>
+  <h1>Organize Placement</h1>
+  <p class="lead">Transfer four object-to-receptacle assignments from a demonstration to a rearranged table (9.87M mission space).</p>
+  <div class="variant-switch" aria-label="Families in Organize"><a href="../organize-placement/" aria-current="page">Organize Placement</a><a href="../organize-desk-zones/">Organize Desk Zones</a></div>
+  <div class="meta-grid">
+    <div><div class="meta-k">Family key</div><div class="meta-v"><code>organize/copy_placement</code></div></div>
+    <div><div class="meta-k">Step budget (20 Hz)</div><div class="meta-v">2,085 controls (104.2 s)</div></div>
+    <div><div class="meta-k">Counterfactual siblings</div><div class="meta-v">K = 3 (blind bound 33.3)</div></div>
+    <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/organize-copy_placement">robovif/organize-copy_placement ↗</a></div></div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="media-heading">
+  <div class="intro">
+    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <p>Held-out environment case (seed 20000): orange → cork mat, pliers → wooden tray, screwdriver → white plate, tape → shallow bowl across two distinct layouts. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+  </div>
+  <div class="player" data-pair="organize-placement" data-label="Organize Placement" data-autoplay="false">
+    <div class="pair">
+      <figure>
+        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/organize_copy-inst-poster.jpg" src="../../media/organize_copy-inst.mp4" aria-label="Organize Placement video instruction"></video>
+      </figure>
+      <figure>
+        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/organize_copy-exec-poster.jpg" src="../../media/organize_copy-exec.mp4" aria-label="Organize Placement scripted execution in test environment"></video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="spec-heading">
+  <p class="eyebrow">Task Specification</p>
+  <h2 id="spec-heading">Rules, transfer &amp; evaluation.</h2>
+  <div class="spec-grid">
+    <div class="spec-block"><h3>Information to infer from video</h3><p>Which of four everyday objects (drawn from 30 kinds) is assigned to each of four receptacles.</p></div>
+    <div class="spec-block"><h3>Required manipulation behavior</h3><p>Grasp, transport, and release all four objects into their instructed receptacles regardless of placement order.</p></div>
+    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>All loose objects and receptacles are repositioned between the instruction and test tables. Receptacle identity—not image coordinates—defines the target correspondence.</p></div>
+    <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>A mission is a bijection mapping four objects to four receptacles (C(30,4) × C(6,4) × 4! = 9,865,800 total missions; 303,600 training-eligible). Sibling missions assign distinct permutations over the same four objects and receptacles.</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Success requires each object to rest inside its assigned receptacle; on flat receptacles (placemat, cutting board), the full projected footprint must lie inside the usable surface with lowest point within 2 mm of the top. End-state release/settle checks are logged alongside the verdict. Progress is the fraction of correctly placed objects. Under the Tabletop scoring protocol, non-critical end-state checks (release, settle, holder/mat return) are logged diagnostically without overriding completed-unit success absent wrong actions or physical invalidity (contact penetration beyond the 20 mm policy-evaluation limit is physics-invalid).</p></div>
+    <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Five object kinds (pear, banana, hammer, strawberry, grapes) and two receptacles (fabric placemat, cutting board) are excluded from training; every held-out mission includes at least one held-out receptacle. 150 training-eligible missions are reserved as the unseen-combination pool.</p></div>
+  </div>
+  <div class="meta-grid" style="margin-top:26px">
+    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (desired tool state, ±0.2/step plant slew)</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">Native 224 × 224 center crop</div></div>
+    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main, validation (1,800 train / 90 val)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">4.77 GB (LeRobot v3.0)</div></div>
+  </div>
+  <div class="callout"><strong>Protocol note:</strong> Held-out mission seed 40031 fails the oracle rest check in one sibling and is refused during frozen test-set generation.</div>
+</section>
+
+<section class="wrap chapter" aria-labelledby="splits-heading">
+  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <h2 id="splits-heading">Evaluation splits for Organize Placement.</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td><code>10000–10599</code></td><td class="num">600</td><td>1,800 distinct eligible missions</td></tr><tr><td><strong>Validation</strong></td><td><code>10600–10629</code></td><td class="num">30</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>20000–20049</code></td><td class="num">50</td><td>Trained object–receptacle bijections in new layouts</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>30000–30049</code></td><td class="num">50</td><td>150 withheld combinations of training-eligible objects and receptacles</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>40000–40049</code></td><td class="num">50</td><td>Includes at least one held-out receptacle (seed 40031 refused)</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+</section>
+
+<section class="wrap chapter" aria-labelledby="scores-heading">
+  <p class="eyebrow">Paper Benchmark Reference</p>
+  <h2 id="scores-heading">Baseline performance on Organize Placement.</h2>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="sticky-col" rowspan="2">Split</th>
+          <th colspan="2" class="group-th">BC-Aux</th>
+          <th colspan="2" class="group-th">X-VLA</th>
+          <th colspan="2" class="group-th">π<sub>0.5</sub></th>
+          <th class="group-th">ICRT</th>
+          <th colspan="2" class="group-th">VLM agent (zero-shot)</th>
+        </tr>
+        <tr>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+          <th class="num">Video</th>
+          <th class="num">Video</th><th class="num">Lang.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="sticky-col"><strong>Held-out environment (HE)</strong></td>
+          <td class="num"><span class="sr">40.7</span><span class="pg">(76.3)</span></td><td class="num"><span class="sr">63.3</span><span class="pg">(84.2)</span></td>
+          <td class="num"><span class="sr">2.7</span><span class="pg">(24.7)</span></td><td class="num"><span class="sr">2.7</span><span class="pg">(23.3)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(3.3)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num">—</td><td class="num">—</td>
+        </tr>
+        <tr>
+          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="num"><span class="sr">4.8</span><span class="pg">(37.5)</span></td><td class="num"><span class="sr">2.0</span><span class="pg">(37.7)</span></td>
+          <td class="num"><span class="sr">0.7</span><span class="pg">(19.2)</span></td><td class="num"><span class="sr">2.7</span><span class="pg">(22.0)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(4.1)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
+          <td class="num"><span class="sr">40.0</span><span class="pg">(67.5)</span></td><td class="num"><span class="sr">30.0</span><span class="pg">(70.0)</span></td>
+        </tr>
+        <tr><td><strong>Unseen combination (UC)</strong></td><td class="num"><span class="sr">35.6</span><span class="pg">(70.1)</span></td><td class="num"><span class="sr">60.0</span><span class="pg">(84.2)</span></td><td class="num"><span class="sr">4.8</span><span class="pg">(22.4)</span></td><td class="num"><span class="sr">6.0</span><span class="pg">(26.3)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(4.2)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap chapter no-border" aria-labelledby="run-heading">
+  <p class="eyebrow">Run Locally</p>
+  <h2 id="run-heading">Smoke-test Organize Placement.</h2>
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
+robovif-eval --policy examples.random_policy:RandomPolicy \
+  --families organize/copy_placement --splits heldout_scene \
+  --cases 1 --rollout-seeds 0 --allow-generated \
+  --out results/organize-placement</code></pre></div>
+  <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
+  <nav class="prev-next" aria-label="Family pagination">
+    <a href="../touch-in-order-spatial/"><small>← Previous family</small><span>Touch in Order Spatial</span></a>
+    <a href="../"><small>Catalog</small><span>All 22 families</span></a>
+    <a href="../organize-desk-zones/" style="text-align:right"><small>Next family →</small><span>Organize Desk Zones</span></a>
+  </nav>
+</section>
+
+</main>
+<footer class="wrap">
+  <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
+  <div class="foot-links">
+    <a href="../../families/">22 Families</a>
+    <a href="../../benchmark/">Protocol &amp; Results</a>
+    <a href="../../guide/">Guide &amp; Datasets</a>
+    <a href="../../#citation">Citation</a>
+    <a href="https://github.com/robovif/robovif">GitHub ↗</a>
+    <a href="https://huggingface.co/robovif">Hugging Face ↗</a>
+    <a href="#top">Top ↑</a>
+  </div>
+</footer>
+</body>
+</html>
