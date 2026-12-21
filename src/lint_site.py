@@ -23,7 +23,7 @@ ALLOWED_EXTERNAL_URLS = {
     *(f"https://huggingface.co/datasets/{f['hf_repo']}" for f in FAMILIES),
 }
 
-ALLOWED_TAG_LABELS = {"Result", "Process", "RoboVIF-Lite"}
+ALLOWED_TAG_LABELS = {"Result Mission", "Process Mission", "RoboVIF-Lite"}
 ALLOWED_FAMILY_FILTERS = {"all", "result", "process", "lite"}
 
 FORBIDDEN_PROSE_PATTERNS = [
@@ -38,7 +38,7 @@ FORBIDDEN_PROSE_PATTERNS = [
     (re.compile(r"\beasy\b|\bhard\b", re.I), "deprecated difficulty label (use Basic/Advanced)"),
     (re.compile(r"first counterfactual benchmark", re.I), "unqualified overclaim"),
     (re.compile(r"language cannot express", re.I), "glossary-prohibited phrasing"),
-    (re.compile(r"\b(?:Result|Process)\s*·\s*[A-Za-z]"), "ad-hoc unstandardized Result/Process subtype label"),
+    (re.compile(r"\b(?:Result|Process)(?:\s+Mission)?\s*·\s*[A-Za-z]"), "ad-hoc unstandardized Result/Process subtype label"),
 ]
 
 FORBIDDEN_RAW_PATTERNS = [

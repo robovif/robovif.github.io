@@ -84,7 +84,8 @@ pre code{background:none;padding:0;color:inherit;font-size:inherit}
 .hero .lead{margin:16px auto 26px;text-wrap:balance}
 .btn-row{justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 .hero-sublinks{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px;color:var(--muted)}
-.cta{display:inline-flex;align-items:center;background:var(--ink);color:var(--paper);padding:11px 22px;border-radius:30px;gap:10px;font-size:15px}
+.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);padding:11px 22px;border-radius:30px;gap:7px;font-size:15px}
+.cta-ico{width:16px;height:16px;flex-shrink:0;display:block}
 .cta:hover{color:#fff;background:var(--rust)}
 .cta.secondary{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .cta.secondary:hover{background:var(--ink);color:var(--paper)}
@@ -107,7 +108,7 @@ img{max-width:100%}
 video,figure img,.rvp-media img,.fam-thumb img{display:block;width:100%;height:auto;background:#182a27;border-radius:6px;object-fit:cover;aspect-ratio:5/4}
 .reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 figcaption{gap:10px;padding:10px 0;font-size:15px;font-weight:600}
-.reel figcaption{font-size:14px;font-weight:400;color:var(--muted)}
+.reel figcaption{font-size:14px;font-weight:400;color:var(--muted);flex-wrap:wrap;gap:6px 8px}
 .reel b{font-size:16px;letter-spacing:-.02em;color:var(--ink)}
 small{margin-left:auto;letter-spacing:.06em;color:var(--muted)}
 .reel-tools{border-top:1px solid var(--line);gap:20px;font-size:14px;padding-top:6px;margin-top:4px}
@@ -198,7 +199,7 @@ a.tag.result:hover{background:#285447;border-color:#285447;color:var(--paper)}
 a.tag.lite:hover{background:var(--rust);border-color:var(--rust);color:#fff}
 .dark .tag.lite{background:var(--accent);color:var(--ink);border-color:var(--accent)}
 .dark a.tag.lite:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
-.reel figcaption .tag{padding:1px 7px;font-size:10.5px}
+.reel figcaption .tag{padding:1px 6px;font-size:10px;letter-spacing:.08em}
 .taxonomy-ref{font-size:13px;color:var(--muted);margin-left:6px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .taxonomy-ref:hover{color:var(--accent);text-decoration-color:var(--accent)}
 

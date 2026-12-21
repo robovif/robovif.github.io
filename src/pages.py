@@ -33,13 +33,48 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261221b"
+ASSET_VER = "v2-20261221c"
 
-_TAG_SPECS: dict[str, tuple[str, str, str]] = {
-    "Result": ("result", "result", "Result mission: final state only"),
-    "Process": ("process", "process", "Process mission: order, manner, or trajectory"),
-    "RoboVIF-Lite": ("lite", "lite", "RoboVIF-Lite: 6-family fast subset"),
+_TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
+    "Result": ("Result Mission", "result", "result", "Result Mission: final state only"),
+    "Result Mission": ("Result Mission", "result", "result", "Result Mission: final state only"),
+    "Process": ("Process Mission", "process", "process", "Process Mission: order, manner, or trajectory"),
+    "Process Mission": ("Process Mission", "process", "process", "Process Mission: order, manner, or trajectory"),
+    "RoboVIF-Lite": ("RoboVIF-Lite", "lite", "lite", "RoboVIF-Lite: 6-family fast subset"),
 }
+
+_ICON_PAPER = (
+    '<svg class="cta-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" '
+    'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>'
+    '<polyline points="14 2 14 8 20 8"/>'
+    '<line x1="8" y1="13" x2="16" y2="13"/>'
+    '<line x1="8" y1="17" x2="13" y2="17"/>'
+    "</svg>"
+)
+
+_ICON_GITHUB = (
+    '<svg class="cta-ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">'
+    '<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 '
+    "0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 "
+    "1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 "
+    "0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 "
+    "3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 "
+    '1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>'
+    "</svg>"
+)
+
+_ICON_HF = (
+    '<svg class="cta-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" '
+    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<circle cx="12" cy="11.5" r="8"/>'
+    '<path d="M8.7 10.1c.4-.8 1.5-.8 1.9 0"/>'
+    '<path d="M13.4 10.1c.4-.8 1.5-.8 1.9 0"/>'
+    '<path d="M8.8 13.7a3.8 3.8 0 0 0 6.4 0"/>'
+    '<path d="M5.1 16.3c-.8-.6-1.4.4-.6 1.4l1.5 1.6c.7.7 1.8.6 2.3-.2l.7-1.1"/>'
+    '<path d="M18.9 16.3c.8-.6 1.4.4.6 1.4l-1.5 1.6c-.7.7-1.8.6-2.3-.2l-.7-1.1"/>'
+    "</svg>"
+)
 
 
 def _p(rel_root: str, target: str) -> str:
@@ -50,15 +85,15 @@ def _p(rel_root: str, target: str) -> str:
 
 
 def _tag_link(rel_root: str, label: str, *, same_page_families: bool = False) -> str:
-    """Render a clickable, standardized taxonomy badge (Result, Process, or RoboVIF-Lite)."""
-    css_cls, flt, tip = _TAG_SPECS[label]
+    """Render a clickable, standardized taxonomy badge (Result Mission, Process Mission, or RoboVIF-Lite)."""
+    display_label, css_cls, flt, tip = _TAG_SPECS[label]
     if same_page_families:
         href = f"?filter={flt}"
         extra = f' data-filter-link="{flt}"'
     else:
         href = _p(rel_root, f"families/?filter={flt}")
         extra = ""
-    return f'<a class="tag {css_cls}" href="{href}" title="{escape(tip)}"{extra}>{escape(label)}</a>'
+    return f'<a class="tag {css_cls}" href="{href}" title="{escape(tip)}"{extra}>{escape(display_label)}</a>'
 
 
 def _fmt_sp(pair: tuple[float, float] | None) -> str:
@@ -212,9 +247,9 @@ def render_homepage() -> str:
   </div>
   <div class="btn-row">
     <a class="cta" href="families/">Explore 22 families →</a>
-    <a class="cta coming-soon" href="#citation">Paper (arXiv, coming soon)</a>
-    <a class="cta secondary" href="{GITHUB_REPO_URL}">Code (GitHub) ↗</a>
-    <a class="cta secondary" href="{HF_ORG_URL}">Datasets (Hugging Face) ↗</a>
+    <a class="cta coming-soon" href="#citation" title="Preprint coming soon on arXiv">{_ICON_PAPER}<span>Paper</span></a>
+    <a class="cta secondary" href="{GITHUB_REPO_URL}" title="Code on GitHub">{_ICON_GITHUB}<span>Code</span></a>
+    <a class="cta secondary" href="{HF_ORG_URL}" title="Datasets on Hugging Face">{_ICON_HF}<span>Datasets</span></a>
   </div>
   <div class="hero-sublinks">
     <a href="benchmark/#taxonomy">Taxonomy &amp; concepts →</a>
@@ -227,7 +262,7 @@ def render_homepage() -> str:
 <section id="contributions" class="wrap chapter" aria-labelledby="contrib-heading">
   <div class="intro">
     <div><p class="eyebrow">01 / Benchmark Overview</p><h2 id="contrib-heading">Separating instruction following from scene priors.</h2></div>
-    <p>RoboVIF formalizes visual instruction following via LTL<sub>f</sub> missions (<a href="families/?filter=result">14 Result</a>, <a href="families/?filter=process">8 Process</a>) and counterfactual test cases pairing one fixed environment with mutually exclusive siblings. <a href="benchmark/#taxonomy">Full taxonomy &amp; protocol →</a></p>
+    <p>RoboVIF formalizes visual instruction following via LTL<sub>f</sub> missions (<a href="families/?filter=result">14 Result Mission</a>, <a href="families/?filter=process">8 Process Mission</a>) and counterfactual test cases pairing one fixed environment with mutually exclusive siblings. <a href="benchmark/#taxonomy">Full taxonomy &amp; protocol →</a></p>
   </div>
   <div class="stat-strip" aria-label="Benchmark scale summary">
     <div><div class="stat-val">22 / 12</div><div class="stat-lbl">Families across 12 groups (<a href="families/?filter=lite">6 RoboVIF-Lite</a>)</div></div>
@@ -495,13 +530,13 @@ def render_families_catalog() -> str:
   <div class="taxonomy-legend" aria-label="Mission taxonomy legend">
     <span class="taxonomy-legend-item">{_tag_link(r, "Result", same_page_families=True)} <span>Final state only (14)</span></span>
     <span class="taxonomy-legend-item">{_tag_link(r, "Process", same_page_families=True)} <span>Order, manner, or trajectory matters (8)</span></span>
-    <span class="taxonomy-legend-item">{_tag_link(r, "RoboVIF-Lite", same_page_families=True)} <span>6-family fast subset (3 Result, 3 Process)</span></span>
+    <span class="taxonomy-legend-item">{_tag_link(r, "RoboVIF-Lite", same_page_families=True)} <span>6-family fast subset (3 Result Mission, 3 Process Mission)</span></span>
     <a class="taxonomy-legend-link" href="../benchmark/#taxonomy">Full protocol &amp; definitions →</a>
   </div>
   <div class="filter-bar fam-filters" role="group" aria-label="Filter families">
     <button type="button" data-filter="all" aria-pressed="true">All (22)</button>
-    <button type="button" data-filter="result" aria-pressed="false">Result (14)</button>
-    <button type="button" data-filter="process" aria-pressed="false">Process (8)</button>
+    <button type="button" data-filter="result" aria-pressed="false">Result Mission (14)</button>
+    <button type="button" data-filter="process" aria-pressed="false">Process Mission (8)</button>
     <button type="button" data-filter="lite" aria-pressed="false">RoboVIF-Lite (6)</button>
     <span class="filter-count" aria-live="polite">Showing 22 of 22 families (12 family groups)</span>
   </div>
@@ -747,7 +782,7 @@ def render_benchmark_page() -> str:
   <div class="taxonomy-grid">
     <article class="taxonomy-card accent">
       <div class="taxonomy-card-head">
-        <h3>Result missions (14 families)</h3>
+        <h3>Result Mission (14 families)</h3>
         {_tag_link(r, "Result")}
       </div>
       <p>Fulfillment (<span class="math">τ ⊨ φ<sub>m</sub></span>) depends only on the settled final state <span class="math">s<sub>H</sub></span>. Video demonstrations still supply execution strategy and motion guidance on how to reach <span class="math">s<sub>H</sub></span>.</p>
@@ -755,7 +790,7 @@ def render_benchmark_page() -> str:
 
     <article class="taxonomy-card accent">
       <div class="taxonomy-card-head">
-        <h3>Process missions (8 families)</h3>
+        <h3>Process Mission (8 families)</h3>
         {_tag_link(r, "Process")}
       </div>
       <p>Fulfillment also constrains events, order, manner, or trajectory along the rollout <span class="math">τ</span>, so distinct sibling missions can share observationally identical final states.</p>
@@ -773,7 +808,7 @@ def render_benchmark_page() -> str:
         <h3>RoboVIF-Lite (6 families)</h3>
         {_tag_link(r, "RoboVIF-Lite")}
       </div>
-      <p>Balanced 6-family subset spanning <strong>3 Result</strong> (Organize Placement, Bookcase Shelves Basic, Paper Cut Basic) and <strong>3 Process</strong> (Touch in Order Object, Pour Manner, Wandwork Route) families for fast benchmarking.</p>
+      <p>Balanced 6-family subset spanning <strong>3 Result Mission</strong> (Organize Placement, Bookcase Shelves Basic, Paper Cut Basic) and <strong>3 Process Mission</strong> (Touch in Order Object, Pour Manner, Wandwork Route) families for fast benchmarking.</p>
     </article>
 
     <article class="taxonomy-card">
@@ -1036,7 +1071,7 @@ def render_guide_page() -> str:
       <tbody>
         {dataset_trs}
         <tr class="mean-row">
-          <td class="sticky-col">Total (22 repos)</td><td></td><td>14 Result / 8 Process</td>
+          <td class="sticky-col">Total (22 repos)</td><td></td><td>14 Result Mission / 8 Process Mission</td>
           <td class="num">39,252</td><td class="num">120.87</td><td>6</td>
         </tr>
       </tbody>
