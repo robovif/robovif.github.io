@@ -402,7 +402,7 @@ function initRvpToggles() {
   })
 }
 
-/* 5. Families catalog filter pills */
+/* 5. Families catalog filter pills & clickable taxonomy tags */
 function initFamilyFilters() {
   const bar = $('.fam-filters')
   if (!bar) return
@@ -410,8 +410,15 @@ function initFamilyFilters() {
   const entries = all('.fam-entry')
   const groups = all('.group-block')
   const counter = $('.filter-count', bar)
+  const validFilters = new Set(buttons.map(b => b.dataset.filter))
 
-  function apply(filter, push) {
+  function normalizeFilter(raw) {
+    const val = (raw || 'all').toLowerCase()
+    return validFilters.has(val) ? val : 'all'
+  }
+
+  function apply(rawFilter, push) {
+    const filter = normalizeFilter(rawFilter)
     let shown = 0
     let groupsShown = 0
     entries.forEach(entry => {
@@ -431,15 +438,29 @@ function initFamilyFilters() {
       counter.textContent = 'Showing ' + shown + ' of ' + entries.length + ' families (' + groupsShown + ' family ' + (groupsShown === 1 ? 'group' : 'groups') + ')'
     }
     if (push) {
-      const url = filter === 'all' ? location.pathname : '?filter=' + encodeURIComponent(filter)
-      history.replaceState(null, '', url)
+      const target = filter === 'all' ? location.pathname : location.pathname + '?filter=' + encodeURIComponent(filter)
+      const current = location.pathname + location.search
+      if (current !== target) history.pushState(null, '', target)
     }
   }
 
+  function restore() {
+    apply(new URLSearchParams(location.search).get('filter') || 'all', false)
+  }
+
   buttons.forEach(btn => { btn.onclick = () => apply(btn.dataset.filter, true) })
-  const initial = new URLSearchParams(location.search).get('filter') || 'all'
-  const valid = buttons.some(b => b.dataset.filter === initial) ? initial : 'all'
-  apply(valid, false)
+  all('a[data-filter-link]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+      event.preventDefault()
+      apply(link.dataset.filterLink, true)
+      if (bar.getBoundingClientRect().top < 0) {
+        bar.scrollIntoView({behavior: motion.matches ? 'auto' : 'smooth', block: 'start'})
+      }
+    })
+  })
+  window.addEventListener('popstate', restore)
+  restore()
 }
 
 /* 6. Accessible split tabs (Benchmark 22-family table) */

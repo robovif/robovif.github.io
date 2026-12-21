@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Bookcase Shelves Basic (Result): task specification, environment transfer, generalization splits, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="description" content="Bookcase Shelves Basic (Result): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.">
 <meta name="referrer" content="no-referrer">
 <title>Bookcase Shelves Basic · RoboVIF</title>
 <link rel="icon" href="../../mark.svg">
-<link rel="stylesheet" href="../../style.css?v=v2-20261221">
-<script src="../../site.js?v=v2-20261221" defer></script>
+<link rel="stylesheet" href="../../style.css?v=v2-20261221b">
+<script src="../../site.js?v=v2-20261221b" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
-  <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Guide &amp; Data</a></nav>
+  <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
 <main id="main">
@@ -22,24 +22,25 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#bookcase-shelves">Bookcase Shelves</a> / <span>Bookcase Shelves Basic</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <span class="tag result">Result · Discrete slot occupancy</span>
-    <span class="tag lite">RoboVIF-Lite</span>
+    <a class="tag result" href="../../families/?filter=result" title="Result mission: final state only">Result</a>
+    <a class="tag lite" href="../../families/?filter=lite" title="RoboVIF-Lite: 6-family fast subset">RoboVIF-Lite</a>
+    <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Mission taxonomy &amp; definitions →</a>
   </div>
   <h1>Bookcase Shelves Basic</h1>
   <p class="lead">Install 2–3 loose shelf boards into the instructed discrete slots among 8 positions across two bookcase columns.</p>
   <div class="variant-switch" aria-label="Families in Bookcase Shelves"><a href="../bookcase-shelves-basic/" aria-current="page">Bookcase Shelves Basic</a><a href="../bookcase-shelves-advanced/">Bookcase Shelves Advanced</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>bookcase_shelves/basic</code></div></div>
-    <div><div class="meta-k">Step budget (20 Hz)</div><div class="meta-v">1,518 controls (75.9 s)</div></div>
-    <div><div class="meta-k">Counterfactual siblings</div><div class="meta-v">K = 3 (blind bound 33.3)</div></div>
-    <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/bookcase_shelves-basic">robovif/bookcase_shelves-basic ↗</a></div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Budget &amp; siblings</a></div><div class="meta-v">1,518 steps (76 s) · K = 3</div></div>
+    <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Suction cup (rotation inert)</div></div>
+    <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/bookcase_shelves-basic">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,800 eps · 7.75 GB)</span></div></div>
   </div>
 </section>
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
     <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
-    <p>Held-out environment example: two-column discrete shelf slot assignment across vertically shifted shelf-slot heights. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+    <p>Held-out environment example: two-column discrete shelf slot assignment across vertically shifted shelf-slot heights. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="bookcase-shelves-basic" data-label="Bookcase Shelves Basic" data-autoplay="false">
     <div class="pair">
@@ -57,40 +58,20 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Rules, transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Task, transfer, evaluator &amp; splits.</h2>
   <div class="spec-grid">
-    <div class="spec-block"><h3>Information to infer from video</h3><p>Which 2 or 3 of the 8 shelf slots across two columns hold a shelf board.</p></div>
-    <div class="spec-block"><h3>Required manipulation behavior</h3><p>Use the suction cup to pick loose boards and seat them into the instructed shelf slots in any valid order, leaving all boards released.</p></div>
+    <div class="spec-block"><h3>Required behavior</h3><p>Use the suction cup to pick loose boards and seat them into the instructed shelf slots in any valid order, leaving all boards released.</p></div>
     <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Between the instruction and test environments, the bookcase stays fixed in place while its shelf-slot heights shift vertically (keeping the shelf structure square to the cabinet), requiring slot-indexed placement rather than fixed coordinates.</p></div>
-    <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>A set of 2–3 occupied shelf slot indices. K=3 siblings specify distinct occupied-slot sets over the same bookcase environment.</p></div>
-    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Released boards occupy exactly the instructed slot set with no extra placements and no board held. Progress awards full credit per matched slot and half credit for a board off by one level.</p></div>
-    <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Complete occupied-slot sets are partitioned into disjoint training and held-out sets; held-out mission sets never occur in training even when individual slots are familiar.</p></div>
-  </div>
-  <div class="meta-grid" style="margin-top:26px">
-    <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Suction cup (rotation inert)</div></div>
-    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">Full frame resized to 224 × 224</div></div>
-    <div><div class="meta-k">Training episodes</div><div class="meta-v" style="font-weight:400">1,800 episodes (LeRobot v3.0)</div></div>
-    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">7.75 GB</div></div>
+    <div class="spec-block"><h3>Evaluator (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Released boards occupy exactly the instructed slot set with no extra placements and no board held. Progress awards full credit per matched slot and half credit for a board off by one level.</p></div>
+    <div class="spec-block"><h3>Held-out rule · HE · HM</h3><p>Complete occupied-slot sets are partitioned into disjoint training and held-out sets; held-out mission sets never occur in training even when individual slots are familiar. <a href="../../benchmark/#splits">Split protocol →</a></p></div>
   </div>
   
 </section>
 
-<section class="wrap chapter" aria-labelledby="splits-heading">
-  <p class="eyebrow">Generalization Splits</p>
-  <h2 id="splits-heading">Evaluation splits for Bookcase Shelves Basic.</h2>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th>Split</th><th class="num">Scale</th><th>Generalization rule</th></tr></thead>
-      <tbody><tr><td><strong>Train</strong></td><td class="num">1,800 episodes</td><td>Training occupied-slot sets</td></tr><tr><td><strong>Validation</strong></td><td class="num">30 cases</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td class="num">50 cases</td><td>Trained slot sets with vertically shifted shelf-slot heights</td></tr><tr><td><strong>Unseen combination</strong></td><td class="num">—</td><td>Not applicable</td></tr><tr><td><strong>Held-out mission</strong></td><td class="num">50 cases</td><td>Reserved complete slot sets never seen in training</td></tr></tbody>
-    </table>
-  </div>
-  <p class="table-caption">Full evaluation scores up to 50 test cases per reported split × K mutually exclusive siblings. See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
-</section>
-
-<section class="wrap chapter" aria-labelledby="scores-heading">
+<section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Paper Benchmark Reference</p>
-  <h2 id="scores-heading">Baseline performance on Bookcase Shelves Basic.</h2>
-  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports the best fine-tuned recipe per family from the paper. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <h2 id="scores-heading">Baseline results on Bookcase Shelves Basic.</h2>
+  <p class="note" style="margin-top:8px">0–100 scale, <span class="sr">Success</span> <span class="pg">(Progress)</span>; see <a href="../../benchmark/#taxonomy">HE/HM/UC definitions</a> and <a href="../../benchmark/#results">full paper tables</a>. Need install or CLI usage? See <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -112,7 +93,7 @@
       </thead>
       <tbody>
         <tr>
-          <td class="sticky-col"><strong>Held-out environment (HE)</strong></td>
+          <td class="sticky-col"><strong>Held-out env. (HE)</strong></td>
           <td class="num"><span class="sr">92.7</span><span class="pg">(93.5)</span></td><td class="num"><span class="sr">98.7</span><span class="pg">(99.0)</span></td>
           <td class="num"><span class="sr">56.0</span><span class="pg">(74.3)</span></td><td class="num"><span class="sr">57.3</span><span class="pg">(72.9)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(3.9)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
@@ -131,15 +112,6 @@
       </tbody>
     </table>
   </div>
-</section>
-
-<section class="wrap chapter no-border" aria-labelledby="run-heading">
-  <p class="eyebrow">Run Locally</p>
-  <h2 id="run-heading">Smoke-test Bookcase Shelves Basic.</h2>
-  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>robovif-eval --policy examples.random_policy:RandomPolicy \
-  --families bookcase_shelves/basic --splits heldout_scene \
-  --cases 1 --out results/bookcase-shelves-basic</code></pre></div>
-  <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
   <nav class="prev-next" aria-label="Family pagination">
     <a href="../jump-start-advanced/"><small>← Previous family</small><span>Jump Start Advanced</span></a>
     <a href="../"><small>Catalog</small><span>All 22 families</span></a>
@@ -152,8 +124,9 @@
   <a class="logo" href="../../"><img src="../../mark.svg" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../../families/">22 Families</a>
-    <a href="../../benchmark/">Protocol &amp; Results</a>
-    <a href="../../guide/">Guide &amp; Datasets</a>
+    <a href="../../benchmark/#taxonomy">Taxonomy</a>
+    <a href="../../benchmark/#results">Results</a>
+    <a href="../../guide/">Quickstart &amp; Data</a>
     <a href="../../#citation">Citation</a>
     <a href="https://github.com/robovif/robovif">GitHub ↗</a>
     <a href="https://huggingface.co/robovif">Hugging Face ↗</a>

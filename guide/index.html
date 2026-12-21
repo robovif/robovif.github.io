@@ -3,256 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Installation, evaluation CLI, unified 24-D/7-D contracts, HTTP vif-policy/1 wire spec, custom policy adapter, and 22-family LeRobot v3.0 dataset guide.">
+<meta name="description" content="Minimal RoboVIF quickstart, LeRobot v3.0 loader snippet, and all 22 Hugging Face dataset repositories.">
 <meta name="referrer" content="no-referrer">
-<title>Guide &amp; Datasets · RoboVIF</title>
+<title>Quickstart &amp; Data · RoboVIF</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css?v=v2-20261221">
-<script src="../site.js?v=v2-20261221" defer></script>
+<link rel="stylesheet" href="../style.css?v=v2-20261221b">
+<script src="../site.js?v=v2-20261221b" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a class="logo" href="../"><img src="../mark.svg" alt="">RoboVIF</a>
-  <nav aria-label="Primary"><a href="../">Overview</a><a href="../families/">Families (22)</a><a href="../benchmark/">Benchmark</a><a href="../guide/" aria-current="page">Guide &amp; Data</a></nav>
+  <nav aria-label="Primary"><a href="../">Overview</a><a href="../families/">Families (22)</a><a href="../benchmark/">Benchmark</a><a href="../guide/" aria-current="page">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
 <main id="main">
 
 <section class="page-head wrap">
-  <div class="crumb"><a href="../">Home</a> / <span>Guide &amp; Data</span></div>
-  <p class="eyebrow">Developer &amp; Dataset Reference</p>
-  <h1>Install, Policy Interface &amp; 22-Family Datasets</h1>
-  <p class="lead">Everything required to install the simulator, adapt an in-process or HTTP policy to RoboVIF's unified 24-D / 7-D contracts, and load all 22 LeRobot v3.0 dataset repositories on Hugging Face.</p>
-</section>
-
-<section id="install" class="wrap chapter" aria-labelledby="inst-h">
-  <p class="eyebrow">01 / Installation</p>
-  <h2 id="inst-h">Docker or local Linux install.</h2>
-  <div class="columns">
-    <div>
-      <h3>Docker (recommended for reproducible rendering)</h3>
-      <p class="note" style="margin-top:6px">Ubuntu 22.04, Python 3.10, MuJoCo 3.3.2, and robosuite 1.5.2 with headless CPU OSMesa rendering for deterministic replay.</p>
-      <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy Docker commands">Copy Docker commands</button><pre tabindex="0"><code>git clone https://github.com/robovif/robovif.git &amp;&amp; cd robovif
-docker build -f env/Dockerfile -t robovif .
-docker run --rm -it -v &quot;$PWD/results:/opt/vif/src/results&quot; robovif bash</code></pre></div>
-      <p class="note">For faster local GPU-EGL rendering during development, pass <code>--target gpu-egl</code> and <code>--gpus all</code>.</p>
-    </div>
-    <div>
-      <h3>Local Linux install (x86_64, Python 3.10)</h3>
-      <p class="note" style="margin-top:6px">Install in editable mode from the repository root so all family assets and evaluators resolve cleanly.</p>
-      <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy local install">Copy local install</button><pre tabindex="0"><code>sudo apt-get install -y libosmesa6 libgl1 libegl1 libopengl0 gcc ffmpeg
-uv venv --python 3.10 .venv &amp;&amp; . .venv/bin/activate
-uv pip sync env/requirements-bench.lock \
-  --extra-index-url https://download.pytorch.org/whl/cpu \
-  --index-strategy unsafe-best-match
-uv pip install --no-deps -e .</code></pre></div>
-    </div>
-  </div>
+  <div class="crumb"><a href="../">Home</a> / <span>Quickstart &amp; Data</span></div>
+  <p class="eyebrow">Code &amp; Datasets</p>
+  <h1>Quickstart &amp; 22-Family Datasets</h1>
+  <p class="lead">Minimal commands to run the evaluator and load the 22 LeRobot v3.0 dataset repositories. For full local install, unified 24-D/7-D contracts, custom adapters, and HTTP server docs, see the <a href="https://github.com/robovif/robovif">GitHub repository ↗</a>.</p>
 </section>
 
 <section id="quickstart" class="wrap chapter" aria-labelledby="qs-h">
-  <p class="eyebrow">02 / Evaluation CLI</p>
-  <h2 id="qs-h">Quickstart &amp; HTTP policy server.</h2>
-  <p class="note" style="margin-top:6px">Evaluate any in-process Python policy or remote HTTP <code>vif-policy/1</code> server across single families, the 6-family RoboVIF-Lite subset, or the full 22-family benchmark.</p>
-  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy quickstart">Copy quickstart</button><pre tabindex="0"><code># 1. Single-family smoke test
+  <p class="eyebrow">01 / Install &amp; Evaluate</p>
+  <h2 id="qs-h">Docker setup &amp; evaluation CLI.</h2>
+  <div class="columns">
+    <div id="install">
+      <h3>Container setup</h3>
+      <p class="note" style="margin-top:6px">Reproducible headless OSMesa rendering (or local Python 3.10 install via <code>uv</code> in the <a href="https://github.com/robovif/robovif">GitHub README ↗</a>).</p>
+      <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy Docker setup">Copy Docker setup</button><pre tabindex="0"><code>git clone https://github.com/robovif/robovif.git &amp;&amp; cd robovif
+docker build -f env/Dockerfile -t robovif .
+docker run --rm -it -v &quot;$PWD/results:/opt/vif/src/results&quot; robovif bash</code></pre></div>
+    </div>
+    <div>
+      <h3>Run evaluation</h3>
+      <p class="note" style="margin-top:6px">Evaluate Python or HTTP policies on single families, <a href="../families/?filter=lite">RoboVIF-Lite</a>, or all 22 families. See <a href="../benchmark/#taxonomy">taxonomy &amp; split definitions</a>.</p>
+      <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy eval commands">Copy eval commands</button><pre tabindex="0"><code># Single-family smoke test
 robovif-eval --policy examples.random_policy:RandomPolicy \
   --families touch_in_order/object --splits heldout_scene \
   --cases 1 --out results/random_touch_object
 
-# 2. RoboVIF-Lite 6-family fast-iteration suite (--quick: 10 HE + 10 HM cases)
+# RoboVIF-Lite 6-family fast suite (10 HE + 10 HM cases each)
 robovif-eval --policy examples.adapters.custom_policy_adapter:CustomAdapterPolicy \
-  --suite lite --quick --out results/custom_lite
-
-# 3. Cross-process HTTP vif-policy/1 evaluation (isolates CUDA/torch from simulator env)
-python examples/policy_server.py --policy examples.random_policy:RandomPolicy --port 8710 &amp;
-robovif-eval --server http://127.0.0.1:8710 \
-  --families touch_in_order/object --splits heldout_scene \
-  --cases 1 --out results/http_smoke</code></pre></div>
-</section>
-
-<section id="contracts" class="wrap chapter" aria-labelledby="con-h">
-  <p class="eyebrow">03 / Unified Observation &amp; Action Contracts</p>
-  <h2 id="con-h">24-D proprioception, 7-D end-effector actions &amp; HTTP wire spec.</h2>
-  <div class="columns">
-    <div>
-      <h3>Observation layout (24-D proprioception)</h3>
-      <p class="note" style="margin-top:6px"><code>obs.image</code> is <code>uint8[224, 224, 3]</code> RGB front camera; <code>obs.state</code> is read-only finite <code>float32[24]</code>:</p>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th>Slice</th><th class="num">Dim</th><th>Field</th><th>Meaning</th></tr></thead>
-          <tbody>
-            <tr><td><code>0:3</code></td><td class="num">3</td><td><code>eef_pos_xyz</code></td><td>Measured tool position in world frame (m)</td></tr>
-            <tr><td><code>3:7</code></td><td class="num">4</td><td><code>eef_quat_wxyz</code></td><td>Measured tool-to-world quaternion <code>(w, x, y, z)</code></td></tr>
-            <tr><td><code>7:9</code></td><td class="num">2</td><td><code>gripper_qpos</code></td><td>Two gripper / tool finger joint positions (m)</td></tr>
-            <tr><td><code>9:16</code></td><td class="num">7</td><td><code>arm_qpos</code></td><td>7-DoF robot arm joint positions (rad)</td></tr>
-            <tr><td><code>16:19</code></td><td class="num">3</td><td><code>command_eef_pos_xyz</code></td><td>Controller setpoint position in world frame (m)</td></tr>
-            <tr><td><code>19:23</code></td><td class="num">4</td><td><code>command_eef_quat_wxyz</code></td><td>Controller setpoint quaternion (hemisphere-aligned to <code>3:7</code>)</td></tr>
-            <tr><td><code>23</code></td><td class="num">1</td><td><code>gripper_command</code></td><td>Current controller tool / gripper command</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div>
-      <h3>HTTP <code>vif-policy/1</code> routes</h3>
-      <p class="note" style="margin-top:6px">Standard HTTP/1.1 + JSON (zero simulator dependencies server-side). Clips are content-addressed by SHA-256 and uploaded once across rollout seeds.</p>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th>Route</th><th>Payload / Purpose</th></tr></thead>
-          <tbody>
-            <tr><td><code>GET /health</code></td><td>Returns protocol <code>"vif-policy/1"</code>, model identity, and capabilities (<code>state_schema</code>, <code>max_chunk</code>, <code>deterministic</code>)</td></tr>
-            <tr><td><code>HEAD /clips/&lt;sha&gt;</code></td><td><code>200</code> if clip cached, else <code>404</code></td></tr>
-            <tr><td><code>PUT /clips/&lt;sha&gt;</code></td><td>Raw <code>uint8</code> clip bytes + <code>X-VIF-Shape: T,224,224,3</code></td></tr>
-            <tr><td><code>POST /reset</code></td><td>Session ID, <code>clip_sha256</code> (or <code>text</code>), <code>step_budget</code>, <code>action_contract</code>, <code>seed</code></td></tr>
-            <tr><td><code>POST /act</code></td><td><code>front_png</code> (base64 224×224 PNG), 24-D <code>state</code> → returns <code>actions</code>, <code>execute</code>, <code>stop_at</code></td></tr>
-            <tr><td><code>POST /close</code></td><td>Releases per-rollout session state</td></tr>
-          </tbody>
-        </table>
-      </div>
+  --suite lite --quick --out results/custom_lite</code></pre></div>
     </div>
   </div>
-
-  <h3 style="margin-top:26px">Unified 7-D action contracts across all 12 family groups</h3>
-  <p class="note" style="margin-top:6px">Every action row is <code>[dx, dy, dz, rx, ry, rz, tool]</code> at 20 Hz, clipped to <code>[-1.0, 1.0]</code>. Inspect <code>instruction.action_contract</code> at reset to check active vs. inert rotation and tool channels for each family.</p>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr><th>Family group</th><th>Keys</th><th class="num">Trans. cap (m)</th><th>Rotation 3:6 (rad)</th><th>Tool channel 6</th><th>224 px policy view</th></tr>
-      </thead>
-      <tbody><tr><td><strong>Touch in Order</strong></td><td><code>touch_in_order/object, touch_in_order/spatial</code></td><td class="num">0.050</td><td>Active (0.25)</td><td>Inert (fingers closed)</td><td>224 × 224 center crop</td></tr><tr><td><strong>Organize</strong></td><td><code>organize/copy_placement, organize/desk_zones</code></td><td class="num">0.050</td><td>Active (0.25)</td><td>Parallel-jaw gripper [-1, +1]</td><td>224 × 224 center crop</td></tr><tr><td><strong>Pour Manner</strong></td><td><code>pour_manner/pour_tea</code></td><td class="num">0.050</td><td>Active (0.25)</td><td>Parallel-jaw gripper [-1, +1]</td><td>224 × 224 center crop</td></tr><tr><td><strong>Coloring</strong></td><td><code>coloring/basic, coloring/advanced</code></td><td class="num">0.050</td><td>Active (0.25)</td><td>Parallel-jaw gripper [-1, +1]</td><td>224 × 224 center crop</td></tr><tr><td><strong>Block Build</strong></td><td><code>block_build/bridge, block_build/castle</code></td><td class="num">0.050</td><td>Active (0.25)</td><td>Parallel-jaw gripper (continuous)</td><td>224 × 224 center crop</td></tr><tr><td><strong>Train Cargo</strong></td><td><code>train_cargo/load</code></td><td class="num">0.050</td><td>Active (0.25)</td><td>Parallel-jaw gripper [-1, +1]</td><td>224 × 224 center crop</td></tr><tr><td><strong>Wandwork</strong></td><td><code>wandwork/route, wandwork/circling</code></td><td class="num">0.050</td><td>Active (0.25)</td><td>Parallel-jaw gripper [-1, +1]</td><td>Full frame resized to 224 × 224</td></tr><tr><td><strong>Jump Start</strong></td><td><code>jump_start/basic, jump_start/advanced</code></td><td class="num">0.050</td><td>Active (0.25)</td><td>Parallel-jaw gripper [-1, +1]</td><td>Full frame resized to 224 × 224</td></tr><tr><td><strong>Bookcase Shelves</strong></td><td><code>bookcase_shelves/basic, bookcase_shelves/advanced</code></td><td class="num">0.050</td><td>Inert</td><td>Suction cup (on/off)</td><td>Full frame resized to 224 × 224</td></tr><tr><td><strong>Box Modules</strong></td><td><code>box_modules/basic, box_modules/advanced</code></td><td class="num">0.050</td><td>Inert</td><td>Parallel-jaw gripper (open/close)</td><td>Full frame resized to 224 × 224</td></tr><tr><td><strong>Desk Lamp</strong></td><td><code>desk_lamp/basic, desk_lamp/advanced</code></td><td class="num">0.050</td><td>Inert</td><td>Inert (contact pointer)</td><td>Full frame resized to 224 × 224</td></tr><tr><td><strong>Paper Cut</strong></td><td><code>paper_cut/basic, paper_cut/advanced</code></td><td class="num">0.050</td><td>Active (0.25)</td><td>Suction cup (on/off)</td><td>Full frame resized to 224 × 224</td></tr></tbody>
-    </table>
-  </div>
-</section>
-
-<section id="adapter" class="wrap chapter" aria-labelledby="adp-h">
-  <p class="eyebrow">04 / Custom Policy Adapter</p>
-  <h2 id="adp-h">Runnable Python adapter template.</h2>
-  <p class="note" style="margin-top:6px">Drop-in template matching <code>examples/adapters/custom_policy_adapter.py</code>. Works both in-process via <code>--policy</code> and over HTTP behind <code>examples/policy_server.py</code>.</p>
-  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy adapter code">Copy adapter code</button><pre tabindex="0"><code>from __future__ import annotations
-
-import numpy as np
-from vifbench.interface import ActionChunk, Instruction, Observation, uniform
-
-
-class CustomAdapterPolicy:
-    &quot;&quot;&quot;Minimal contract-compliant adapter template.&quot;&quot;&quot;
-
-    def __init__(self, num_frames: int = 16, chunk: int = 16, execute: int = 8):
-        if num_frames &lt; 1 or chunk &lt; 1 or not 1 &lt;= execute &lt;= chunk:
-            raise ValueError(&quot;num_frames &gt;= 1 and 1 &lt;= execute &lt;= chunk required&quot;)
-        self.num_frames = int(num_frames)
-        self.chunk = int(chunk)
-        self.execute = int(execute)
-        self.identity = {
-            &quot;name&quot;: &quot;custom-adapter-template&quot;,
-            &quot;sampler&quot;: f&quot;uniform_with_ends:{self.num_frames}&quot;,
-            &quot;chunk&quot;: self.chunk,
-            &quot;execute&quot;: self.execute,
-        }
-        self._context = None
-        self._text = None
-        self._contract = None
-        self._rng = np.random.default_rng(0)
-
-    def reset(self, instruction: Instruction, seed: int) -&gt; None:
-        self._rng = np.random.default_rng(seed)
-        self._contract = instruction.action_contract or {}
-        if instruction.frames is not None:
-            frames, _ = uniform(instruction.frames, self.num_frames)
-            self._context = frames.astype(np.float32) / 255.0
-            self._text = None
-        else:
-            self._context = None
-            self._text = instruction.text
-
-    def _predict_chunk(self, image: np.ndarray, state: np.ndarray) -&gt; np.ndarray:
-        &quot;&quot;&quot;Replace with model forward pass; returns float32 [chunk, 7].&quot;&quot;&quot;
-        _ = (image, state, self._context, self._text)
-        actions = np.zeros((self.chunk, 7), dtype=np.float32)
-        aux = (self._contract or {}).get(&quot;auxiliary&quot;, {})
-        if aux.get(&quot;inert&quot;):
-            actions[:, 6] = 0.0
-        return actions
-
-    def act(self, obs: Observation) -&gt; ActionChunk:
-        actions = self._predict_chunk(obs.image, obs.state)
-        return ActionChunk(np.clip(actions, -1.0, 1.0).astype(np.float32), execute=self.execute)</code></pre></div>
 </section>
 
 <section id="datasets" class="wrap chapter no-border" aria-labelledby="data-h">
-  <p class="eyebrow">05 / Training Datasets (LeRobot v3.0)</p>
-  <h2 id="data-h">22 Hugging Face repositories (39,252 training episodes, 120.87 GB).</h2>
-  <p class="note" style="margin-top:6px">Hosted under <a href="https://huggingface.co/robovif">huggingface.co/robovif ↗</a> in <a href="https://huggingface.co/collections/robovif/robovif-v10-full-22-family-dataset-suite-6b1ae87f20c3feec016cd99a">RoboVIF Full Suite (all 22 families) ↗</a> and <a href="https://huggingface.co/collections/robovif/robovif-lite-v10-6-family-rapid-prototyping-subset-6b1ae885cad86fb81384dc47">RoboVIF-Lite (6 families) ↗</a>. Each repository provides ~1,800 oracle demonstrations paired with observation-only video and ordinary-language instructions. About half of training episodes carry DART perturbations with oracle recoveries; all video instructions and evaluation cases are clean.</p>
+  <p class="eyebrow">02 / Training Datasets (LeRobot v3.0)</p>
+  <h2 id="data-h">22 Hugging Face repositories (39,252 episodes, 120.87 GB).</h2>
+  <p class="note" style="margin-top:6px">Hosted under <a href="https://huggingface.co/robovif">huggingface.co/robovif ↗</a> in <a href="https://huggingface.co/collections/robovif/robovif-v10-full-22-family-dataset-suite-6b1ae87f20c3feec016cd99a">Full Suite (22 families) ↗</a> and <a href="https://huggingface.co/collections/robovif/robovif-lite-v10-6-family-rapid-prototyping-subset-6b1ae885cad86fb81384dc47">RoboVIF-Lite (6 families) ↗</a>. Each repository provides ~1,800 oracle episodes (roughly half with perturbations and oracle recoveries) paired with clean 224 × 224 video instructions and ordinary-language captions.</p>
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy loader snippet">Copy loader snippet</button><pre tabindex="0"><code>from lerobot.datasets.lerobot_dataset import LeRobotDataset
 
-  <div class="columns" style="margin-top:18px">
-    <div>
-      <h3>LeRobot v3.0 dataset schema</h3>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th>Key</th><th>Shape / Type</th><th>Meaning</th></tr></thead>
-          <tbody>
-            <tr><td><code>observation.images.front</code></td><td>224 × 224 × 3 MP4</td><td>Fixed front camera observation (decode via <code>video_backend="pyav"</code>)</td></tr>
-            <tr><td><code>observation.state</code></td><td><code>float32[24]</code></td><td>Unified 24-D robot proprioception</td></tr>
-            <tr><td><code>action</code></td><td><code>float32[7]</code></td><td>Unified 20 Hz world-frame delta + tool command</td></tr>
-            <tr><td><code>instruction.video_reference</code></td><td><code>string</code></td><td>Relative path to paired 224 × 224 instruction clip (<code>instructions/episode_NNNNNN.mp4</code>)</td></tr>
-            <tr><td><code>mission_text</code></td><td><code>string</code></td><td>Ordinary-language sentence (language comparison only; <strong>excluded from main video benchmark</strong>)</td></tr>
-            <tr><td><code>task</code></td><td><code>string</code></td><td>Neutral constant string ("Do the task shown in the video instruction.")</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="table-caption">No oracle step boundaries, contact/press events, phase labels, or privileged simulator states are included.</p>
-    </div>
-    <div>
-      <h3>Download &amp; load with <code>LeRobotDataset</code> + PyAV</h3>
-      <p class="note" style="margin-top:6px">Pin the repository commit SHA when downloading snapshots, decode video clips via <code>video_backend="pyav"</code>, and read each paired instruction clip from <code>instruction.video_reference</code>.</p>
-      <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy loader code">Copy loader code</button><pre tabindex="0"><code>import json
-from pathlib import Path
-import av
-import numpy as np
-from huggingface_hub import HfApi, snapshot_download
-from lerobot.datasets.lerobot_dataset import LeRobotDataset
+ds = LeRobotDataset(&quot;robovif/touch_in_order-object&quot;, video_backend=&quot;pyav&quot;)
+sample = ds[0]  # observation.images.front, observation.state (24-D), action (7-D)
+clip_path = ds.root / sample[&quot;instruction.video_reference&quot;]  # 224x224 instruction clip</code></pre></div>
 
-
-def load_robovif_dataset(repo: str) -&gt; LeRobotDataset:
-    sha = HfApi(token=False).repo_info(repo, repo_type=&quot;dataset&quot;).sha
-    root = Path(&quot;snapshots&quot;) / repo.split(&quot;/&quot;, 1)[1] / sha
-    snapshot_download(repo_id=repo, repo_type=&quot;dataset&quot;, revision=sha,
-                      local_dir=root, token=False)
-    info = json.loads((root / &quot;meta/info.json&quot;).read_text())
-    excluded = set(info.get(&quot;vif_release&quot;, {}).get(&quot;excluded_episodes&quot;, []))
-    episodes = [i for i in range(info[&quot;total_episodes&quot;]) if i not in excluded]
-    return LeRobotDataset(repo, root=root, revision=sha, episodes=episodes,
-                          video_backend=&quot;pyav&quot;)
-
-
-# Example: download and load Touch in Order Object (~2.30 GB)
-ds = load_robovif_dataset(&quot;robovif/touch_in_order-object&quot;)
-clip_path = ds.root / ds[0][&quot;instruction.video_reference&quot;]
-with av.open(str(clip_path)) as container:
-    video = np.stack([f.to_ndarray(format=&quot;rgb24&quot;)
-                      for f in container.decode(video=0)])</code></pre></div>
-    </div>
-  </div>
-
-  <h3 style="margin-top:28px">All 22 Hugging Face dataset repositories</h3>
-  <div class="table-scroll">
+  <div class="table-scroll" style="margin-top:24px">
     <table>
       <thead>
         <tr>
-          <th class="sticky-col">Family</th><th>Hugging Face repo</th><th>Type</th>
-          <th class="num">Train eps</th><th class="num">Size (GB)</th><th>Lite</th>
+          <th class="sticky-col">Family</th>
+          <th>Hugging Face repo</th>
+          <th><a href="../benchmark/#taxonomy">Type</a></th>
+          <th class="num">Train eps</th>
+          <th class="num">Size (GB)</th>
+          <th><a href="../benchmark/#taxonomy">RoboVIF-Lite</a></th>
         </tr>
       </thead>
       <tbody>
-        <tr><td class="sticky-col"><a href="../families/touch-in-order-object/">Touch in Order Object</a></td><td><a href="https://huggingface.co/datasets/robovif/touch_in_order-object"><code>robovif/touch_in_order-object</code> ↗</a></td><td><span class="tag process">Process</span></td><td class="num">1,793</td><td class="num">2.30</td><td>Yes</td></tr><tr><td class="sticky-col"><a href="../families/touch-in-order-spatial/">Touch in Order Spatial</a></td><td><a href="https://huggingface.co/datasets/robovif/touch_in_order-spatial"><code>robovif/touch_in_order-spatial</code> ↗</a></td><td><span class="tag process">Process</span></td><td class="num">1,704</td><td class="num">2.22</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/organize-placement/">Organize Placement</a></td><td><a href="https://huggingface.co/datasets/robovif/organize-copy_placement"><code>robovif/organize-copy_placement</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,800</td><td class="num">4.77</td><td>Yes</td></tr><tr><td class="sticky-col"><a href="../families/organize-desk-zones/">Organize Desk Zones</a></td><td><a href="https://huggingface.co/datasets/robovif/organize-desk_zones"><code>robovif/organize-desk_zones</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,800</td><td class="num">4.25</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/pour-manner/">Pour Manner</a></td><td><a href="https://huggingface.co/datasets/robovif/pour_manner-pour_tea"><code>robovif/pour_manner-pour_tea</code> ↗</a></td><td><span class="tag process">Process</span></td><td class="num">1,787</td><td class="num">3.98</td><td>Yes</td></tr><tr><td class="sticky-col"><a href="../families/coloring-basic/">Coloring Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/coloring-basic"><code>robovif/coloring-basic</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,786</td><td class="num">1.52</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/coloring-advanced/">Coloring Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/coloring-advanced"><code>robovif/coloring-advanced</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,799</td><td class="num">3.69</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/block-build-bridge/">Block Build Bridge</a></td><td><a href="https://huggingface.co/datasets/robovif/block_build-bridge"><code>robovif/block_build-bridge</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,793</td><td class="num">7.10</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/block-build-castle/">Block Build Castle</a></td><td><a href="https://huggingface.co/datasets/robovif/block_build-castle"><code>robovif/block_build-castle</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,799</td><td class="num">6.09</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/train-cargo/">Train Cargo</a></td><td><a href="https://huggingface.co/datasets/robovif/train_cargo-load"><code>robovif/train_cargo-load</code> ↗</a></td><td><span class="tag process">Process</span></td><td class="num">1,800</td><td class="num">3.14</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/wandwork-route/">Wandwork Route</a></td><td><a href="https://huggingface.co/datasets/robovif/wandwork-route"><code>robovif/wandwork-route</code> ↗</a></td><td><span class="tag process">Process</span></td><td class="num">1,751</td><td class="num">1.10</td><td>Yes</td></tr><tr><td class="sticky-col"><a href="../families/wandwork-circling/">Wandwork Circling</a></td><td><a href="https://huggingface.co/datasets/robovif/wandwork-circling"><code>robovif/wandwork-circling</code> ↗</a></td><td><span class="tag process">Process</span></td><td class="num">1,650</td><td class="num">5.19</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/jump-start-basic/">Jump Start Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/jump_start-basic"><code>robovif/jump_start-basic</code> ↗</a></td><td><span class="tag process">Process</span></td><td class="num">1,798</td><td class="num">5.72</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/jump-start-advanced/">Jump Start Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/jump_start-advanced"><code>robovif/jump_start-advanced</code> ↗</a></td><td><span class="tag process">Process</span></td><td class="num">1,792</td><td class="num">5.91</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/bookcase-shelves-basic/">Bookcase Shelves Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/bookcase_shelves-basic"><code>robovif/bookcase_shelves-basic</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,800</td><td class="num">7.75</td><td>Yes</td></tr><tr><td class="sticky-col"><a href="../families/bookcase-shelves-advanced/">Bookcase Shelves Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/bookcase_shelves-advanced"><code>robovif/bookcase_shelves-advanced</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,800</td><td class="num">12.60</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/box-modules-basic/">Box Modules Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/box_modules-basic"><code>robovif/box_modules-basic</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,800</td><td class="num">6.15</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/box-modules-advanced/">Box Modules Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/box_modules-advanced"><code>robovif/box_modules-advanced</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,800</td><td class="num">9.47</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/desk-lamp-basic/">Desk Lamp Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/desk_lamp-basic"><code>robovif/desk_lamp-basic</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,800</td><td class="num">3.79</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/desk-lamp-advanced/">Desk Lamp Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/desk_lamp-advanced"><code>robovif/desk_lamp-advanced</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,800</td><td class="num">2.57</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/paper-cut-basic/">Paper Cut Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/paper_cut-basic"><code>robovif/paper_cut-basic</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,800</td><td class="num">7.97</td><td>Yes</td></tr><tr><td class="sticky-col"><a href="../families/paper-cut-advanced/">Paper Cut Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/paper_cut-advanced"><code>robovif/paper_cut-advanced</code> ↗</a></td><td><span class="tag result">Result</span></td><td class="num">1,800</td><td class="num">13.60</td><td>—</td></tr>
+        <tr><td class="sticky-col"><a href="../families/touch-in-order-object/">Touch in Order Object</a></td><td><a href="https://huggingface.co/datasets/robovif/touch_in_order-object"><code>robovif/touch_in_order-object</code> ↗</a></td><td><a class="tag process" href="../families/?filter=process" title="Process mission: order, manner, or trajectory">Process</a></td><td class="num">1,793</td><td class="num">2.30</td><td><a class="tag lite" href="../families/?filter=lite" title="RoboVIF-Lite: 6-family fast subset">RoboVIF-Lite</a></td></tr><tr><td class="sticky-col"><a href="../families/touch-in-order-spatial/">Touch in Order Spatial</a></td><td><a href="https://huggingface.co/datasets/robovif/touch_in_order-spatial"><code>robovif/touch_in_order-spatial</code> ↗</a></td><td><a class="tag process" href="../families/?filter=process" title="Process mission: order, manner, or trajectory">Process</a></td><td class="num">1,704</td><td class="num">2.22</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/organize-placement/">Organize Placement</a></td><td><a href="https://huggingface.co/datasets/robovif/organize-copy_placement"><code>robovif/organize-copy_placement</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,800</td><td class="num">4.77</td><td><a class="tag lite" href="../families/?filter=lite" title="RoboVIF-Lite: 6-family fast subset">RoboVIF-Lite</a></td></tr><tr><td class="sticky-col"><a href="../families/organize-desk-zones/">Organize Desk Zones</a></td><td><a href="https://huggingface.co/datasets/robovif/organize-desk_zones"><code>robovif/organize-desk_zones</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,800</td><td class="num">4.25</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/pour-manner/">Pour Manner</a></td><td><a href="https://huggingface.co/datasets/robovif/pour_manner-pour_tea"><code>robovif/pour_manner-pour_tea</code> ↗</a></td><td><a class="tag process" href="../families/?filter=process" title="Process mission: order, manner, or trajectory">Process</a></td><td class="num">1,787</td><td class="num">3.98</td><td><a class="tag lite" href="../families/?filter=lite" title="RoboVIF-Lite: 6-family fast subset">RoboVIF-Lite</a></td></tr><tr><td class="sticky-col"><a href="../families/coloring-basic/">Coloring Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/coloring-basic"><code>robovif/coloring-basic</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,786</td><td class="num">1.52</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/coloring-advanced/">Coloring Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/coloring-advanced"><code>robovif/coloring-advanced</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,799</td><td class="num">3.69</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/block-build-bridge/">Block Build Bridge</a></td><td><a href="https://huggingface.co/datasets/robovif/block_build-bridge"><code>robovif/block_build-bridge</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,793</td><td class="num">7.10</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/block-build-castle/">Block Build Castle</a></td><td><a href="https://huggingface.co/datasets/robovif/block_build-castle"><code>robovif/block_build-castle</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,799</td><td class="num">6.09</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/train-cargo/">Train Cargo</a></td><td><a href="https://huggingface.co/datasets/robovif/train_cargo-load"><code>robovif/train_cargo-load</code> ↗</a></td><td><a class="tag process" href="../families/?filter=process" title="Process mission: order, manner, or trajectory">Process</a></td><td class="num">1,800</td><td class="num">3.14</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/wandwork-route/">Wandwork Route</a></td><td><a href="https://huggingface.co/datasets/robovif/wandwork-route"><code>robovif/wandwork-route</code> ↗</a></td><td><a class="tag process" href="../families/?filter=process" title="Process mission: order, manner, or trajectory">Process</a></td><td class="num">1,751</td><td class="num">1.10</td><td><a class="tag lite" href="../families/?filter=lite" title="RoboVIF-Lite: 6-family fast subset">RoboVIF-Lite</a></td></tr><tr><td class="sticky-col"><a href="../families/wandwork-circling/">Wandwork Circling</a></td><td><a href="https://huggingface.co/datasets/robovif/wandwork-circling"><code>robovif/wandwork-circling</code> ↗</a></td><td><a class="tag process" href="../families/?filter=process" title="Process mission: order, manner, or trajectory">Process</a></td><td class="num">1,650</td><td class="num">5.19</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/jump-start-basic/">Jump Start Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/jump_start-basic"><code>robovif/jump_start-basic</code> ↗</a></td><td><a class="tag process" href="../families/?filter=process" title="Process mission: order, manner, or trajectory">Process</a></td><td class="num">1,798</td><td class="num">5.72</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/jump-start-advanced/">Jump Start Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/jump_start-advanced"><code>robovif/jump_start-advanced</code> ↗</a></td><td><a class="tag process" href="../families/?filter=process" title="Process mission: order, manner, or trajectory">Process</a></td><td class="num">1,792</td><td class="num">5.91</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/bookcase-shelves-basic/">Bookcase Shelves Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/bookcase_shelves-basic"><code>robovif/bookcase_shelves-basic</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,800</td><td class="num">7.75</td><td><a class="tag lite" href="../families/?filter=lite" title="RoboVIF-Lite: 6-family fast subset">RoboVIF-Lite</a></td></tr><tr><td class="sticky-col"><a href="../families/bookcase-shelves-advanced/">Bookcase Shelves Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/bookcase_shelves-advanced"><code>robovif/bookcase_shelves-advanced</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,800</td><td class="num">12.60</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/box-modules-basic/">Box Modules Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/box_modules-basic"><code>robovif/box_modules-basic</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,800</td><td class="num">6.15</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/box-modules-advanced/">Box Modules Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/box_modules-advanced"><code>robovif/box_modules-advanced</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,800</td><td class="num">9.47</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/desk-lamp-basic/">Desk Lamp Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/desk_lamp-basic"><code>robovif/desk_lamp-basic</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,800</td><td class="num">3.79</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/desk-lamp-advanced/">Desk Lamp Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/desk_lamp-advanced"><code>robovif/desk_lamp-advanced</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,800</td><td class="num">2.57</td><td>—</td></tr><tr><td class="sticky-col"><a href="../families/paper-cut-basic/">Paper Cut Basic</a></td><td><a href="https://huggingface.co/datasets/robovif/paper_cut-basic"><code>robovif/paper_cut-basic</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,800</td><td class="num">7.97</td><td><a class="tag lite" href="../families/?filter=lite" title="RoboVIF-Lite: 6-family fast subset">RoboVIF-Lite</a></td></tr><tr><td class="sticky-col"><a href="../families/paper-cut-advanced/">Paper Cut Advanced</a></td><td><a href="https://huggingface.co/datasets/robovif/paper_cut-advanced"><code>robovif/paper_cut-advanced</code> ↗</a></td><td><a class="tag result" href="../families/?filter=result" title="Result mission: final state only">Result</a></td><td class="num">1,800</td><td class="num">13.60</td><td>—</td></tr>
         <tr class="mean-row">
-          <td class="sticky-col">Total (22 repos)</td><td></td><td>14 Result · 8 Process</td>
+          <td class="sticky-col">Total (22 repos)</td><td></td><td>14 Result / 8 Process</td>
           <td class="num">39,252</td><td class="num">120.87</td><td>6</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="table-caption">Sizes are decimal GB. Code license: MIT; project-created data: CC BY 4.0.</p>
+  <p class="table-caption">Sizes are decimal GB. Code license: MIT; dataset license: CC BY 4.0.</p>
 </section>
 
 </main>
@@ -260,8 +91,9 @@ with av.open(str(clip_path)) as container:
   <a class="logo" href="../"><img src="../mark.svg" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../families/">22 Families</a>
-    <a href="../benchmark/">Protocol &amp; Results</a>
-    <a href="../guide/">Guide &amp; Datasets</a>
+    <a href="../benchmark/#taxonomy">Taxonomy</a>
+    <a href="../benchmark/#results">Results</a>
+    <a href="../guide/">Quickstart &amp; Data</a>
     <a href="../#citation">Citation</a>
     <a href="https://github.com/robovif/robovif">GitHub ↗</a>
     <a href="https://huggingface.co/robovif">Hugging Face ↗</a>

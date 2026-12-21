@@ -188,11 +188,34 @@ thead .sticky-col,tr.mean-row .sticky-col{background:var(--paper-alt)}
 
 /* Tags & Badges */
 .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tag{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:11px}
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:11px;line-height:1.45;white-space:nowrap}
+a.tag{text-decoration:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 .tag.process{border-color:var(--rust);color:var(--rust)}
+a.tag.process:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
 .tag.result{border-color:#3a6b5c;color:#285447}
+a.tag.result:hover{background:#285447;border-color:#285447;color:var(--paper)}
 .tag.lite{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+a.tag.lite:hover{background:var(--rust);border-color:var(--rust);color:#fff}
 .dark .tag.lite{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.dark a.tag.lite:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.reel figcaption .tag{padding:1px 7px;font-size:10.5px}
+.taxonomy-ref{font-size:13px;color:var(--muted);margin-left:6px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.taxonomy-ref:hover{color:var(--accent);text-decoration-color:var(--accent)}
+
+/* Taxonomy Legend & Concept Grid */
+.taxonomy-legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px;padding:12px 16px;background:var(--paper-alt);border:1px solid var(--line);border-radius:7px;font-size:13.5px;color:var(--muted)}
+.taxonomy-legend-item{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.taxonomy-legend-link{margin-left:auto;font-size:13.5px;color:var(--ink);white-space:nowrap}
+.taxonomy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px;margin-top:22px}
+.taxonomy-card{border-top:2px solid var(--line);padding-top:14px}
+.taxonomy-card.accent{border-top-color:var(--ink)}
+.taxonomy-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.taxonomy-card h3{font-size:21px}
+.taxonomy-card p{font-size:14.5px;color:var(--muted)}
+.taxonomy-card p+p{margin-top:8px}
+.taxonomy-card ul{margin:8px 0 0;padding-left:18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.taxonomy-card strong{color:var(--ink)}
+.group-title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 
 /* Families Catalog & Homepage Directory */
 .filter-bar{gap:10px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -245,7 +268,7 @@ thead .sticky-col,tr.mean-row .sticky-col{background:var(--paper-alt)}
 .copy-btn{position:absolute;top:8px;right:10px;background:#1d3b37;color:#eef4f1;border:1px solid #496661;border-radius:5px;padding:3px 10px;min-height:28px;font-size:12px}
 .copy-btn:hover{border-color:#ffc888;color:#ffc888}
 .quick{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr);gap:32px;align-items:start;margin-top:20px}
-.intro>*, .columns>*, .quick>*, .spec-grid>*, .contrib-grid>*, .rvp-grid>*, .home-groups>*{min-width:0}
+.intro>*, .columns>*, .quick>*, .spec-grid>*, .contrib-grid>*, .rvp-grid>*, .home-groups>*, .taxonomy-grid>*{min-width:0}
 .quick-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:18px;font-size:15px}
 
 /* Formula box */
@@ -262,7 +285,8 @@ thead .sticky-col,tr.mean-row .sticky-col{background:var(--paper-alt)}
 @media(max-width:780px){
   header{flex-wrap:wrap;padding:10px 0 6px}
   nav{order:3;width:100%;justify-content:space-between;gap:6px;font-size:14px;border-top:1px solid var(--line);padding-top:4px}
-  .intro,.columns,.quick,.cite-grid,.spec-grid,.contrib-grid,.rvp-grid,.home-groups{grid-template-columns:minmax(0,1fr);gap:22px}
+  .intro,.columns,.quick,.cite-grid,.spec-grid,.contrib-grid,.rvp-grid,.home-groups,.taxonomy-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .taxonomy-legend-link{margin-left:0}
   .intro>p{max-width:none}
   .reel-tools{flex-wrap:wrap;justify-content:center;gap:4px 18px}
   .reel-tools p{width:100%;text-align:center;font-size:13px}
