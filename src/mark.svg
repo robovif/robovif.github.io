@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36">
-<rect x="1" y="13" width="10" height="22" rx="1.6" fill="#397565"/>
-<rect x="33" y="13" width="10" height="22" rx="1.6" fill="#44648b"/>
-<rect x="1" y="1" width="42" height="10" rx="1.6" fill="#b55030"/>
-<circle cx="22" cy="25" r="7.5" fill="#d9a638"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- C3: Two-Tone Folded V (V + Play/Arrow Fusion) -->
+  <path fill="#162f2c" d="M7.63 11.59 Q6.70 9.60 8.90 9.60 L15.00 9.60 Q16.90 9.60 17.70 11.32 L31.00 39.93 Q31.63 41.29 32.94 40.55 L49.73 31.09 Q52.34 29.62 50.70 32.13 L37.23 52.85 Q35.70 55.20 32.90 55.20 L30.70 55.20 Q27.90 55.20 26.72 52.66 Z"/>
+  <path fill="#aa4324" d="M35.30 12.10 Q35.30 9.60 37.48 10.83 L55.12 20.77 Q57.30 22.00 55.12 23.23 L37.48 33.17 Q35.30 34.40 35.30 31.90 Z"/>
 </svg>

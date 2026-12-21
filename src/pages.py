@@ -32,7 +32,7 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261221e"
+ASSET_VER = "v2-20261221f"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Result": ("Result Mission", "result", "result", "Result Mission: final state only"),
@@ -129,14 +129,14 @@ def _shell(*, title: str, description: str, rel_root: str, active: str, body: st
 <meta name="description" content="{escape(description)}">
 <meta name="referrer" content="no-referrer">
 <title>{escape(title)}</title>
-<link rel="icon" href="{_p(rel_root, 'mark.svg')}">
+<link rel="icon" type="image/svg+xml" href="{_p(rel_root, 'mark.svg')}?v={ASSET_VER}">
 <link rel="stylesheet" href="{_p(rel_root, 'style.css')}?v={ASSET_VER}">
 <script src="{_p(rel_root, 'site.js')}?v={ASSET_VER}" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="{_p(rel_root, '')}"><img src="{_p(rel_root, 'mark.svg')}" alt="">RoboVIF</a>
+  <a class="logo" href="{_p(rel_root, '')}"><img src="{_p(rel_root, 'mark.svg')}?v={ASSET_VER}" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary">{nav_html}</nav>
   <a class="github" href="{GITHUB_REPO_URL}">GitHub ↗</a>
 </header>
@@ -144,7 +144,7 @@ def _shell(*, title: str, description: str, rel_root: str, active: str, body: st
 {body}
 </main>
 <footer class="wrap">
-  <a class="logo" href="{_p(rel_root, '')}"><img src="{_p(rel_root, 'mark.svg')}" alt="">RoboVIF</a>
+  <a class="logo" href="{_p(rel_root, '')}"><img src="{_p(rel_root, 'mark.svg')}?v={ASSET_VER}" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="{_p(rel_root, 'families/')}">22 Families</a>
     <a href="{_p(rel_root, 'benchmark/#taxonomy')}">Taxonomy</a>

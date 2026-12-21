@@ -41,8 +41,8 @@ button{background:none;border:0;padding:8px 0;min-height:42px}
 :focus-visible{outline:3px solid #df8528;outline-offset:3px}
 .skip{position:absolute;top:-100px;left:12px;background:var(--paper);color:var(--ink);padding:10px 14px;border:1px solid var(--ink);z-index:100}
 .skip:focus{top:8px}
-.logo{gap:10px;font-size:24px;letter-spacing:-.04em;color:var(--ink)}
-.logo img{width:34px;height:auto}
+.logo{gap:8px;font-size:24px;letter-spacing:-.04em;color:var(--ink)}
+.logo img{width:34px;height:34px;display:block;flex-shrink:0}
 .github{border:1px solid var(--ink);padding:7px 16px;border-radius:30px;font-size:14px;white-space:nowrap}
 .github:hover{background:var(--ink);color:var(--paper)}
 
@@ -292,7 +292,7 @@ a.tag.result:hover{background:#285447;border-color:#285447;color:var(--paper)}
 @media(max-width:620px){
   .wrap{width:92%}
   .logo{font-size:21px}
-  .logo img{width:28px}
+  .logo img{width:30px;height:30px}
   .github{padding:5px 12px;font-size:13px}
   .hero h1 span{display:block}
   .mobile-picks{display:flex;gap:6px;margin-bottom:10px;font-size:13.5px}
