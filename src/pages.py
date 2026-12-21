@@ -33,7 +33,7 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261221c"
+ASSET_VER = "v2-20261221d"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Result": ("Result Mission", "result", "result", "Result Mission: final state only"),
@@ -220,7 +220,7 @@ def render_homepage() -> str:
     <p class="affiliation">{escape(PAPER_AFFILIATION)}</p>
     <p class="author-notes"><sup>*</sup> Equal contribution · <sup>†</sup> Corresponding author</p>
   </div>
-  <p class="lead">Inferring task requirements from an observation-only video demonstration and fulfilling them in a new environment across 22 robotic manipulation families.</p>
+  <p class="lead">Show a robot an observation-only video demonstration and test whether it infers the mission and fulfills it in a new environment.</p>
   <div class="mobile-picks" role="group" aria-label="Select showcase recording">
     <button type="button" aria-pressed="true">Block Build</button>
     <button type="button" aria-pressed="false">Wandwork</button>
@@ -253,82 +253,77 @@ def render_homepage() -> str:
   </div>
   <div class="hero-sublinks">
     <a href="benchmark/#taxonomy">Taxonomy &amp; concepts →</a>
-    <a href="benchmark/#results">Paper results →</a>
+    <a href="benchmark/#results">All 22-family results →</a>
     <a href="guide/">Quickstart &amp; datasets →</a>
     <a href="#citation">BibTeX ↓</a>
   </div>
 </section>
 
-<section id="contributions" class="wrap chapter" aria-labelledby="contrib-heading">
+<section id="result-vs-process" class="wrap chapter" aria-labelledby="rvp-heading">
   <div class="intro">
-    <div><p class="eyebrow">01 / Benchmark Overview</p><h2 id="contrib-heading">Separating instruction following from scene priors.</h2></div>
-    <p>RoboVIF formalizes visual instruction following via LTL<sub>f</sub> missions (<a href="families/?filter=result">14 Result Mission</a>, <a href="families/?filter=process">8 Process Mission</a>) and counterfactual test cases pairing one fixed environment with mutually exclusive siblings. <a href="benchmark/#taxonomy">Full taxonomy &amp; protocol →</a></p>
+    <div><p class="eyebrow">01 / Result Mission vs. Process Mission</p><h2 id="rvp-heading">When the final frame is enough—and when only video tells the story.</h2></div>
+    <p>In a <strong>Result Mission</strong> (<a href="families/?filter=result">14 families</a>), fulfillment depends only on the settled final state. In a <strong>Process Mission</strong> (<a href="families/?filter=process">8 families</a>), events, order, manner, or trajectory also matter, so different missions can end in identical states. <a href="benchmark/#taxonomy">Definitions →</a></p>
   </div>
-  <div class="stat-strip" aria-label="Benchmark scale summary">
-    <div><div class="stat-val">22 / 12</div><div class="stat-lbl">Families across 12 groups (<a href="families/?filter=lite">6 RoboVIF-Lite</a>)</div></div>
-    <div><div class="stat-val">&gt;10M</div><div class="stat-lbl">Discrete missions (17 fam.) + 5 continuous families</div></div>
-    <div><div class="stat-val">39,252</div><div class="stat-lbl">LeRobot v3.0 training episodes (120.87 GB)</div></div>
-    <div><div class="stat-val">K = 3</div><div class="stat-lbl">Mutually exclusive siblings (<a href="benchmark/#taxonomy">K = 2</a> Jump Start Basic)</div></div>
-  </div>
+  <div class="rvp-grid">
+    <article class="rvp-col">
+      <div class="rvp-head">
+        <h3><a href="families/block-build-bridge/">Block Build Bridge</a></h3>
+        {_tag_link(r, "Result")}
+      </div>
+      <div class="rvp-media">
+        <img class="rvp-still" src="media/block_bridge-exec-end.jpg" alt="Final frame of Block Build Bridge showing two openings, two-cube piers, and slate blue then rust beams">
+        <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/block_bridge-exec-poster.jpg" data-src="media/block_bridge-exec.mp4" data-label="Full video · 3× scripted"></video>
+        <div class="media-badge"><span class="rvp-mode-label">Final frame (goal image)</span><span>640 × 512</span></div>
+      </div>
+      <p class="rvp-desc">The final frame uniquely specifies spans, pier height, and beam colors; video adds build-order guidance.</p>
+      <div class="rvp-switch" role="group" aria-label="Toggle Block Build Bridge view">
+        <button type="button" aria-pressed="true">Final frame (s<sub>H</sub>)</button>
+        <button type="button" aria-pressed="false">Full video (τ)</button>
+      </div>
+    </article>
 
-  <div style="margin-top:32px">
-    <h3>Headline paper results</h3>
-    <p class="note" style="margin-top:6px">12-group-weighted mean on a 0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across <a href="benchmark/#taxonomy">Held-out Environment (HE), Held-out Mission (HM), and Unseen Combinations (UC)</a>.</p>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th class="sticky-col" rowspan="2">Method</th>
-            <th colspan="2" class="group-th">Held-out env. (HE)</th>
-            <th colspan="2" class="group-th">Held-out mission (HM)</th>
-            <th colspan="2" class="group-th">Unseen comb. (UC, 9 fam.)</th>
-          </tr>
-          <tr>
-            <th class="num">Video</th><th class="num">Ord. lang.</th>
-            <th class="num">Video</th><th class="num">Ord. lang.</th>
-            <th class="num">Video</th><th class="num">Ord. lang.</th>
-          </tr>
-        </thead>
-        <tbody>{summary_trs}</tbody>
-      </table>
-    </div>
-    <p class="table-caption">*π<sub>0.5</sub> video reports the best fine-tuned recipe per family from the paper. †Zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases per family (1 sibling each). <a href="benchmark/#results">All 22 families &amp; format studies →</a></p>
-    <ul class="takeaways">
-      <li><strong>Mission generalization lags scene generalization:</strong> BC-Aux video drops from 49.2 HE to 37.1 HM, and recombining familiar elements on the 9 UC families drops to 18.2 (X-VLA 1.9).</li>
-      <li><strong>Video vs. language flips by cue structure:</strong> Video wins when spatial precision matters (X-VLA Touch Spatial HE: 94.6 vs. 5.4), while ordinary text wins on directly nameable targets (Touch Object HE: 100.0 vs. 2.0).</li>
-      <li><strong>Format precision &amp; multimodality:</strong> Technical coordinates narrow the gap to video (Paper Cut Basic HM: 3.6 → 66.7), and combining video + text on Wandwork Circling (K=4) reaches 64.0 HE vs. 29.0 text-only and 0.0 video-only.</li>
-    </ul>
-  </div>
-</section>
+    <article class="rvp-col is-process">
+      <div class="rvp-head">
+        <h3><a href="families/train-cargo/">Train Cargo</a></h3>
+        {_tag_link(r, "Process")}
+      </div>
+      <div class="rvp-media">
+        <img class="rvp-still" src="media/train_cargo-exec-end.jpg" alt="Final frame of Train Cargo where the upper rust crate occludes the mustard yellow label underneath">
+        <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/train_cargo-exec-poster.jpg" data-src="media/train_cargo-exec.mp4" data-label="Full video · 1.5× scripted"></video>
+        <div class="media-badge"><span class="rvp-mode-label">Final frame (goal image)</span><span>640 × 512</span></div>
+      </div>
+      <p class="rvp-desc">Upper crates conceal lower top-face labels at the end; only the video reveals bottom-to-top stacking order.</p>
+      <div class="rvp-switch" role="group" aria-label="Toggle Train Cargo view">
+        <button type="button" aria-pressed="true">Final frame (s<sub>H</sub>)</button>
+        <button type="button" aria-pressed="false">Full video (τ)</button>
+      </div>
+    </article>
 
-<section id="organize" class="wrap chapter" aria-labelledby="org-heading">
-  <div class="intro">
-    <div><p class="eyebrow">02 / Environment Transfer · Organize Placement</p><h2 id="org-heading">Same mission <span class="math">m</span>, rearranged scene <span class="math">e ≠ e′</span>.</h2></div>
-    <p>Instruction video (<span class="math">e′</span>) and test environment (<span class="math">e</span>) place objects and receptacles at different coordinates. Trajectory replay fails; fulfilling <span class="math">φ<sub>m</sub></span> transfers the demonstrated object-to-receptacle mapping.</p>
+    <article class="rvp-col is-process">
+      <div class="rvp-head">
+        <h3><a href="families/wandwork-circling/">Wandwork Circling</a></h3>
+        {_tag_link(r, "Process")}
+      </div>
+      <div class="rvp-media">
+        <img class="rvp-still" src="media/wand_circling-exec-end.jpg" alt="Final frame of Wandwork Circling showing three lit rune stones and docked wand after the trail has faded">
+        <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/wand_circling-exec-poster.jpg" data-src="media/wand_circling-exec.mp4" data-label="Full video · 2.5× scripted"></video>
+        <div class="media-badge"><span class="rvp-mode-label">Final frame (goal image)</span><span>640 × 512</span></div>
+      </div>
+      <p class="rvp-desc">Lit runes mark completed targets, but the fading trail leaves visiting order, turn count, and CW/CCW direction invisible at the end.</p>
+      <div class="rvp-switch" role="group" aria-label="Toggle Wandwork Circling view">
+        <button type="button" aria-pressed="true">Final frame (s<sub>H</sub>)</button>
+        <button type="button" aria-pressed="false">Full video (τ)</button>
+      </div>
+    </article>
   </div>
-  <div class="player" data-pair="organize" data-label="Organize Placement" data-autoplay="false">
-    <div class="pair">
-      <figure>
-        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 2×</small></figcaption>
-        <video preload="none" muted playsinline poster="media/organize_copy-inst-poster.jpg" src="media/organize_copy-inst.mp4" aria-label="Organize Placement video instruction in environment e prime"></video>
-      </figure>
-      <figure>
-        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 2×</small></figcaption>
-        <video preload="none" muted playsinline poster="media/organize_copy-exec-poster.jpg" src="media/organize_copy-exec.mp4" aria-label="Organize Placement scripted execution in rearranged test environment e"></video>
-      </figure>
-    </div>
-  </div>
-  <div class="under">
-    <p>Held-out environment example: distinct arm trajectories fulfill the same assignment.</p>
-    <a href="families/organize-placement/">Organize Placement details →</a>
-  </div>
+  <p class="note" style="margin-top:18px">Even on Result Missions, video outperforms last-frame goal images when execution strategy matters (e.g., Box Modules Basic HM: 30.7 vs. 8.0). <a href="benchmark/#formats">Format comparisons →</a></p>
 </section>
 
 <section id="missions" class="dark" aria-labelledby="pour-heading">
   <div class="wrap chapter no-border">
     <div class="intro">
-      <div><p class="eyebrow">03 / Counterfactual Test Case · Pour Manner</p><h2 id="pour-heading">Fixed test scene.<br><em>K = 3 mutually exclusive siblings.</em></h2></div>
-      <p>One fixed test environment <span class="math">e</span> is paired with <span class="math">K</span> mutually exclusive sibling missions cross-scored against each other; an instruction-blind policy is bounded at <span class="math">1/K</span> (33.3).</p>
+      <div><p class="eyebrow">02 / Counterfactual Evaluation</p><h2 id="pour-heading">How do we know a policy actually <em>followed the video?</em></h2></div>
+      <p>Every test case fixes the robot's starting environment and runs <span class="math">K</span> mutually exclusive demonstrations recorded in separate scenes (<span class="math">K = 3</span> in 21 families; <span class="math">K = 2</span> in Jump Start Basic). Guessing from the scene alone is capped at <span class="math">1/K</span> (33.3). We test both <a href="benchmark/#splits">Held-out Environments (HE) and Held-out Missions (HM)</a>.</p>
     </div>
     <div class="picks" role="group" aria-label="Select sibling mission for Pour Manner">
       <button type="button" aria-pressed="true" data-order="white-green"
@@ -364,93 +359,75 @@ def render_homepage() -> str:
       </div>
     </div>
     <div class="under">
-      <p>All three siblings end with all four cups filled; fulfillment depends on cup order and spout approach side.</p>
+      <p>Same starting tray, three conflicting demonstrations: all end with four full cups, so success requires matching both pouring order and spout side across rearranged scenes.</p>
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
         <a id="permalink" href="?order=white-green#missions">Copy pair link</a>
         <a href="families/pour-manner/">Pour Manner details →</a>
+        <a href="families/organize-placement/">See scene transfer example →</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="result-vs-process" class="wrap chapter" aria-labelledby="rvp-heading">
-  <div class="intro">
-    <div><p class="eyebrow">04 / Result vs. Process Missions</p><h2 id="rvp-heading">When the final frame suffices—and when it does not.</h2></div>
-    <p><strong>Result</strong> missions (14) judge only the settled final state <span class="math">s<sub>H</sub></span>; <strong>Process</strong> missions (8) also constrain events, order, manner, or trajectory along <span class="math">τ</span>. <a href="benchmark/#taxonomy">Taxonomy definitions →</a></p>
-  </div>
-  <div class="rvp-grid">
-    <article class="rvp-col">
-      <div class="rvp-head">
-        <h3><a href="families/block-build-bridge/">Block Build Bridge</a></h3>
-        {_tag_link(r, "Result")}
-      </div>
-      <div class="rvp-media">
-        <img class="rvp-still" src="media/block_bridge-exec-end.jpg" alt="Final frame of Block Build Bridge showing two openings, two-cube piers, and slate blue then rust beams">
-        <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/block_bridge-exec-poster.jpg" data-src="media/block_bridge-exec.mp4" data-label="Full video · 3× scripted"></video>
-        <div class="media-badge"><span class="rvp-mode-label">Final frame (goal image)</span><span>640 × 512</span></div>
-      </div>
-      <p class="rvp-desc">Final state <span class="math">s<sub>H</sub></span> uniquely specifies spans, pier height, and beam colors; video adds build sequence guidance.</p>
-      <div class="rvp-switch" role="group" aria-label="Toggle Block Build Bridge view">
-        <button type="button" aria-pressed="true">Final frame (s<sub>H</sub>)</button>
-        <button type="button" aria-pressed="false">Full video (τ)</button>
-      </div>
-    </article>
-
-    <article class="rvp-col is-process">
-      <div class="rvp-head">
-        <h3><a href="families/train-cargo/">Train Cargo</a></h3>
-        {_tag_link(r, "Process")}
-      </div>
-      <div class="rvp-media">
-        <img class="rvp-still" src="media/train_cargo-exec-end.jpg" alt="Final frame of Train Cargo where the upper rust crate occludes the mustard yellow label underneath">
-        <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/train_cargo-exec-poster.jpg" data-src="media/train_cargo-exec.mp4" data-label="Full video · 1.5× scripted"></video>
-        <div class="media-badge"><span class="rvp-mode-label">Final frame (goal image)</span><span>640 × 512</span></div>
-      </div>
-      <p class="rvp-desc">Upper crates conceal lower top-face labels in <span class="math">s<sub>H</sub></span>; only the full video exposes bottom-to-top stack order.</p>
-      <div class="rvp-switch" role="group" aria-label="Toggle Train Cargo view">
-        <button type="button" aria-pressed="true">Final frame (s<sub>H</sub>)</button>
-        <button type="button" aria-pressed="false">Full video (τ)</button>
-      </div>
-    </article>
-
-    <article class="rvp-col is-process">
-      <div class="rvp-head">
-        <h3><a href="families/wandwork-circling/">Wandwork Circling</a></h3>
-        {_tag_link(r, "Process")}
-      </div>
-      <div class="rvp-media">
-        <img class="rvp-still" src="media/wand_circling-exec-end.jpg" alt="Final frame of Wandwork Circling showing three lit rune stones and docked wand after the trail has faded">
-        <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/wand_circling-exec-poster.jpg" data-src="media/wand_circling-exec.mp4" data-label="Full video · 2.5× scripted"></video>
-        <div class="media-badge"><span class="rvp-mode-label">Final frame (goal image)</span><span>640 × 512</span></div>
-      </div>
-      <p class="rvp-desc">Lit runes show completed targets, but the fading trail leaves visiting order, turn count, and CW/CCW direction absent from <span class="math">s<sub>H</sub></span>.</p>
-      <div class="rvp-switch" role="group" aria-label="Toggle Wandwork Circling view">
-        <button type="button" aria-pressed="true">Final frame (s<sub>H</sub>)</button>
-        <button type="button" aria-pressed="false">Full video (τ)</button>
-      </div>
-    </article>
-  </div>
-  <p class="note" style="margin-top:18px">Even on Result missions, video demonstrations outperform last-frame goal images when execution strategy matters (e.g., Box Modules Basic HM: 30.7 vs. 8.0). <a href="benchmark/#formats">View full format studies →</a></p>
-</section>
-
 <section id="families" class="wrap chapter" aria-labelledby="fam-heading">
   <div class="intro">
-    <div><p class="eyebrow">05 / Task Coverage</p><h2 id="fam-heading">22 families in 12 family groups.</h2></div>
-    <p>Each family ships its own environment generator, oracle, evaluator, splits, and LeRobot v3.0 dataset. <a href="families/">Browse filterable catalog →</a> · <a href="families/?filter=lite">RoboVIF-Lite (6) →</a></p>
+    <div><p class="eyebrow">03 / Tasks</p><h2 id="fam-heading">22 manipulation families.</h2></div>
+    <p>Each family pairs an observation-only video demonstration with a rearranged test scene, formal evaluator, and LeRobot v3.0 dataset. <a href="families/">Browse filterable catalog →</a> · <a href="families/?filter=lite">RoboVIF-Lite (6) →</a></p>
   </div>
   <div class="home-groups">{''.join(group_cards)}</div>
 </section>
 
+<section id="results" class="wrap chapter" aria-labelledby="results-heading">
+  <div class="intro">
+    <div><p class="eyebrow">04 / Empirical Findings</p><h2 id="results-heading">How current policies perform—and where they break.</h2></div>
+    <p>Across 22 families (39,252 training episodes), policies generalize much better to new environments than to new missions, and video vs. language performance flips sharply depending on whether targets are spatial or directly nameable. <a href="benchmark/#results">All 22-family tables →</a></p>
+  </div>
+  <div class="stat-strip" aria-label="Benchmark scale summary">
+    <div><div class="stat-val">22</div><div class="stat-lbl">Manipulation families (<a href="families/?filter=lite">6 RoboVIF-Lite</a>)</div></div>
+    <div><div class="stat-val">&gt;10M</div><div class="stat-lbl">Discrete missions (17 fam.) + 5 continuous families</div></div>
+    <div><div class="stat-val">39,252</div><div class="stat-lbl">LeRobot v3.0 training episodes (120.87 GB)</div></div>
+    <div><div class="stat-val">K = 3</div><div class="stat-lbl">Mutually exclusive siblings (<a href="benchmark/#taxonomy">K = 2</a> Jump Start Basic)</div></div>
+  </div>
+
+  <div style="margin-top:28px">
+    <p class="note" style="margin-top:0">Macro mean across all 22 families on a 0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across <a href="benchmark/#taxonomy">Held-out Environment (HE), Held-out Mission (HM), and Unseen Combinations (UC)</a>.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="sticky-col" rowspan="2">Method</th>
+            <th colspan="2" class="group-th">Held-out env. (HE)</th>
+            <th colspan="2" class="group-th">Held-out mission (HM)</th>
+            <th colspan="2" class="group-th">Unseen comb. (UC, 9 fam.)</th>
+          </tr>
+          <tr>
+            <th class="num">Video</th><th class="num">Ord. lang.</th>
+            <th class="num">Video</th><th class="num">Ord. lang.</th>
+            <th class="num">Video</th><th class="num">Ord. lang.</th>
+          </tr>
+        </thead>
+        <tbody>{summary_trs}</tbody>
+      </table>
+    </div>
+    <p class="table-caption">Macro mean averages paired Basic/Advanced variants first (matching paper Table 1). *π<sub>0.5</sub> video reports the best fine-tuned recipe per family. †Zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases per family (1 sibling each). <a href="benchmark/#results">Inspect all 22 rows &amp; format studies →</a></p>
+    <ul class="takeaways">
+      <li><strong>Unseen missions remain the core bottleneck:</strong> BC-Aux video drops from 49.2 HE to 37.1 HM, and recombining familiar elements on the 9 UC families drops to 18.2 (X-VLA 1.9).</li>
+      <li><strong>Video vs. language flips by cue structure:</strong> Video wins when spatial precision matters (X-VLA Touch Spatial HE: 94.6 vs. 5.4), while ordinary text wins on directly nameable targets (Touch Object HE: 100.0 vs. 2.0).</li>
+      <li><strong>Precision &amp; multimodality matter:</strong> Technical coordinates close much of the gap to video (Paper Cut Basic HM: 3.6 → 66.7), and combining video + text on Wandwork Circling (K=4) reaches 64.0 HE vs. 29.0 text-only and 0.0 video-only.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="start" class="dark" aria-labelledby="start-heading">
   <div class="wrap chapter no-border">
-    <p class="eyebrow">06 / Quickstart</p>
+    <p class="eyebrow">05 / Get Started</p>
     <h2 id="start-heading">Run RoboVIF in one command.</h2>
     <div class="quick">
       <div>
         <p class="lead" style="font-size:17px">Evaluate Python or HTTP policies on any family, the 6-family <a href="families/?filter=lite">RoboVIF-Lite</a> subset, or all 22 families.</p>
         <div class="quick-links">
           <a href="guide/">Quickstart &amp; 22 HF datasets →</a>
-          <a href="benchmark/">Taxonomy &amp; paper tables →</a>
+          <a href="benchmark/">Taxonomy &amp; full results →</a>
           <a href="{GITHUB_REPO_URL}">Full docs on GitHub ↗</a>
         </div>
       </div>
@@ -462,7 +439,7 @@ def render_homepage() -> str:
 </section>
 
 <section id="citation" class="wrap chapter no-border" aria-labelledby="cite-heading">
-  <p class="eyebrow">07 / Citation</p>
+  <p class="eyebrow">06 / Citation</p>
   <h2 id="cite-heading">Cite RoboVIF</h2>
   <div class="cite-grid">
     <div>
@@ -478,7 +455,7 @@ def render_homepage() -> str:
 """
     return _shell(
         title=PAPER_TITLE,
-        description="RoboVIF: A Robotic Visual Instruction Following Benchmark across 22 manipulation families in 12 family groups with counterfactual video-instruction evaluation.",
+        description="RoboVIF: A Robotic Visual Instruction Following Benchmark across 22 manipulation families with counterfactual video-instruction evaluation.",
         rel_root=r,
         active="home",
         body=body,
@@ -514,7 +491,6 @@ def render_families_catalog() -> str:
         blocks.append(
             f'<section class="group-block" id="{g["id"]}">'
             f'<div class="group-head"><div>'
-            f'<p class="eyebrow" style="margin-bottom:6px">Family group · {len(entries)} {"family" if len(entries)==1 else "families"}</p>'
             f'<div class="group-title-row"><h2>{escape(g["name"])}</h2>{_tag_link(r, g["mission_class"], same_page_families=True)}</div>'
             f'</div><p>{escape(g["summary"])}</p></div>'
             f'<div class="group-rows{single_cls}">{"".join(entries)}</div>'
@@ -525,8 +501,8 @@ def render_families_catalog() -> str:
 <section class="page-head wrap">
   <div class="crumb"><a href="../">Home</a> / <span>Families</span></div>
   <p class="eyebrow">Task Catalog</p>
-  <h1>22 Families across 12 Family Groups</h1>
-  <p class="lead">Filter by mission type or the 6-family RoboVIF-Lite subset. Open any family for paired 640 × 512 instruction/execution videos, task rules, and benchmark scores.</p>
+  <h1>22 Manipulation Families</h1>
+  <p class="lead">Filter by mission type or the 6-family RoboVIF-Lite subset. Open any family for paired 640 × 512 instruction/execution videos, task rules, and baseline results.</p>
   <div class="taxonomy-legend" aria-label="Mission taxonomy legend">
     <span class="taxonomy-legend-item">{_tag_link(r, "Result", same_page_families=True)} <span>Final state only (14)</span></span>
     <span class="taxonomy-legend-item">{_tag_link(r, "Process", same_page_families=True)} <span>Order, manner, or trajectory matters (8)</span></span>
@@ -538,7 +514,7 @@ def render_families_catalog() -> str:
     <button type="button" data-filter="result" aria-pressed="false">Result Mission (14)</button>
     <button type="button" data-filter="process" aria-pressed="false">Process Mission (8)</button>
     <button type="button" data-filter="lite" aria-pressed="false">RoboVIF-Lite (6)</button>
-    <span class="filter-count" aria-live="polite">Showing 22 of 22 families (12 family groups)</span>
+    <span class="filter-count" aria-live="polite">Showing 22 of 22 families</span>
   </div>
 </section>
 <div class="wrap">
@@ -547,7 +523,7 @@ def render_families_catalog() -> str:
 """
     return _shell(
         title="Families (22) · RoboVIF",
-        description="Browse all 22 RoboVIF robotic manipulation families across 12 family groups with Result, Process, and RoboVIF-Lite filters.",
+        description="Browse all 22 RoboVIF robotic manipulation families with Result Mission, Process Mission, and RoboVIF-Lite filters.",
         rel_root=r,
         active="families",
         body=body,
@@ -639,8 +615,8 @@ def render_family_page(idx: int) -> str:
 </section>
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
-  <p class="eyebrow">Paper Benchmark Reference</p>
-  <h2 id="scores-heading">Baseline results on {escape(f['name'])}.</h2>
+  <p class="eyebrow">Baseline Results</p>
+  <h2 id="scores-heading">Policy performance on {escape(f['name'])}.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, <span class="sr">Success</span> <span class="pg">(Progress)</span>; see <a href="../../benchmark/#taxonomy">HE/HM/UC definitions</a> and <a href="../../benchmark/#results">full paper tables</a>. Need install or CLI usage? See <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>
@@ -711,7 +687,7 @@ def render_benchmark_page() -> str:
                 f'<tr><td class="sticky-col"><a href="../families/{slug}/">{escape(f["name"])}</a></td>{cells}</tr>'
             )
         mean_cells = "".join(f'<td class="num">{_fmt_sp(MAIN_RESULTS_MEAN[c])}</td>' for c in cols)
-        trs.append(f'<tr class="mean-row"><td class="sticky-col">12-group mean</td>{mean_cells}</tr>')
+        trs.append(f'<tr class="mean-row"><td class="sticky-col">Macro mean*</td>{mean_cells}</tr>')
         return "".join(trs)
 
     he_cols = ["he_bc_v", "he_bc_l", "he_xv_v", "he_xv_l", "he_pi_v", "he_pi_l", "he_ic_v"]
@@ -727,7 +703,7 @@ def render_benchmark_page() -> str:
             + "</tr>"
         )
     uc_rows.append(
-        '<tr class="mean-row"><td class="sticky-col">Group mean (6 groups)</td>'
+        '<tr class="mean-row"><td class="sticky-col">Macro mean*</td>'
         + "".join(f'<td class="num">{_fmt_sp(UC_RESULTS_MEAN[c])}</td>' for c in ["bc_v", "bc_l", "xv_v", "xv_l", "pi_v", "pi_l", "ic_v"])
         + "</tr>"
     )
@@ -771,14 +747,14 @@ def render_benchmark_page() -> str:
     body = f"""
 <section class="page-head wrap">
   <div class="crumb"><a href="../">Home</a> / <span>Benchmark</span></div>
-  <p class="eyebrow">Taxonomy, Protocol &amp; Paper Results</p>
-  <h1>Benchmark Taxonomy &amp; Results</h1>
-  <p class="lead">Canonical definitions of RoboVIF's mission taxonomy, counterfactual evaluation protocol, generalization splits, and verified paper tables (0–100 scale, one decimal).</p>
+  <p class="eyebrow">Taxonomy, Protocol &amp; Results</p>
+  <h1>Benchmark Protocol &amp; Results</h1>
+  <p class="lead">Definitions of RoboVIF's mission types, evaluation splits, scoring rules, and full baseline results across all 22 families (0–100 scale, one decimal).</p>
 </section>
 
 <section id="taxonomy" class="wrap chapter" aria-labelledby="tax-h">
-  <p class="eyebrow">01 / Mission Taxonomy &amp; Benchmark Concepts</p>
-  <h2 id="tax-h">Core concepts used across the site.</h2>
+  <p class="eyebrow">01 / Benchmark Concepts</p>
+  <h2 id="tax-h">Key terms used across the site.</h2>
   <div class="taxonomy-grid">
     <article class="taxonomy-card accent">
       <div class="taxonomy-card-head">
@@ -798,9 +774,9 @@ def render_benchmark_page() -> str:
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
-        <h3>12 Family Groups / 22 Families</h3>
+        <h3>22 Task Families</h3>
       </div>
-      <p>Ten paired Basic/Advanced or dual-variant groups plus two single-family groups (Pour Manner, Train Cargo): <strong>17 discrete families</strong> (&gt;10M missions) and <strong>5 continuous families</strong> (Desk Lamp Basic/Advanced, Paper Cut Basic/Advanced, Touch in Order Spatial), totaling <strong>39,252</strong> training episodes (120.87 GB). <a href="../families/">Browse catalog →</a></p>
+      <p>22 manipulation families (including paired Basic/Advanced variants): <strong>17 discrete families</strong> (&gt;10M missions) and <strong>5 continuous families</strong> (Desk Lamp Basic/Advanced, Paper Cut Basic/Advanced, Touch in Order Spatial), totaling <strong>39,252</strong> training episodes (120.87 GB). <a href="../families/">Browse catalog →</a></p>
     </article>
 
     <article class="taxonomy-card">
@@ -822,14 +798,14 @@ def render_benchmark_page() -> str:
       <div class="taxonomy-card-head">
         <h3>Generalization Splits (HE / HM / UC)</h3>
       </div>
-      <p><strong>HE</strong> (Held-out Environment): trained missions in unseen environments (22 families). <strong>HM</strong> (Held-out Mission): unseen missions absent from training in new environments (22 families). <strong>UC</strong> (Unseen Combinations): withheld recombinations of familiar components (9 families across 6 groups). <a href="#splits">Split rules ↓</a></p>
+      <p><strong>HE</strong> (Held-out Environment): trained missions in unseen environments (22 families). <strong>HM</strong> (Held-out Mission): unseen missions absent from training in new environments (22 families). <strong>UC</strong> (Unseen Combinations): withheld recombinations of familiar components (9 participating families). <a href="#splits">Split rules ↓</a></p>
     </article>
   </div>
 </section>
 
 <section id="splits" class="wrap chapter" aria-labelledby="splits-h">
-  <p class="eyebrow">02 / Evaluation Protocol &amp; Splits</p>
-  <h2 id="splits-h">Five split roles &amp; rollout contract.</h2>
+  <p class="eyebrow">02 / Evaluation Splits &amp; Rules</p>
+  <h2 id="splits-h">How policies are tested and scored.</h2>
   <div class="table-scroll">
     <table>
       <thead><tr><th>Split</th><th>CLI key</th><th>Missions</th><th>Environments</th><th>Role</th></tr></thead>
@@ -837,7 +813,7 @@ def render_benchmark_page() -> str:
         <tr><td><strong>Train</strong></td><td><code>train</code></td><td>Training-eligible missions</td><td>~1,800 oracle episodes / family</td><td>Training only</td></tr>
         <tr><td><strong>Validation</strong></td><td><code>validation</code></td><td>Trained missions</td><td>Held-out validation scenes</td><td>Checkpoint selection only</td></tr>
         <tr><td><strong>Held-out environment (HE)</strong></td><td><code>heldout_scene</code></td><td>Trained missions</td><td>Unseen environments</td><td>Reported: 50 cases × K siblings (22 families)</td></tr>
-        <tr><td><strong>Unseen combination (UC)</strong></td><td><code>unseen_combination</code></td><td>Withheld combinations of familiar parts</td><td>Fresh environments</td><td>Reported: 9 participating families (6 groups)</td></tr>
+        <tr><td><strong>Unseen combination (UC)</strong></td><td><code>unseen_combination</code></td><td>Withheld combinations of familiar parts</td><td>Fresh environments</td><td>Reported: 9 participating families</td></tr>
         <tr><td><strong>Held-out mission (HM)</strong></td><td><code>heldout_mission</code></td><td>Family-specific held-out unit / cell</td><td>New environments</td><td>Reported: 50 cases × K siblings (22 families)</td></tr>
       </tbody>
     </table>
@@ -850,9 +826,9 @@ def render_benchmark_page() -> str:
 </section>
 
 <section id="results" class="wrap chapter" aria-labelledby="res-h">
-  <p class="eyebrow">03 / Verified Paper Results</p>
-  <h2 id="res-h">Main benchmark results across all 22 families.</h2>
-  <p class="note" style="margin-top:8px">Paper Table 1 on a 0–100 scale as <span class="sr">Success</span> <span class="pg">(Progress)</span>. Mean row weights the 12 family groups equally. See <a href="../families/">individual family pages</a> for specs and videos.</p>
+  <p class="eyebrow">03 / Baseline Results</p>
+  <h2 id="res-h">How current policies perform across all 22 families.</h2>
+  <p class="note" style="margin-top:8px">Results on a 0–100 scale as <span class="sr">Success</span> <span class="pg">(Progress)</span>. See <a href="../families/">individual family pages</a> for videos and task rules.</p>
 
   <div data-tabs style="margin-top:18px">
     <div class="tabs" role="tablist" aria-label="Benchmark table split view">
@@ -914,9 +890,9 @@ def render_benchmark_page() -> str:
       </div>
     </div>
   </div>
-  <p class="table-caption">Per-family, per-modality policies evaluated on up to 50 cases × K siblings per split; π<sub>0.5</sub> video reports the stronger fine-tuning recipe per family from the paper; zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases (1 sibling each).</p>
+  <p class="table-caption">*Macro mean averages paired Basic/Advanced (or dual-variant) families first before averaging across task types, matching paper Table 1 &amp; Table 2. Per-family, per-modality policies are evaluated on up to 50 cases × K siblings per split; π<sub>0.5</sub> video reports the stronger fine-tuning recipe per family; zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases (1 sibling each).</p>
 
-  <h3 style="margin-top:32px">Unseen combinations (UC · 9 families across 6 groups)</h3>
+  <h3 style="margin-top:32px">Unseen combinations (UC · 9 families)</h3>
   <div class="table-scroll">
     <table>
       <thead>
@@ -936,8 +912,8 @@ def render_benchmark_page() -> str:
 </section>
 
 <section id="formats" class="wrap chapter no-border" aria-labelledby="fmt-h">
-  <p class="eyebrow">04 / Instruction Format Studies</p>
-  <h2 id="fmt-h">Goal images, technical text, pointers &amp; multimodal inputs.</h2>
+  <p class="eyebrow">04 / Instruction Format Comparisons</p>
+  <h2 id="fmt-h">Video vs. goal images, text, pointers, and multimodal inputs.</h2>
   <p class="note" style="margin-top:8px">Public releases pair video with ordinary language; the tables below summarize the paper's diagnostic instruction-format comparisons.</p>
   <div class="columns">
     <div>

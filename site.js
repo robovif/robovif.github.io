@@ -420,7 +420,6 @@ function initFamilyFilters() {
   function apply(rawFilter, push) {
     const filter = normalizeFilter(rawFilter)
     let shown = 0
-    let groupsShown = 0
     entries.forEach(entry => {
       const tags = (entry.dataset.tags || '').split(' ')
       const match = filter === 'all' || tags.includes(filter)
@@ -430,12 +429,11 @@ function initFamilyFilters() {
     groups.forEach(group => {
       const hasVisible = all('.fam-entry', group).some(e => !e.hidden)
       group.hidden = !hasVisible
-      if (hasVisible) groupsShown += 1
     })
     const idx = Math.max(0, buttons.findIndex(b => b.dataset.filter === filter))
     selectPressed(buttons, idx)
     if (counter) {
-      counter.textContent = 'Showing ' + shown + ' of ' + entries.length + ' families (' + groupsShown + ' family ' + (groupsShown === 1 ? 'group' : 'groups') + ')'
+      counter.textContent = 'Showing ' + shown + ' of ' + entries.length + ' families'
     }
     if (push) {
       const target = filter === 'all' ? location.pathname : location.pathname + '?filter=' + encodeURIComponent(filter)
