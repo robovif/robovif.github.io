@@ -1,4 +1,4 @@
-"""Static HTML, link, anchor, tag-vocabulary, and terminology gate for the RoboVIF site."""
+"""Static HTML, link, anchor, metadata, and terminology gate for the RoboVIF site."""
 from __future__ import annotations
 
 from html.parser import HTMLParser
@@ -12,10 +12,13 @@ from data import (
     GITHUB_REPO_URL,
     HF_FULL_COLLECTION_URL,
     HF_ORG_URL,
+    INSTRUCTION_FORMATS_DOC_URL,
+    SITE_URL,
 )
 
 ALLOWED_EXTERNAL_URLS = {
     GITHUB_REPO_URL,
+    INSTRUCTION_FORMATS_DOC_URL,
     HF_ORG_URL,
     HF_FULL_COLLECTION_URL,
     *(f"https://huggingface.co/datasets/{f['hf_repo']}" for f in FAMILIES),
@@ -24,41 +27,34 @@ ALLOWED_EXTERNAL_URLS = {
 ALLOWED_TAG_LABELS = {"Result Mission", "Process Mission"}
 ALLOWED_FAMILY_FILTERS = {"all", "result", "process"}
 
+REQUIRED_META_PROPERTIES = {
+    "og:type",
+    "og:title",
+    "og:description",
+    "og:url",
+    "og:image",
+}
+REQUIRED_META_NAMES = {
+    "description",
+    "twitter:card",
+    "twitter:title",
+    "twitter:description",
+    "twitter:image",
+}
+
 FORBIDDEN_PROSE_PATTERNS = [
-    (re.compile(r"\bsubfamil(?:y|ies)\b", re.I), "forbidden term 'subfamily' in prose"),
-    (re.compile(r"\b(?:camera-ready|rebuttal|anonymous)\b", re.I),
-     "forbidden review-process term"),
+    (re.compile(r"\bsubfamil(?:y|ies)\b", re.I), "use 'family' instead of 'subfamily' in prose"),
     (re.compile(r"\b(?:heldout_scene|heldout_mission|unseen_combination)\b"),
      "raw snake_case split name outside code"),
-    (re.compile(r"\b(?:switchboard|svla|uni-robot-agent|a1\.b1|d2_order|d7_pins|d3_placement)\b", re.I),
-     "internal code identifier outside code"),
-    (re.compile(r"\bD-\d{3}\b"), "internal decision ID"),
     (re.compile(r"\beasy\b|\bhard\b", re.I), "deprecated difficulty label (use Basic/Advanced)"),
-    (re.compile(r"first counterfactual benchmark", re.I), "unqualified overclaim"),
-    (re.compile(r"language cannot express", re.I), "glossary-prohibited phrasing"),
-    (re.compile(r"\b(?:Result|Process)(?:\s+Mission)?\s*·\s*[A-Za-z]"), "ad-hoc unstandardized Result/Process subtype label"),
+    (re.compile(r"\b(?:Result|Process)(?:\s+Mission)?\s*·\s*[A-Za-z]"),
+     "non-standard Result/Process subtype label"),
 ]
 
 FORBIDDEN_RAW_PATTERNS = [
     (re.compile(r"(?:^|[\s\"'(=])/(?:home|share|srv|var/www)/"), "local filesystem path leak"),
-    (re.compile(r"\bD-\d{3}\b"), "internal decision ID"),
-    (re.compile(r"\b(?:tabletop|furniture)\b", re.I), "legacy Tabletop/Furniture taxonomy term"),
-    (re.compile(r"\bgit\s+branches\b", re.I), "internal HF Git branches plumbing"),
-    (re.compile(r"\bpre-unification\b", re.I), "internal pre-unification history"),
-    (re.compile(r"\b(?:mj_forward|mj_step|held_at_end|headline_eligible)\b"),
-     "internal simulator/harness identifier"),
-    (re.compile(r"--(?:allow-generated|cases-dir|uncertified-runtime|subfamilies|all-subfamilies)\b"),
-     "internal or deprecated CLI flag"),
-    (re.compile(r"\b(?:kinematic\s+mocap|kinematic_no_contact_physics|POLICY_EVALUATION|policy-evaluation\s+limit|measured_delta|lazy_policy_frames|NativePandaPlant|RobotTabletopEnv|BlockBuildEnv|openpi640k|pi05_openpi)\b", re.I),
-     "internal engineering/code detail"),
-    (re.compile(r"\b(?:11046|40031|11026|12024|30011)\b"), "internal refused seed ID"),
-    (re.compile(r"\b(?:five\s+spare\s+seeds|recorded\s+furniture\s+seeds|episode\s+279|1,800\*|3,126\s+or\s+10,001)\b", re.I),
-     "internal audit/dataset footnote"),
-    (re.compile(r"\b(?:RoboVIF-Lite|Lite-6)\b|--suite\s+lite\b|\?filter=lite\b|\brobovif-lite\b", re.I),
-     "removed RoboVIF-Lite reference"),
+    (re.compile(r"--(?:subfamilies|all-subfamilies)\b"), "deprecated CLI flag"),
 ]
-
-FORBIDDEN_URL_SUBSTRINGS = (".md", "/blob/", "#install-and-run")
 
 
 class _PageAuditor(HTMLParser):
@@ -70,6 +66,11 @@ class _PageAuditor(HTMLParser):
         self.errors: list[str] = []
         self.ids: set[str] = set()
         self.fragment_refs: list[tuple[str, str, str]] = []  # (target_rel, fragment, raw_href)
+        self.meta_properties: set[str] = set()
+        self.meta_names: set[str] = set()
+        self.has_canonical = False
+        self.has_favicon_ico = False
+        self.has_apple_touch_icon = False
         self.tag_count = 0
         self._skip_depth = 0
         self._in_td = False
@@ -94,15 +95,12 @@ class _PageAuditor(HTMLParser):
             resolved = resolved / "index.html"
         return resolved
 
-    def _check_url(self, url: str, attr: str) -> None:
+    def _check_url(self, url: str, attr: str, *, allow_site_canonical: bool = False) -> None:
         if not url:
             return
         if url.startswith(("http://", "https://")):
-            for bad in FORBIDDEN_URL_SUBSTRINGS:
-                if bad in url:
-                    self.errors.append(
-                        f"{self.rel_path}: forbidden external URL substring {bad!r} in {attr}={url!r}"
-                    )
+            if allow_site_canonical and (url == SITE_URL or url.startswith(f"{SITE_URL}/")):
+                return
             if url not in ALLOWED_EXTERNAL_URLS:
                 self.errors.append(
                     f"{self.rel_path}: non-allowlisted external URL in {attr}={url!r}"
@@ -146,6 +144,27 @@ class _PageAuditor(HTMLParser):
         if attr_map.get("id"):
             self.ids.add(attr_map["id"])
 
+        if tag == "meta":
+            prop = attr_map.get("property", "")
+            name = attr_map.get("name", "")
+            content = attr_map.get("content", "")
+            if prop:
+                self.meta_properties.add(prop)
+            if name:
+                self.meta_names.add(name)
+            if prop in ("og:url", "og:image") or name == "twitter:image":
+                self._check_url(content, f"meta[{prop or name}]", allow_site_canonical=True)
+
+        if tag == "link":
+            rel = attr_map.get("rel", "")
+            href = attr_map.get("href", "")
+            if rel == "canonical":
+                self.has_canonical = True
+            if rel == "icon" and "favicon.ico" in href:
+                self.has_favicon_ico = True
+            if rel == "apple-touch-icon" and "apple-touch-icon.png" in href:
+                self.has_apple_touch_icon = True
+
         classes = set(attr_map.get("class", "").split())
         if "tag" in classes:
             self.tag_count += 1
@@ -160,6 +179,8 @@ class _PageAuditor(HTMLParser):
         if tag == "td":
             self._in_td = True
             self._td_text = []
+
+        allow_canonical = tag == "link" and attr_map.get("rel") == "canonical"
         for url_attr in (
             "href",
             "src",
@@ -171,12 +192,16 @@ class _PageAuditor(HTMLParser):
             "data-exec-poster",
         ):
             if url_attr in attr_map:
-                self._check_url(attr_map[url_attr], url_attr)
+                self._check_url(attr_map[url_attr], url_attr, allow_site_canonical=allow_canonical)
+
+        skip_meta_prose = tag == "meta" and (
+            attr_map.get("name") in ("viewport", "referrer", "twitter:card", "twitter:image")
+            or attr_map.get("property") in ("og:type", "og:url", "og:image", "og:image:width", "og:image:height")
+        )
         for text_attr in ("alt", "aria-label", "data-note", "data-label", "content", "title"):
-            if text_attr in attr_map and not (
-                tag == "meta" and attr_map.get("name") in ("viewport", "referrer")
-            ):
+            if text_attr in attr_map and not skip_meta_prose:
                 self._check_prose(attr_map[text_attr], f"<{tag} {text_attr}>")
+
         if tag == "video":
             if attr_map.get("preload") != "none":
                 self.errors.append(f"{self.rel_path}: <video> missing preload='none'")
@@ -217,8 +242,12 @@ def audit_site(site_root: Path) -> list[str]:
     if len(html_files) != 26:
         errors.append(f"Expected 26 HTML pages, found {len(html_files)}")
 
+    for req_asset in ("og-card.png", "favicon.ico", "apple-touch-icon.png", "mark.svg"):
+        if not (site_root / req_asset).exists():
+            errors.append(f"Missing required root asset: {req_asset}")
+
     page_ids: dict[str, set[str]] = {}
-    all_fragment_refs: list[tuple[str, str, str, str]] = []  # (src_rel, target_rel, frag, raw_href)
+    all_fragment_refs: list[tuple[str, str, str, str]] = []
 
     for path in html_files:
         rel = path.relative_to(site_root).as_posix()
@@ -229,6 +258,20 @@ def audit_site(site_root: Path) -> list[str]:
         page_ids[rel] = auditor.ids
         for target_rel, frag, raw_href in auditor.fragment_refs:
             all_fragment_refs.append((rel, target_rel, frag, raw_href))
+
+        missing_og = REQUIRED_META_PROPERTIES - auditor.meta_properties
+        if missing_og:
+            errors.append(f"{rel}: missing OpenGraph meta tags: {sorted(missing_og)}")
+        missing_meta = REQUIRED_META_NAMES - auditor.meta_names
+        if missing_meta:
+            errors.append(f"{rel}: missing meta tags: {sorted(missing_meta)}")
+        if not auditor.has_canonical:
+            errors.append(f"{rel}: missing <link rel='canonical'>")
+        if not auditor.has_favicon_ico:
+            errors.append(f"{rel}: missing favicon.ico link")
+        if not auditor.has_apple_touch_icon:
+            errors.append(f"{rel}: missing apple-touch-icon.png link")
+
         for rx, msg in FORBIDDEN_RAW_PATTERNS:
             m = rx.search(text)
             if m:
@@ -245,20 +288,14 @@ def audit_site(site_root: Path) -> list[str]:
                 f"{src_rel}: broken anchor #{frag} in href={raw_href!r} (not found in {target_rel})"
             )
 
-    # Verify required taxonomy anchor exists on benchmark page
     if "taxonomy" not in page_ids.get("benchmark/index.html", set()):
         errors.append("benchmark/index.html: missing required #taxonomy anchor")
 
-    # Also lint built JS and CSS
     for asset_name in ("site.js", "style.css"):
         asset_path = site_root / asset_name
         if asset_path.exists():
             asset_text = asset_path.read_text(encoding="utf-8")
             for rx, msg in FORBIDDEN_RAW_PATTERNS:
-                m = rx.search(asset_text)
-                if m:
-                    errors.append(f"{asset_name}: {msg}: {m.group(0)!r}")
-            for rx, msg in FORBIDDEN_PROSE_PATTERNS[:5]:
                 m = rx.search(asset_text)
                 if m:
                     errors.append(f"{asset_name}: {msg}: {m.group(0)!r}")

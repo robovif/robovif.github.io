@@ -15,7 +15,11 @@ BIBTEX_CITATION = """@article{liu2026robovif,
   url     = {https://robovif.github.io}
 }"""
 
+SITE_URL = "https://robovif.github.io"
 GITHUB_REPO_URL = "https://github.com/robovif/robovif"
+INSTRUCTION_FORMATS_DOC_URL = (
+    "https://github.com/robovif/robovif/blob/main/docs/instruction_formats.md"
+)
 HF_ORG_URL = "https://huggingface.co/robovif"
 HF_FULL_COLLECTION_URL = (
     "https://huggingface.co/collections/robovif/"
@@ -109,7 +113,7 @@ FAMILY_GROUPS: list[dict] = [
     },
 ]
 
-# Main benchmark table (paper Table 1: tab_results_main.tex).
+# Main benchmark table (paper Table 1).
 # Every entry is (success, progress) on a 0-100 scale, 1 decimal, no % sign.
 # Keys match family slug.
 MAIN_RESULTS: dict[str, dict[str, tuple[float, float]]] = {
@@ -357,10 +361,10 @@ MAIN_RESULTS: dict[str, dict[str, tuple[float, float]]] = {
     },
 }
 
-# Paper Table 1 exact order (matches tab_results_main.tex)
+# Paper Table 1 display order
 MAIN_TABLE_ORDER: list[str] = list(MAIN_RESULTS.keys())
 
-# Published 12-group-weighted means from tab_results_main.tex
+# Published macro-averaged means from paper Table 1
 MAIN_RESULTS_MEAN: dict[str, tuple[float, float]] = {
     "he_bc_v": (49.2, 58.9), "he_bc_l": (49.3, 60.0),
     "he_xv_v": (28.2, 38.6), "he_xv_l": (33.3, 44.6),
@@ -373,7 +377,7 @@ MAIN_RESULTS_MEAN: dict[str, tuple[float, float]] = {
     "zs_vlm_v": (22.9, 34.6), "zs_vlm_l": (22.5, 34.1),
 }
 
-# Unseen-combination results (paper Table 2: tab_results_uc.tex)
+# Unseen-combination results (paper Table 2)
 UC_RESULTS: dict[str, dict[str, tuple[float, float]]] = {
     "organize-placement": {
         "bc_v": (35.6, 70.1), "bc_l": (60.0, 84.2),
@@ -428,8 +432,8 @@ UC_RESULTS_MEAN: dict[str, tuple[float, float]] = {
     "pi_v": (1.9, 3.5), "pi_l": (1.5, 2.7), "ic_v": (2.2, 3.5),
 }
 
-# Verified findings tables (sec_v2/supp_goal_technical.tex, instruction_formats_table.tex,
-# findings_multimodal_table.tex, findings_diagnostics_table.tex).
+# Paper diagnostic tables: goal images, technical language, instruction format diagnostics,
+# and multimodal circling.
 GOAL_IMAGE_RESULTS = [
     {"family": "Desk Lamp Basic", "slug": "desk-lamp-basic", "split": "Held-out environment",
      "video_s": 57.3, "video_p": 60.4, "goal_s": 48.4, "goal_p": 53.1,
@@ -499,7 +503,7 @@ MULTIMODAL_CIRCLING = [
     {"split": "Unseen combination", "vl": (32.5, 77.7), "l": None, "v": None},
 ]
 
-# Complete specifications for all 22 families (12 family groups).
+# Complete specifications for all 22 manipulation families.
 FAMILIES: list[dict] = [
     {
         "slug": "touch-in-order-object",
@@ -1255,7 +1259,7 @@ FAMILIES_BY_SLUG: dict[str, dict] = {f["slug"]: f for f in FAMILIES}
 
 
 def verify_paper_consistency() -> None:
-    """Assert 22 families, 12 groups, and exact 12-group-weighted means vs paper tables."""
+    """Assert 22 families and exact paired-variant macro means vs paper tables."""
     assert len(FAMILY_GROUPS) == 12
     assert len(FAMILIES) == 22
     assert sum(1 for f in FAMILIES if f["mission_class"] == "Process") == 8
@@ -1267,7 +1271,7 @@ def verify_paper_consistency() -> None:
     assert total_train == 39252, f"Unexpected train_eps sum: {total_train}"
     assert set(MAIN_RESULTS) == set(FAMILIES_BY_SLUG)
 
-    # Check 12-group-weighted means for Table 1 (tolerance 0.15 for rounding of displayed decimals)
+    # Check paired-variant macro means for Table 1 (tolerance 0.15 for rounding of displayed decimals)
     for col, (pub_s, pub_p) in MAIN_RESULTS_MEAN.items():
         gs_vals, gp_vals = [], []
         for g in FAMILY_GROUPS:
@@ -1279,7 +1283,7 @@ def verify_paper_consistency() -> None:
         assert abs(calc_s - pub_s) <= 0.15, f"Table 1 {col} S: calc={calc_s} pub={pub_s}"
         assert abs(calc_p - pub_p) <= 0.15, f"Table 1 {col} P: calc={calc_p} pub={pub_p}"
 
-    # Check group-weighted means for Table 2 (UC, 6 family groups covering 9 families)
+    # Check paired-variant macro means for Table 2 (UC, 9 participating families)
     uc_groups = [
         [s for s in g["families"] if s in UC_RESULTS]
         for g in FAMILY_GROUPS
@@ -1297,4 +1301,4 @@ def verify_paper_consistency() -> None:
 
 if __name__ == "__main__":
     verify_paper_consistency()
-    print("OK: 12 groups, 22 families, Table 1 & Table 2 group-weighted means verified.")
+    print("OK: 22 families and Table 1 & Table 2 macro means verified.")

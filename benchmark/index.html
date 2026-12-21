@@ -6,14 +6,30 @@
 <meta name="description" content="RoboVIF mission taxonomy (Result Mission, Process Mission), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.">
 <meta name="referrer" content="no-referrer">
 <title>Benchmark Taxonomy &amp; Results · RoboVIF</title>
-<link rel="icon" type="image/svg+xml" href="../mark.svg?v=v2-20261221f">
-<link rel="stylesheet" href="../style.css?v=v2-20261221f">
-<script src="../site.js?v=v2-20261221f" defer></script>
+<link rel="canonical" href="https://robovif.github.io/benchmark/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoboVIF">
+<meta property="og:title" content="Benchmark Taxonomy &amp; Results · RoboVIF">
+<meta property="og:description" content="RoboVIF mission taxonomy (Result Mission, Process Mission), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.">
+<meta property="og:url" content="https://robovif.github.io/benchmark/">
+<meta property="og:image" content="https://robovif.github.io/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoboVIF: Do Robots Follow What They Are Shown? — 22 Manipulation Families">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Benchmark Taxonomy &amp; Results · RoboVIF">
+<meta name="twitter:description" content="RoboVIF mission taxonomy (Result Mission, Process Mission), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.">
+<meta name="twitter:image" content="https://robovif.github.io/og-card.png">
+<link rel="icon" href="../favicon.ico?v=v2-20261222a" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../mark.svg?v=v2-20261222a">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=v2-20261222a">
+<link rel="stylesheet" href="../style.css?v=v2-20261222a">
+<script src="../site.js?v=v2-20261222a" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261221f" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary"><a href="../">Overview</a><a href="../families/">Families (22)</a><a href="../benchmark/" aria-current="page">Benchmark</a><a href="../guide/">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
@@ -163,7 +179,7 @@
       </div>
     </div>
   </div>
-  <p class="table-caption">*Macro mean averages paired Basic/Advanced (or dual-variant) families first before averaging across task types, matching paper Table 1 &amp; Table 2. Per-family, per-modality policies are evaluated on up to 50 cases × K siblings per split; π<sub>0.5</sub> video reports the stronger fine-tuning recipe per family; zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases (1 sibling each).</p>
+  <p class="table-caption">*Macro mean averages paired Basic/Advanced (or dual-variant) families first before averaging across task types, matching paper Table 1 &amp; Table 2. Per-family, per-modality policies are evaluated on up to 50 cases × K siblings per split; zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases (1 sibling each).</p>
 
   <h3 style="margin-top:32px">Unseen combinations (UC · 9 families)</h3>
   <div class="table-scroll">
@@ -187,7 +203,7 @@
 <section id="formats" class="wrap chapter no-border" aria-labelledby="fmt-h">
   <p class="eyebrow">04 / Instruction Format Comparisons</p>
   <h2 id="fmt-h">Video vs. goal images, text, pointers, and multimodal inputs.</h2>
-  <p class="note" style="margin-top:8px">Public releases pair video with ordinary language; the tables below summarize the paper's diagnostic instruction-format comparisons.</p>
+  <p class="note" style="margin-top:8px">Hugging Face hosts standard video + ordinary language demonstrations; code recipes for generating additional instruction formats (goal images, technical language, schematics, pointers, multimodal) live in <a href="https://github.com/robovif/robovif/blob/main/docs/instruction_formats.md">docs/instruction_formats.md ↗</a>.</p>
   <div class="columns">
     <div>
       <h3>Goal images vs. video (BC-Aux)</h3>
@@ -197,6 +213,7 @@
           <tbody><tr><td><a href="../families/desk-lamp-basic/">Desk Lamp Basic</a></td><td>Held-out environment</td><td class="num"><span class="sr">57.3</span><span class="pg">(60.4)</span></td><td class="num"><span class="sr">48.4</span><span class="pg">(53.1)</span></td><td>+8.4 [95% CI +4.0, +13.1]</td></tr><tr><td><a href="../families/desk-lamp-basic/">Desk Lamp Basic</a></td><td>Held-out mission</td><td class="num"><span class="sr">36.7</span><span class="pg">(51.7)</span></td><td class="num"><span class="sr">36.4</span><span class="pg">(50.0)</span></td><td>Comparable on HM</td></tr><tr><td><a href="../families/box-modules-basic/">Box Modules Basic</a></td><td>Held-out environment</td><td class="num"><span class="sr">87.8</span><span class="pg">(91.9)</span></td><td class="num"><span class="sr">81.3</span><span class="pg">(87.2)</span></td><td>Video ahead on HE</td></tr><tr><td><a href="../families/box-modules-basic/">Box Modules Basic</a></td><td>Held-out mission</td><td class="num"><span class="sr">30.7</span><span class="pg">(49.9)</span></td><td class="num"><span class="sr">12.2</span><span class="pg">(31.6)</span></td><td>+19.3 [95% CI +14.7, +23.6]</td></tr></tbody>
         </table>
       </div>
+      <p class="table-caption">Paired differences (+8.4 / +19.3) come from matched-case re-evaluation of the same video checkpoints alongside goal-image runs.</p>
     </div>
     <div>
       <h3>Technical vs. ordinary language (BC-Aux)</h3>
@@ -233,7 +250,7 @@
 
 </main>
 <footer class="wrap">
-  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261221f" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../families/">22 Families</a>
     <a href="../benchmark/#taxonomy">Taxonomy</a>

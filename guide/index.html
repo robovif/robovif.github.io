@@ -6,14 +6,30 @@
 <meta name="description" content="Minimal RoboVIF quickstart, LeRobot v3.0 loader snippet, and all 22 Hugging Face dataset repositories.">
 <meta name="referrer" content="no-referrer">
 <title>Quickstart &amp; Data · RoboVIF</title>
-<link rel="icon" type="image/svg+xml" href="../mark.svg?v=v2-20261221f">
-<link rel="stylesheet" href="../style.css?v=v2-20261221f">
-<script src="../site.js?v=v2-20261221f" defer></script>
+<link rel="canonical" href="https://robovif.github.io/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoboVIF">
+<meta property="og:title" content="Quickstart &amp; Data · RoboVIF">
+<meta property="og:description" content="Minimal RoboVIF quickstart, LeRobot v3.0 loader snippet, and all 22 Hugging Face dataset repositories.">
+<meta property="og:url" content="https://robovif.github.io/guide/">
+<meta property="og:image" content="https://robovif.github.io/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoboVIF: Do Robots Follow What They Are Shown? — 22 Manipulation Families">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quickstart &amp; Data · RoboVIF">
+<meta name="twitter:description" content="Minimal RoboVIF quickstart, LeRobot v3.0 loader snippet, and all 22 Hugging Face dataset repositories.">
+<meta name="twitter:image" content="https://robovif.github.io/og-card.png">
+<link rel="icon" href="../favicon.ico?v=v2-20261222a" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../mark.svg?v=v2-20261222a">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=v2-20261222a">
+<link rel="stylesheet" href="../style.css?v=v2-20261222a">
+<script src="../site.js?v=v2-20261222a" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261221f" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary"><a href="../">Overview</a><a href="../families/">Families (22)</a><a href="../benchmark/">Benchmark</a><a href="../guide/" aria-current="page">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
@@ -43,11 +59,12 @@ docker run --rm -it -v &quot;$PWD/results:/opt/vif/src/results&quot; robovif bas
       <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy eval commands">Copy eval commands</button><pre tabindex="0"><code># Single-family smoke test
 robovif-eval --policy examples.random_policy:RandomPolicy \
   --families touch_in_order/object --splits heldout_scene \
-  --cases 1 --out results/random_touch_object
+  --cases 1 --rollout-seeds 0 --allow-generated \
+  --out results/random_touch_object
 
 # Full 22-family evaluation (--quick runs 10 cases per split)
 robovif-eval --policy examples.adapters.custom_policy_adapter:CustomAdapterPolicy \
-  --all-families --quick --out results/custom_all</code></pre></div>
+  --all-families --quick --allow-generated --out results/custom_all</code></pre></div>
     </div>
   </div>
 </section>
@@ -56,11 +73,17 @@ robovif-eval --policy examples.adapters.custom_policy_adapter:CustomAdapterPolic
   <p class="eyebrow">02 / Training Datasets (LeRobot v3.0)</p>
   <h2 id="data-h">22 Hugging Face repositories (39,252 episodes, 120.87 GB).</h2>
   <p class="note" style="margin-top:6px">Hosted under <a href="https://huggingface.co/robovif">huggingface.co/robovif ↗</a> in the <a href="https://huggingface.co/collections/robovif/robovif-v10-full-22-family-dataset-suite-6b1ae87f20c3feec016cd99a">Full Suite (22 families) ↗</a> collection. Each repository provides ~1,800 oracle episodes (roughly half with perturbations and oracle recoveries) paired with clean 224 × 224 video instructions and ordinary-language captions.</p>
-  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy loader snippet">Copy loader snippet</button><pre tabindex="0"><code>from lerobot.datasets.lerobot_dataset import LeRobotDataset
+  <p class="note" style="margin-top:8px">Hugging Face hosts standard video + ordinary language demonstrations; code recipes for generating additional instruction formats (goal images, technical language, schematics, pointers, multimodal) live in <a href="https://github.com/robovif/robovif/blob/main/docs/instruction_formats.md">docs/instruction_formats.md ↗</a>.</p>
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy loader snippet">Copy loader snippet</button><pre tabindex="0"><code>from huggingface_hub import hf_hub_download
+from lerobot.datasets.lerobot_dataset import LeRobotDataset
 
 ds = LeRobotDataset(&quot;robovif/touch_in_order-object&quot;, video_backend=&quot;pyav&quot;)
 sample = ds[0]  # observation.images.front, observation.state (24-D), action (7-D)
-clip_path = ds.root / sample[&quot;instruction.video_reference&quot;]  # 224x224 instruction clip</code></pre></div>
+clip_path = hf_hub_download(
+    &quot;robovif/touch_in_order-object&quot;,
+    sample[&quot;instruction.video_reference&quot;],
+    repo_type=&quot;dataset&quot;,
+)  # 224x224 instruction clip</code></pre></div>
 
   <div class="table-scroll" style="margin-top:24px">
     <table>
@@ -87,7 +110,7 @@ clip_path = ds.root / sample[&quot;instruction.video_reference&quot;]  # 224x224
 
 </main>
 <footer class="wrap">
-  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261221f" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../families/">22 Families</a>
     <a href="../benchmark/#taxonomy">Taxonomy</a>

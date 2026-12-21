@@ -21,18 +21,20 @@ from data import (
     HF_FULL_COLLECTION_URL,
     HF_ORG_URL,
     INSTRUCTION_DIAGNOSTICS,
+    INSTRUCTION_FORMATS_DOC_URL,
     MAIN_RESULTS,
     MAIN_RESULTS_MEAN,
     MAIN_TABLE_ORDER,
     MULTIMODAL_CIRCLING,
     PAPER_AFFILIATION,
     PAPER_TITLE,
+    SITE_URL,
     TECH_LANG_RESULTS,
     UC_RESULTS,
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261221f"
+ASSET_VER = "v2-20261222a"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Result": ("Result Mission", "result", "result", "Result Mission: final state only"),
@@ -110,7 +112,15 @@ def _code_block(code: str, copy_label: str = "Copy") -> str:
     )
 
 
-def _shell(*, title: str, description: str, rel_root: str, active: str, body: str) -> str:
+def _shell(
+    *,
+    title: str,
+    description: str,
+    rel_root: str,
+    canonical_path: str,
+    active: str,
+    body: str,
+) -> str:
     nav_items = [
         ("home", "Overview", _p(rel_root, "")),
         ("families", "Families (22)", _p(rel_root, "families/")),
@@ -121,6 +131,8 @@ def _shell(*, title: str, description: str, rel_root: str, active: str, body: st
         f'<a href="{href}"' + (' aria-current="page"' if key == active else "") + f">{label}</a>"
         for key, label, href in nav_items
     )
+    canonical_url = f"{SITE_URL}/{canonical_path}"
+    og_image_url = f"{SITE_URL}/og-card.png"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -129,7 +141,23 @@ def _shell(*, title: str, description: str, rel_root: str, active: str, body: st
 <meta name="description" content="{escape(description)}">
 <meta name="referrer" content="no-referrer">
 <title>{escape(title)}</title>
+<link rel="canonical" href="{canonical_url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoboVIF">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(description)}">
+<meta property="og:url" content="{canonical_url}">
+<meta property="og:image" content="{og_image_url}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RoboVIF: Do Robots Follow What They Are Shown? — 22 Manipulation Families">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{escape(title)}">
+<meta name="twitter:description" content="{escape(description)}">
+<meta name="twitter:image" content="{og_image_url}">
+<link rel="icon" href="{_p(rel_root, 'favicon.ico')}?v={ASSET_VER}" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="{_p(rel_root, 'mark.svg')}?v={ASSET_VER}">
+<link rel="apple-touch-icon" sizes="180x180" href="{_p(rel_root, 'apple-touch-icon.png')}?v={ASSET_VER}">
 <link rel="stylesheet" href="{_p(rel_root, 'style.css')}?v={ASSET_VER}">
 <script src="{_p(rel_root, 'site.js')}?v={ASSET_VER}" defer></script>
 </head>
@@ -184,7 +212,7 @@ def render_homepage() -> str:
         ("BC-Aux (&lt;0.02B, trained on RoboVIF)", m["he_bc_v"], m["he_bc_l"], m["hm_bc_v"], m["hm_bc_l"], uc["bc_v"], uc["bc_l"]),
         ("X-VLA (0.9B, fine-tuned)", m["he_xv_v"], m["he_xv_l"], m["hm_xv_v"], m["hm_xv_l"], uc["xv_v"], uc["xv_l"]),
         ("ICRT (DROID init, obs.-only video)", m["he_ic_v"], None, m["hm_ic_v"], None, uc["ic_v"], None),
-        ("π<sub>0.5</sub> (3B, fine-tuned*)", m["he_pi_v"], m["he_pi_l"], m["hm_pi_v"], m["hm_pi_l"], uc["pi_v"], uc["pi_l"]),
+        ("π<sub>0.5</sub> (3B, fine-tuned)", m["he_pi_v"], m["he_pi_l"], m["hm_pi_v"], m["hm_pi_l"], uc["pi_v"], uc["pi_l"]),
         ("VLM agent (zero-shot Qwen3.8-Flash†)", None, None, m["zs_vlm_v"], m["zs_vlm_l"], None, None),
     ]
     summary_trs = "".join(
@@ -200,7 +228,8 @@ def render_homepage() -> str:
     home_quickstart_code = (
         "robovif-eval --policy examples.random_policy:RandomPolicy \\\n"
         "  --families touch_in_order/object --splits heldout_scene \\\n"
-        "  --cases 1 --out results/random_touch_object"
+        "  --cases 1 --rollout-seeds 0 --allow-generated \\\n"
+        "  --out results/random_touch_object"
     )
 
     body = f"""
@@ -314,7 +343,7 @@ def render_homepage() -> str:
       </div>
     </article>
   </div>
-  <p class="note" style="margin-top:18px">Even on Result Missions, video outperforms last-frame goal images when execution strategy matters (e.g., Box Modules Basic HM: 30.7 vs. 8.0). <a href="benchmark/#formats">Format comparisons →</a></p>
+  <p class="note" style="margin-top:18px">Even on Result Missions, video outperforms last-frame goal images when execution strategy matters (e.g., Box Modules Basic HM: 30.7 vs. 12.2). <a href="benchmark/#formats">Format comparisons →</a></p>
 </section>
 
 <section id="missions" class="dark" aria-labelledby="pour-heading">
@@ -407,7 +436,7 @@ def render_homepage() -> str:
         <tbody>{summary_trs}</tbody>
       </table>
     </div>
-    <p class="table-caption">Macro mean averages paired Basic/Advanced variants first (matching paper Table 1). *π<sub>0.5</sub> video reports the best fine-tuned recipe per family. †Zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases per family (1 sibling each). <a href="benchmark/#results">Inspect all 22 rows &amp; format studies →</a></p>
+    <p class="table-caption">Macro mean averages paired Basic/Advanced variants first (matching paper Table 1). †Zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases per family (1 sibling each). <a href="benchmark/#results">Inspect all 22 rows &amp; format studies →</a></p>
     <ul class="takeaways">
       <li><strong>Unseen missions remain the core bottleneck:</strong> BC-Aux video drops from 49.2 HE to 37.1 HM, and recombining familiar elements on the 9 UC families drops to 18.2 (X-VLA 1.9).</li>
       <li><strong>Video vs. language flips by cue structure:</strong> Video wins when spatial precision matters (X-VLA Touch Spatial HE: 94.6 vs. 5.4), while ordinary text wins on directly nameable targets (Touch Object HE: 100.0 vs. 2.0).</li>
@@ -455,6 +484,7 @@ def render_homepage() -> str:
         title=PAPER_TITLE,
         description="RoboVIF: A Robotic Visual Instruction Following Benchmark across 22 manipulation families with counterfactual video-instruction evaluation.",
         rel_root=r,
+        canonical_path="",
         active="home",
         body=body,
     )
@@ -518,6 +548,7 @@ def render_families_catalog() -> str:
         title="Families (22) · RoboVIF",
         description="Browse all 22 RoboVIF robotic manipulation families with Result Mission and Process Mission filters.",
         rel_root=r,
+        canonical_path="families/",
         active="families",
         body=body,
     )
@@ -660,6 +691,7 @@ def render_family_page(idx: int) -> str:
         title=f"{f['name']} · RoboVIF",
         description=f"{f['name']} ({f['mission_class']}): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.",
         rel_root=r,
+        canonical_path=f"families/{slug}/",
         active="families",
         body=body,
     )
@@ -880,7 +912,7 @@ def render_benchmark_page() -> str:
       </div>
     </div>
   </div>
-  <p class="table-caption">*Macro mean averages paired Basic/Advanced (or dual-variant) families first before averaging across task types, matching paper Table 1 &amp; Table 2. Per-family, per-modality policies are evaluated on up to 50 cases × K siblings per split; π<sub>0.5</sub> video reports the stronger fine-tuning recipe per family; zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases (1 sibling each).</p>
+  <p class="table-caption">*Macro mean averages paired Basic/Advanced (or dual-variant) families first before averaging across task types, matching paper Table 1 &amp; Table 2. Per-family, per-modality policies are evaluated on up to 50 cases × K siblings per split; zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases (1 sibling each).</p>
 
   <h3 style="margin-top:32px">Unseen combinations (UC · 9 families)</h3>
   <div class="table-scroll">
@@ -904,7 +936,7 @@ def render_benchmark_page() -> str:
 <section id="formats" class="wrap chapter no-border" aria-labelledby="fmt-h">
   <p class="eyebrow">04 / Instruction Format Comparisons</p>
   <h2 id="fmt-h">Video vs. goal images, text, pointers, and multimodal inputs.</h2>
-  <p class="note" style="margin-top:8px">Public releases pair video with ordinary language; the tables below summarize the paper's diagnostic instruction-format comparisons.</p>
+  <p class="note" style="margin-top:8px">Hugging Face hosts standard video + ordinary language demonstrations; code recipes for generating additional instruction formats (goal images, technical language, schematics, pointers, multimodal) live in <a href="{INSTRUCTION_FORMATS_DOC_URL}">docs/instruction_formats.md ↗</a>.</p>
   <div class="columns">
     <div>
       <h3>Goal images vs. video (BC-Aux)</h3>
@@ -914,6 +946,7 @@ def render_benchmark_page() -> str:
           <tbody>{goal_trs}</tbody>
         </table>
       </div>
+      <p class="table-caption">Paired differences (+8.4 / +19.3) come from matched-case re-evaluation of the same video checkpoints alongside goal-image runs.</p>
     </div>
     <div>
       <h3>Technical vs. ordinary language (BC-Aux)</h3>
@@ -952,6 +985,7 @@ def render_benchmark_page() -> str:
         title="Benchmark Taxonomy & Results · RoboVIF",
         description="RoboVIF mission taxonomy (Result Mission, Process Mission), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.",
         rel_root=r,
+        canonical_path="benchmark/",
         active="benchmark",
         body=body,
     )
@@ -978,16 +1012,22 @@ def render_guide_page() -> str:
         "# Single-family smoke test\n"
         "robovif-eval --policy examples.random_policy:RandomPolicy \\\n"
         "  --families touch_in_order/object --splits heldout_scene \\\n"
-        "  --cases 1 --out results/random_touch_object\n\n"
+        "  --cases 1 --rollout-seeds 0 --allow-generated \\\n"
+        "  --out results/random_touch_object\n\n"
         "# Full 22-family evaluation (--quick runs 10 cases per split)\n"
         "robovif-eval --policy examples.adapters.custom_policy_adapter:CustomAdapterPolicy \\\n"
-        "  --all-families --quick --out results/custom_all"
+        "  --all-families --quick --allow-generated --out results/custom_all"
     )
     loader_code = (
+        "from huggingface_hub import hf_hub_download\n"
         "from lerobot.datasets.lerobot_dataset import LeRobotDataset\n\n"
         'ds = LeRobotDataset("robovif/touch_in_order-object", video_backend="pyav")\n'
-        'sample = ds[0]  # observation.images.front, observation.state (24-D), action (7-D)\n'
-        'clip_path = ds.root / sample["instruction.video_reference"]  # 224x224 instruction clip'
+        "sample = ds[0]  # observation.images.front, observation.state (24-D), action (7-D)\n"
+        "clip_path = hf_hub_download(\n"
+        '    "robovif/touch_in_order-object",\n'
+        '    sample["instruction.video_reference"],\n'
+        '    repo_type="dataset",\n'
+        ")  # 224x224 instruction clip"
     )
 
     body = f"""
@@ -1019,6 +1059,7 @@ def render_guide_page() -> str:
   <p class="eyebrow">02 / Training Datasets (LeRobot v3.0)</p>
   <h2 id="data-h">22 Hugging Face repositories (39,252 episodes, 120.87 GB).</h2>
   <p class="note" style="margin-top:6px">Hosted under <a href="{HF_ORG_URL}">huggingface.co/robovif ↗</a> in the <a href="{HF_FULL_COLLECTION_URL}">Full Suite (22 families) ↗</a> collection. Each repository provides ~1,800 oracle episodes (roughly half with perturbations and oracle recoveries) paired with clean 224 × 224 video instructions and ordinary-language captions.</p>
+  <p class="note" style="margin-top:8px">Hugging Face hosts standard video + ordinary language demonstrations; code recipes for generating additional instruction formats (goal images, technical language, schematics, pointers, multimodal) live in <a href="{INSTRUCTION_FORMATS_DOC_URL}">docs/instruction_formats.md ↗</a>.</p>
   {_code_block(loader_code, 'Copy loader snippet')}
 
   <div class="table-scroll" style="margin-top:24px">
@@ -1048,6 +1089,7 @@ def render_guide_page() -> str:
         title="Quickstart & Data · RoboVIF",
         description="Minimal RoboVIF quickstart, LeRobot v3.0 loader snippet, and all 22 Hugging Face dataset repositories.",
         rel_root=r,
+        canonical_path="guide/",
         active="guide",
         body=body,
     )
