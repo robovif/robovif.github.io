@@ -19,7 +19,6 @@ from data import (
     GITHUB_REPO_URL,
     GOAL_IMAGE_RESULTS,
     HF_FULL_COLLECTION_URL,
-    HF_LITE_COLLECTION_URL,
     HF_ORG_URL,
     INSTRUCTION_DIAGNOSTICS,
     MAIN_RESULTS,
@@ -33,14 +32,13 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261221d"
+ASSET_VER = "v2-20261221e"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Result": ("Result Mission", "result", "result", "Result Mission: final state only"),
     "Result Mission": ("Result Mission", "result", "result", "Result Mission: final state only"),
     "Process": ("Process Mission", "process", "process", "Process Mission: order, manner, or trajectory"),
     "Process Mission": ("Process Mission", "process", "process", "Process Mission: order, manner, or trajectory"),
-    "RoboVIF-Lite": ("RoboVIF-Lite", "lite", "lite", "RoboVIF-Lite: 6-family fast subset"),
 }
 
 _ICON_PAPER = (
@@ -85,7 +83,7 @@ def _p(rel_root: str, target: str) -> str:
 
 
 def _tag_link(rel_root: str, label: str, *, same_page_families: bool = False) -> str:
-    """Render a clickable, standardized taxonomy badge (Result Mission, Process Mission, or RoboVIF-Lite)."""
+    """Render a clickable, standardized taxonomy badge (Result Mission or Process Mission)."""
     display_label, css_cls, flt, tip = _TAG_SPECS[label]
     if same_page_families:
         href = f"?filter={flt}"
@@ -363,7 +361,7 @@ def render_homepage() -> str:
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
         <a id="permalink" href="?order=white-green#missions">Copy pair link</a>
         <a href="families/pour-manner/">Pour Manner details →</a>
-        <a href="families/organize-placement/">See scene transfer example →</a>
+        <a href="families/bookcase-shelves-basic/">See scene transfer example →</a>
       </div>
     </div>
   </div>
@@ -372,7 +370,7 @@ def render_homepage() -> str:
 <section id="families" class="wrap chapter" aria-labelledby="fam-heading">
   <div class="intro">
     <div><p class="eyebrow">03 / Tasks</p><h2 id="fam-heading">22 manipulation families.</h2></div>
-    <p>Each family pairs an observation-only video demonstration with a rearranged test scene, formal evaluator, and LeRobot v3.0 dataset. <a href="families/">Browse filterable catalog →</a> · <a href="families/?filter=lite">RoboVIF-Lite (6) →</a></p>
+    <p>Each family pairs an observation-only video demonstration with a rearranged test scene, formal evaluator, and LeRobot v3.0 dataset. <a href="families/">Browse filterable catalog →</a></p>
   </div>
   <div class="home-groups">{''.join(group_cards)}</div>
 </section>
@@ -383,7 +381,7 @@ def render_homepage() -> str:
     <p>Across 22 families (39,252 training episodes), policies generalize much better to new environments than to new missions, and video vs. language performance flips sharply depending on whether targets are spatial or directly nameable. <a href="benchmark/#results">All 22-family tables →</a></p>
   </div>
   <div class="stat-strip" aria-label="Benchmark scale summary">
-    <div><div class="stat-val">22</div><div class="stat-lbl">Manipulation families (<a href="families/?filter=lite">6 RoboVIF-Lite</a>)</div></div>
+    <div><div class="stat-val">22</div><div class="stat-lbl">Manipulation families (<a href="families/?filter=result">14 Result</a> · <a href="families/?filter=process">8 Process</a>)</div></div>
     <div><div class="stat-val">&gt;10M</div><div class="stat-lbl">Discrete missions (17 fam.) + 5 continuous families</div></div>
     <div><div class="stat-val">39,252</div><div class="stat-lbl">LeRobot v3.0 training episodes (120.87 GB)</div></div>
     <div><div class="stat-val">K = 3</div><div class="stat-lbl">Mutually exclusive siblings (<a href="benchmark/#taxonomy">K = 2</a> Jump Start Basic)</div></div>
@@ -424,7 +422,7 @@ def render_homepage() -> str:
     <h2 id="start-heading">Run RoboVIF in one command.</h2>
     <div class="quick">
       <div>
-        <p class="lead" style="font-size:17px">Evaluate Python or HTTP policies on any family, the 6-family <a href="families/?filter=lite">RoboVIF-Lite</a> subset, or all 22 families.</p>
+        <p class="lead" style="font-size:17px">Evaluate Python or HTTP policies on any single family or across all 22 families.</p>
         <div class="quick-links">
           <a href="guide/">Quickstart &amp; 22 HF datasets →</a>
           <a href="benchmark/">Taxonomy &amp; full results →</a>
@@ -470,16 +468,13 @@ def render_families_catalog() -> str:
         for slug in g["families"]:
             f = FAMILIES_BY_SLUG[slug]
             tags = [f["mission_class"].lower()]
-            if f["lite"]:
-                tags.append("lite")
-            lite_html = _tag_link(r, "RoboVIF-Lite", same_page_families=True) if f["lite"] else ""
             entries.append(
                 f'<article class="fam-entry" data-tags="{" ".join(tags)}">'
                 f'<a class="fam-thumb" href="{slug}/">'
                 f'<img loading="lazy" src="../media/{f["media_key"]}-exec-thumb.jpg" alt="{escape(f["name"])} scripted execution preview">'
                 f'</a>'
                 f'<div class="fam-body">'
-                f'<div class="tags">{_tag_link(r, f["mission_class"], same_page_families=True)}{lite_html}</div>'
+                f'<div class="tags">{_tag_link(r, f["mission_class"], same_page_families=True)}</div>'
                 f'<h4><a href="{slug}/">{escape(f["name"])}</a></h4>'
                 f'<p>{escape(f["summary"])}</p>'
                 f'<div class="fam-meta-inline"><span><code>{escape(f["cli_key"])}</code></span>'
@@ -502,18 +497,16 @@ def render_families_catalog() -> str:
   <div class="crumb"><a href="../">Home</a> / <span>Families</span></div>
   <p class="eyebrow">Task Catalog</p>
   <h1>22 Manipulation Families</h1>
-  <p class="lead">Filter by mission type or the 6-family RoboVIF-Lite subset. Open any family for paired 640 × 512 instruction/execution videos, task rules, and baseline results.</p>
+  <p class="lead">Filter by mission type. Open any family for paired 640 × 512 instruction/execution videos, task rules, and baseline results.</p>
   <div class="taxonomy-legend" aria-label="Mission taxonomy legend">
     <span class="taxonomy-legend-item">{_tag_link(r, "Result", same_page_families=True)} <span>Final state only (14)</span></span>
     <span class="taxonomy-legend-item">{_tag_link(r, "Process", same_page_families=True)} <span>Order, manner, or trajectory matters (8)</span></span>
-    <span class="taxonomy-legend-item">{_tag_link(r, "RoboVIF-Lite", same_page_families=True)} <span>6-family fast subset (3 Result Mission, 3 Process Mission)</span></span>
     <a class="taxonomy-legend-link" href="../benchmark/#taxonomy">Full protocol &amp; definitions →</a>
   </div>
   <div class="filter-bar fam-filters" role="group" aria-label="Filter families">
     <button type="button" data-filter="all" aria-pressed="true">All (22)</button>
     <button type="button" data-filter="result" aria-pressed="false">Result Mission (14)</button>
     <button type="button" data-filter="process" aria-pressed="false">Process Mission (8)</button>
-    <button type="button" data-filter="lite" aria-pressed="false">RoboVIF-Lite (6)</button>
     <span class="filter-count" aria-live="polite">Showing 22 of 22 families</span>
   </div>
 </section>
@@ -523,7 +516,7 @@ def render_families_catalog() -> str:
 """
     return _shell(
         title="Families (22) · RoboVIF",
-        description="Browse all 22 RoboVIF robotic manipulation families with Result Mission, Process Mission, and RoboVIF-Lite filters.",
+        description="Browse all 22 RoboVIF robotic manipulation families with Result Mission and Process Mission filters.",
         rel_root=r,
         active="families",
         body=body,
@@ -546,7 +539,6 @@ def render_family_page(idx: int) -> str:
         )
         variant_html = f'<div class="variant-switch" aria-label="Families in {escape(group["name"])}">{pills}</div>'
 
-    lite_tag = _tag_link(r, "RoboVIF-Lite") if f["lite"] else ""
     caveat_html = f'<div class="callout"><strong>Note:</strong> {escape(f["caveat"])}</div>' if f["caveat"] else ""
 
     mr = MAIN_RESULTS[slug]
@@ -569,7 +561,6 @@ def render_family_page(idx: int) -> str:
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#{group['id']}">{escape(group['name'])}</a> / <span>{escape(f['name'])}</span></div>
   <div class="tags" style="margin-bottom:10px">
     {_tag_link(r, f['mission_class'])}
-    {lite_tag}
     <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Mission taxonomy &amp; definitions →</a>
   </div>
   <h1>{escape(f['name'])}</h1>
@@ -781,24 +772,23 @@ def render_benchmark_page() -> str:
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
-        <h3>RoboVIF-Lite (6 families)</h3>
-        {_tag_link(r, "RoboVIF-Lite")}
-      </div>
-      <p>Balanced 6-family subset spanning <strong>3 Result Mission</strong> (Organize Placement, Bookcase Shelves Basic, Paper Cut Basic) and <strong>3 Process Mission</strong> (Touch in Order Object, Pour Manner, Wandwork Route) families for fast benchmarking.</p>
-    </article>
-
-    <article class="taxonomy-card">
-      <div class="taxonomy-card-head">
-        <h3>Counterfactual Siblings (<span class="math">K</span>) &amp; Metrics</h3>
-      </div>
-      <p>Each test case pairs one fixed test environment <span class="math">e</span> with <span class="math">K</span> mutually exclusive sibling missions (<span class="math">K = 3</span> in 21 families; <span class="math">K = 2</span> in Jump Start Basic; <span class="math">K = 4</span> in the multimodal Wandwork Circling study). Rollouts are cross-scored into <strong>Success</strong>, <strong>Confusion</strong>, or <strong>Fail</strong> (blind bound <span class="math">1/K</span>), plus normalized <strong>Progress</strong> in [0, 100] (100.0 iff success).</p>
-    </article>
-
-    <article class="taxonomy-card">
-      <div class="taxonomy-card-head">
         <h3>Generalization Splits (HE / HM / UC)</h3>
       </div>
       <p><strong>HE</strong> (Held-out Environment): trained missions in unseen environments (22 families). <strong>HM</strong> (Held-out Mission): unseen missions absent from training in new environments (22 families). <strong>UC</strong> (Unseen Combinations): withheld recombinations of familiar components (9 participating families). <a href="#splits">Split rules ↓</a></p>
+    </article>
+
+    <article class="taxonomy-card">
+      <div class="taxonomy-card-head">
+        <h3>Counterfactual Siblings (<span class="math">K</span>)</h3>
+      </div>
+      <p>Each test case pairs one fixed test environment <span class="math">e</span> with <span class="math">K</span> mutually exclusive sibling demonstrations from separate scenes (<span class="math">K = 3</span> in 21 families; <span class="math">K = 2</span> in Jump Start Basic; <span class="math">K = 4</span> in the multimodal Wandwork Circling study), capping blind guessing at <span class="math">1/K</span>.</p>
+    </article>
+
+    <article class="taxonomy-card">
+      <div class="taxonomy-card-head">
+        <h3>Scoring: Success, Confusion &amp; Progress</h3>
+      </div>
+      <p>Rollouts are cross-scored against all <span class="math">K</span> sibling evaluators into <strong>Success</strong>, <strong>Confusion</strong> (fulfilling a wrong sibling), or <strong>Fail</strong>, alongside normalized <strong>Progress</strong> in [0, 100] (100.0 iff success).</p>
     </article>
   </div>
 </section>
@@ -960,7 +950,7 @@ def render_benchmark_page() -> str:
 """
     return _shell(
         title="Benchmark Taxonomy & Results · RoboVIF",
-        description="RoboVIF mission taxonomy (Result, Process, RoboVIF-Lite), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.",
+        description="RoboVIF mission taxonomy (Result Mission, Process Mission), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.",
         rel_root=r,
         active="benchmark",
         body=body,
@@ -975,8 +965,7 @@ def render_guide_page() -> str:
         f'<td><a href="https://huggingface.co/datasets/{f["hf_repo"]}"><code>{escape(f["hf_repo"])}</code> ↗</a></td>'
         f'<td>{_tag_link(r, f["mission_class"])}</td>'
         f'<td class="num">{escape(f["train_eps"])}</td>'
-        f'<td class="num">{escape(f["size_gb"])}</td>'
-        f'<td>{_tag_link(r, "RoboVIF-Lite") if f["lite"] else "—"}</td></tr>'
+        f'<td class="num">{escape(f["size_gb"])}</td></tr>'
         for f in FAMILIES
     )
 
@@ -990,9 +979,9 @@ def render_guide_page() -> str:
         "robovif-eval --policy examples.random_policy:RandomPolicy \\\n"
         "  --families touch_in_order/object --splits heldout_scene \\\n"
         "  --cases 1 --out results/random_touch_object\n\n"
-        "# RoboVIF-Lite 6-family fast suite (10 HE + 10 HM cases each)\n"
+        "# Full 22-family evaluation (--quick runs 10 cases per split)\n"
         "robovif-eval --policy examples.adapters.custom_policy_adapter:CustomAdapterPolicy \\\n"
-        "  --suite lite --quick --out results/custom_lite"
+        "  --all-families --quick --out results/custom_all"
     )
     loader_code = (
         "from lerobot.datasets.lerobot_dataset import LeRobotDataset\n\n"
@@ -1020,7 +1009,7 @@ def render_guide_page() -> str:
     </div>
     <div>
       <h3>Run evaluation</h3>
-      <p class="note" style="margin-top:6px">Evaluate Python or HTTP policies on single families, <a href="../families/?filter=lite">RoboVIF-Lite</a>, or all 22 families. See <a href="../benchmark/#taxonomy">taxonomy &amp; split definitions</a>.</p>
+      <p class="note" style="margin-top:6px">Evaluate Python or HTTP policies on single families or across all 22 families. See <a href="../benchmark/#taxonomy">taxonomy &amp; split definitions</a>.</p>
       {_code_block(quickstart_code, 'Copy eval commands')}
     </div>
   </div>
@@ -1029,7 +1018,7 @@ def render_guide_page() -> str:
 <section id="datasets" class="wrap chapter no-border" aria-labelledby="data-h">
   <p class="eyebrow">02 / Training Datasets (LeRobot v3.0)</p>
   <h2 id="data-h">22 Hugging Face repositories (39,252 episodes, 120.87 GB).</h2>
-  <p class="note" style="margin-top:6px">Hosted under <a href="{HF_ORG_URL}">huggingface.co/robovif ↗</a> in <a href="{HF_FULL_COLLECTION_URL}">Full Suite (22 families) ↗</a> and <a href="{HF_LITE_COLLECTION_URL}">RoboVIF-Lite (6 families) ↗</a>. Each repository provides ~1,800 oracle episodes (roughly half with perturbations and oracle recoveries) paired with clean 224 × 224 video instructions and ordinary-language captions.</p>
+  <p class="note" style="margin-top:6px">Hosted under <a href="{HF_ORG_URL}">huggingface.co/robovif ↗</a> in the <a href="{HF_FULL_COLLECTION_URL}">Full Suite (22 families) ↗</a> collection. Each repository provides ~1,800 oracle episodes (roughly half with perturbations and oracle recoveries) paired with clean 224 × 224 video instructions and ordinary-language captions.</p>
   {_code_block(loader_code, 'Copy loader snippet')}
 
   <div class="table-scroll" style="margin-top:24px">
@@ -1041,14 +1030,13 @@ def render_guide_page() -> str:
           <th><a href="../benchmark/#taxonomy">Type</a></th>
           <th class="num">Train eps</th>
           <th class="num">Size (GB)</th>
-          <th><a href="../benchmark/#taxonomy">RoboVIF-Lite</a></th>
         </tr>
       </thead>
       <tbody>
         {dataset_trs}
         <tr class="mean-row">
           <td class="sticky-col">Total (22 repos)</td><td></td><td>14 Result Mission / 8 Process Mission</td>
-          <td class="num">39,252</td><td class="num">120.87</td><td>6</td>
+          <td class="num">39,252</td><td class="num">120.87</td>
         </tr>
       </tbody>
     </table>

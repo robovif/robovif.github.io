@@ -21,10 +21,6 @@ HF_FULL_COLLECTION_URL = (
     "https://huggingface.co/collections/robovif/"
     "robovif-v10-full-22-family-dataset-suite-6b1ae87f20c3feec016cd99a"
 )
-HF_LITE_COLLECTION_URL = (
-    "https://huggingface.co/collections/robovif/"
-    "robovif-lite-v10-6-family-rapid-prototyping-subset-6b1ae885cad86fb81384dc47"
-)
 
 FAMILY_GROUPS: list[dict] = [
     {
@@ -514,7 +510,6 @@ FAMILIES: list[dict] = [
         "cli_key": "touch_in_order/object",
         "hf_repo": "robovif/touch_in_order-object",
         "mission_class": "Process",
-        "lite": True,
         "budget": 884,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (closed; tool channel inert)",
@@ -549,7 +544,6 @@ FAMILIES: list[dict] = [
         "cli_key": "touch_in_order/spatial",
         "hf_repo": "robovif/touch_in_order-spatial",
         "mission_class": "Process",
-        "lite": False,
         "budget": 860,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (closed; tool channel inert)",
@@ -584,7 +578,6 @@ FAMILIES: list[dict] = [
         "cli_key": "organize/copy_placement",
         "hf_repo": "robovif/organize-copy_placement",
         "mission_class": "Result",
-        "lite": True,
         "budget": 2085,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -619,7 +612,6 @@ FAMILIES: list[dict] = [
         "cli_key": "organize/desk_zones",
         "hf_repo": "robovif/organize-desk_zones",
         "mission_class": "Result",
-        "lite": False,
         "budget": 2735,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -654,7 +646,6 @@ FAMILIES: list[dict] = [
         "cli_key": "pour_manner/pour_tea",
         "hf_repo": "robovif/pour_manner-pour_tea",
         "mission_class": "Process",
-        "lite": True,
         "budget": 2175,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -689,7 +680,6 @@ FAMILIES: list[dict] = [
         "cli_key": "coloring/basic",
         "hf_repo": "robovif/coloring-basic",
         "mission_class": "Result",
-        "lite": False,
         "budget": 864,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -724,7 +714,6 @@ FAMILIES: list[dict] = [
         "cli_key": "coloring/advanced",
         "hf_repo": "robovif/coloring-advanced",
         "mission_class": "Result",
-        "lite": False,
         "budget": 1455,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -759,7 +748,6 @@ FAMILIES: list[dict] = [
         "cli_key": "block_build/bridge",
         "hf_repo": "robovif/block_build-bridge",
         "mission_class": "Result",
-        "lite": False,
         "budget": 4255,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -794,7 +782,6 @@ FAMILIES: list[dict] = [
         "cli_key": "block_build/castle",
         "hf_repo": "robovif/block_build-castle",
         "mission_class": "Result",
-        "lite": False,
         "budget": 3786,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -829,7 +816,6 @@ FAMILIES: list[dict] = [
         "cli_key": "train_cargo/load",
         "hf_repo": "robovif/train_cargo-load",
         "mission_class": "Process",
-        "lite": False,
         "budget": 1641,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -864,7 +850,6 @@ FAMILIES: list[dict] = [
         "cli_key": "wandwork/route",
         "hf_repo": "robovif/wandwork-route",
         "mission_class": "Process",
-        "lite": True,
         "budget": 708,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -899,7 +884,6 @@ FAMILIES: list[dict] = [
         "cli_key": "wandwork/circling",
         "hf_repo": "robovif/wandwork-circling",
         "mission_class": "Process",
-        "lite": False,
         "budget": 2711,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -934,7 +918,6 @@ FAMILIES: list[dict] = [
         "cli_key": "jump_start/basic",
         "hf_repo": "robovif/jump_start-basic",
         "mission_class": "Process",
-        "lite": False,
         "budget": 2688,
         "k": 2,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -969,7 +952,6 @@ FAMILIES: list[dict] = [
         "cli_key": "jump_start/advanced",
         "hf_repo": "robovif/jump_start-advanced",
         "mission_class": "Process",
-        "lite": False,
         "budget": 2733,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (continuous control)",
@@ -1004,7 +986,6 @@ FAMILIES: list[dict] = [
         "cli_key": "bookcase_shelves/basic",
         "hf_repo": "robovif/bookcase_shelves-basic",
         "mission_class": "Result",
-        "lite": True,
         "budget": 1518,
         "k": 3,
         "end_effector": "Suction cup (rotation inert)",
@@ -1039,7 +1020,6 @@ FAMILIES: list[dict] = [
         "cli_key": "bookcase_shelves/advanced",
         "hf_repo": "robovif/bookcase_shelves-advanced",
         "mission_class": "Result",
-        "lite": False,
         "budget": 2430,
         "k": 3,
         "end_effector": "Suction cup (rotation inert)",
@@ -1074,7 +1054,6 @@ FAMILIES: list[dict] = [
         "cli_key": "box_modules/basic",
         "hf_repo": "robovif/box_modules-basic",
         "mission_class": "Result",
-        "lite": False,
         "budget": 1669,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (rotation inert)",
@@ -1109,7 +1088,6 @@ FAMILIES: list[dict] = [
         "cli_key": "box_modules/advanced",
         "hf_repo": "robovif/box_modules-advanced",
         "mission_class": "Result",
-        "lite": False,
         "budget": 2335,
         "k": 3,
         "end_effector": "Parallel-jaw gripper (rotation inert)",
@@ -1144,7 +1122,6 @@ FAMILIES: list[dict] = [
         "cli_key": "desk_lamp/basic",
         "hf_repo": "robovif/desk_lamp-basic",
         "mission_class": "Result",
-        "lite": False,
         "budget": 1566,
         "k": 3,
         "end_effector": "Contact pointer (rotation and tool inert)",
@@ -1179,7 +1156,6 @@ FAMILIES: list[dict] = [
         "cli_key": "desk_lamp/advanced",
         "hf_repo": "robovif/desk_lamp-advanced",
         "mission_class": "Result",
-        "lite": False,
         "budget": 1344,
         "k": 3,
         "end_effector": "Contact pointer (rotation and tool inert)",
@@ -1214,7 +1190,6 @@ FAMILIES: list[dict] = [
         "cli_key": "paper_cut/basic",
         "hf_repo": "robovif/paper_cut-basic",
         "mission_class": "Result",
-        "lite": True,
         "budget": 1952,
         "k": 3,
         "end_effector": "Suction cup (active rotation)",
@@ -1249,7 +1224,6 @@ FAMILIES: list[dict] = [
         "cli_key": "paper_cut/advanced",
         "hf_repo": "robovif/paper_cut-advanced",
         "mission_class": "Result",
-        "lite": False,
         "budget": 3429,
         "k": 3,
         "end_effector": "Suction cup (active rotation)",
@@ -1281,7 +1255,7 @@ FAMILIES_BY_SLUG: dict[str, dict] = {f["slug"]: f for f in FAMILIES}
 
 
 def verify_paper_consistency() -> None:
-    """Assert 22 families, 12 groups, 6 Lite, and exact 12-group-weighted means vs paper tables."""
+    """Assert 22 families, 12 groups, and exact 12-group-weighted means vs paper tables."""
     assert len(FAMILY_GROUPS) == 12
     assert len(FAMILIES) == 22
     assert sum(1 for f in FAMILIES if f["mission_class"] == "Process") == 8
@@ -1291,15 +1265,6 @@ def verify_paper_consistency() -> None:
             assert FAMILIES_BY_SLUG[slug]["mission_class"] == g["mission_class"]
     total_train = sum(int(f["train_eps"].replace(",", "")) for f in FAMILIES)
     assert total_train == 39252, f"Unexpected train_eps sum: {total_train}"
-    lite_keys = {f["cli_key"] for f in FAMILIES if f["lite"]}
-    assert lite_keys == {
-        "touch_in_order/object",
-        "organize/copy_placement",
-        "pour_manner/pour_tea",
-        "wandwork/route",
-        "bookcase_shelves/basic",
-        "paper_cut/basic",
-    }, f"Lite mismatch: {lite_keys}"
     assert set(MAIN_RESULTS) == set(FAMILIES_BY_SLUG)
 
     # Check 12-group-weighted means for Table 1 (tolerance 0.15 for rounding of displayed decimals)
@@ -1332,4 +1297,4 @@ def verify_paper_consistency() -> None:
 
 if __name__ == "__main__":
     verify_paper_consistency()
-    print("OK: 12 groups, 22 families, 6 Lite, Table 1 & Table 2 group-weighted means verified.")
+    print("OK: 12 groups, 22 families, Table 1 & Table 2 group-weighted means verified.")

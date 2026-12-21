@@ -11,7 +11,6 @@ from data import (
     FAMILIES,
     GITHUB_REPO_URL,
     HF_FULL_COLLECTION_URL,
-    HF_LITE_COLLECTION_URL,
     HF_ORG_URL,
 )
 
@@ -19,12 +18,11 @@ ALLOWED_EXTERNAL_URLS = {
     GITHUB_REPO_URL,
     HF_ORG_URL,
     HF_FULL_COLLECTION_URL,
-    HF_LITE_COLLECTION_URL,
     *(f"https://huggingface.co/datasets/{f['hf_repo']}" for f in FAMILIES),
 }
 
-ALLOWED_TAG_LABELS = {"Result Mission", "Process Mission", "RoboVIF-Lite"}
-ALLOWED_FAMILY_FILTERS = {"all", "result", "process", "lite"}
+ALLOWED_TAG_LABELS = {"Result Mission", "Process Mission"}
+ALLOWED_FAMILY_FILTERS = {"all", "result", "process"}
 
 FORBIDDEN_PROSE_PATTERNS = [
     (re.compile(r"\bsubfamil(?:y|ies)\b", re.I), "forbidden term 'subfamily' in prose"),
@@ -56,6 +54,8 @@ FORBIDDEN_RAW_PATTERNS = [
     (re.compile(r"\b(?:11046|40031|11026|12024|30011)\b"), "internal refused seed ID"),
     (re.compile(r"\b(?:five\s+spare\s+seeds|recorded\s+furniture\s+seeds|episode\s+279|1,800\*|3,126\s+or\s+10,001)\b", re.I),
      "internal audit/dataset footnote"),
+    (re.compile(r"\b(?:RoboVIF-Lite|Lite-6)\b|--suite\s+lite\b|\?filter=lite\b|\brobovif-lite\b", re.I),
+     "removed RoboVIF-Lite reference"),
 ]
 
 FORBIDDEN_URL_SUBSTRINGS = (".md", "/blob/", "#install-and-run")

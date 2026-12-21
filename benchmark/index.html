@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="RoboVIF mission taxonomy (Result, Process, RoboVIF-Lite), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.">
+<meta name="description" content="RoboVIF mission taxonomy (Result Mission, Process Mission), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.">
 <meta name="referrer" content="no-referrer">
 <title>Benchmark Taxonomy &amp; Results · RoboVIF</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css?v=v2-20261221d">
-<script src="../site.js?v=v2-20261221d" defer></script>
+<link rel="stylesheet" href="../style.css?v=v2-20261221e">
+<script src="../site.js?v=v2-20261221e" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -55,24 +55,23 @@
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
-        <h3>RoboVIF-Lite (6 families)</h3>
-        <a class="tag lite" href="../families/?filter=lite" title="RoboVIF-Lite: 6-family fast subset">RoboVIF-Lite</a>
-      </div>
-      <p>Balanced 6-family subset spanning <strong>3 Result Mission</strong> (Organize Placement, Bookcase Shelves Basic, Paper Cut Basic) and <strong>3 Process Mission</strong> (Touch in Order Object, Pour Manner, Wandwork Route) families for fast benchmarking.</p>
-    </article>
-
-    <article class="taxonomy-card">
-      <div class="taxonomy-card-head">
-        <h3>Counterfactual Siblings (<span class="math">K</span>) &amp; Metrics</h3>
-      </div>
-      <p>Each test case pairs one fixed test environment <span class="math">e</span> with <span class="math">K</span> mutually exclusive sibling missions (<span class="math">K = 3</span> in 21 families; <span class="math">K = 2</span> in Jump Start Basic; <span class="math">K = 4</span> in the multimodal Wandwork Circling study). Rollouts are cross-scored into <strong>Success</strong>, <strong>Confusion</strong>, or <strong>Fail</strong> (blind bound <span class="math">1/K</span>), plus normalized <strong>Progress</strong> in [0, 100] (100.0 iff success).</p>
-    </article>
-
-    <article class="taxonomy-card">
-      <div class="taxonomy-card-head">
         <h3>Generalization Splits (HE / HM / UC)</h3>
       </div>
       <p><strong>HE</strong> (Held-out Environment): trained missions in unseen environments (22 families). <strong>HM</strong> (Held-out Mission): unseen missions absent from training in new environments (22 families). <strong>UC</strong> (Unseen Combinations): withheld recombinations of familiar components (9 participating families). <a href="#splits">Split rules ↓</a></p>
+    </article>
+
+    <article class="taxonomy-card">
+      <div class="taxonomy-card-head">
+        <h3>Counterfactual Siblings (<span class="math">K</span>)</h3>
+      </div>
+      <p>Each test case pairs one fixed test environment <span class="math">e</span> with <span class="math">K</span> mutually exclusive sibling demonstrations from separate scenes (<span class="math">K = 3</span> in 21 families; <span class="math">K = 2</span> in Jump Start Basic; <span class="math">K = 4</span> in the multimodal Wandwork Circling study), capping blind guessing at <span class="math">1/K</span>.</p>
+    </article>
+
+    <article class="taxonomy-card">
+      <div class="taxonomy-card-head">
+        <h3>Scoring: Success, Confusion &amp; Progress</h3>
+      </div>
+      <p>Rollouts are cross-scored against all <span class="math">K</span> sibling evaluators into <strong>Success</strong>, <strong>Confusion</strong> (fulfilling a wrong sibling), or <strong>Fail</strong>, alongside normalized <strong>Progress</strong> in [0, 100] (100.0 iff success).</p>
     </article>
   </div>
 </section>

@@ -195,10 +195,6 @@ a.tag{text-decoration:none;transition:background-color .15s ease,border-color .1
 a.tag.process:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
 .tag.result{border-color:#3a6b5c;color:#285447}
 a.tag.result:hover{background:#285447;border-color:#285447;color:var(--paper)}
-.tag.lite{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-a.tag.lite:hover{background:var(--rust);border-color:var(--rust);color:#fff}
-.dark .tag.lite{background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.dark a.tag.lite:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .reel figcaption .tag{padding:1px 6px;font-size:10px;letter-spacing:.08em}
 .taxonomy-ref{font-size:13px;color:var(--muted);margin-left:6px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .taxonomy-ref:hover{color:var(--accent);text-decoration-color:var(--accent)}
