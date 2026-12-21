@@ -20,16 +20,16 @@
 <meta name="twitter:title" content="Paper Cut Basic · RoboVIF">
 <meta name="twitter:description" content="Paper Cut Basic (Result): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.">
 <meta name="twitter:image" content="https://robovif.github.io/og-card.png">
-<link rel="icon" href="../../favicon.ico?v=v2-20261222a" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="../../mark.svg?v=v2-20261222a">
-<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=v2-20261222a">
-<link rel="stylesheet" href="../../style.css?v=v2-20261222a">
-<script src="../../site.js?v=v2-20261222a" defer></script>
+<link rel="icon" href="../../favicon.ico?v=v2-20261222b" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../../mark.svg?v=v2-20261222b">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=v2-20261222b">
+<link rel="stylesheet" href="../../style.css?v=v2-20261222b">
+<script src="../../site.js?v=v2-20261222b" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222b" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#paper-cut">Paper Cut</a> / <span>Paper Cut Basic</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag result" href="../../families/?filter=result" title="Result Mission: final state only">Result Mission</a>
-    <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Mission taxonomy &amp; definitions →</a>
+    <a class="tag result" href="../../families/?filter=result" title="Result task: judged by the final outcome">Result</a>
+    <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Paper Cut Basic</h1>
   <p class="lead">Pick two paper doily cutouts with a suction cup and affix them upright at continuous target coordinates on a vertical window pane.</p>
   <div class="variant-switch" aria-label="Families in Paper Cut"><a href="../paper-cut-basic/" aria-current="page">Paper Cut Basic</a><a href="../paper-cut-advanced/">Paper Cut Advanced</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>paper_cut/basic</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Budget &amp; siblings</a></div><div class="meta-v">1,952 steps (98 s) · K = 3</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">1,952 steps (98 s) · 3 demos/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Suction cup (active rotation)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/paper_cut-basic">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,800 eps · 7.97 GB)</span></div></div>
   </div>
@@ -54,18 +54,18 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
     <p>Held-out environment example: two doily motifs placed on the vertical window pane from rearranged and rescaled supply trays. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="paper-cut-basic" data-label="Paper Cut Basic" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 2×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/paper_basic-inst-poster.jpg" src="../../media/paper_basic-inst.mp4" aria-label="Paper Cut Basic video instruction"></video>
+        <figcaption>Demonstration video <small>Different scene · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/paper_basic-inst-poster.jpg" src="../../media/paper_basic-inst.mp4" aria-label="Paper Cut Basic demonstration video"></video>
       </figure>
       <figure>
-        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 2×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/paper_basic-exec-poster.jpg" src="../../media/paper_basic-exec.mp4" aria-label="Paper Cut Basic scripted execution in test environment"></video>
+        <figcaption>Robot execution <small>Test scene · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/paper_basic-exec-poster.jpg" src="../../media/paper_basic-exec.mp4" aria-label="Paper Cut Basic robot execution in test scene"></video>
       </figure>
     </div>
   </div>
@@ -73,12 +73,12 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task, transfer, evaluator &amp; splits.</h2>
+  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
   <div class="spec-grid">
-    <div class="spec-block"><h3>Required behavior</h3><p>Locate each doily on the supply tray, acquire it with suction, rotate as needed, and release it within 20 mm and 15° (modulo motif symmetry) on the vertical pane.</p></div>
-    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Supply tray ordering is permuted and kit scale (0.94–1.06×) and translation (±30 mm) are sampled independently between instruction and test environments, while target window coordinates remain fixed.</p></div>
-    <div class="spec-block"><h3>Evaluator (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Both cutouts released on the window within 20 mm center error and 15° rotational error (allowing motif rotational symmetry). Progress is the evaluator&#x27;s continuous per-cutout placement score.</p></div>
-    <div class="spec-block"><h3>Held-out rule · HE · HM</h3><p>Held-out arrangements are freshly sampled continuous placements whose maximum per-motif Euclidean center distance exceeds the 20 mm tolerance from every training arrangement. Validation and held-out environments reuse complete training arrangements. <a href="../../benchmark/#splits">Split protocol →</a></p></div>
+    <div class="spec-block"><h3>What the robot must do</h3><p>Locate each doily on the supply tray, acquire it with suction, rotate as needed, and release it within 20 mm and 15° (modulo motif symmetry) on the vertical pane.</p></div>
+    <div class="spec-block"><h3>What changes in the new scene</h3><p>Supply tray ordering is permuted and kit scale (0.94–1.06×) and translation (±30 mm) are sampled independently between instruction and test environments, while target window coordinates remain fixed.</p></div>
+    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Both cutouts released on the window within 20 mm center error and 15° rotational error (allowing motif rotational symmetry). Progress is the evaluator&#x27;s continuous per-cutout placement score.</p></div>
+    <div class="spec-block"><h3>What is held out · HE · HM</h3><p>Held-out arrangements are freshly sampled continuous placements whose maximum per-motif Euclidean center distance exceeds the 20 mm tolerance from every training arrangement. Validation and held-out environments reuse complete training arrangements. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   <div class="callout"><strong>Note:</strong> On Paper Cut Basic HM, ordinary language drops to 3.6 because qualitative window regions lack the 20 mm precision of the evaluator; video reaches 71.3 and technical coordinate text reaches 66.7.</div>
 </section>
@@ -86,7 +86,7 @@
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
   <h2 id="scores-heading">Policy performance on Paper Cut Basic.</h2>
-  <p class="note" style="margin-top:8px">0–100 scale, <span class="sr">Success</span> <span class="pg">(Progress)</span>; see <a href="../../benchmark/#taxonomy">HE/HM/UC definitions</a> and <a href="../../benchmark/#results">full paper tables</a>. Need install or CLI usage? See <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
+  <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -108,7 +108,7 @@
       </thead>
       <tbody>
         <tr>
-          <td class="sticky-col"><strong>Held-out env. (HE)</strong></td>
+          <td class="sticky-col"><strong>Unseen scene (HE)</strong></td>
           <td class="num"><span class="sr">85.1</span><span class="pg">(95.1)</span></td><td class="num"><span class="sr">68.7</span><span class="pg">(88.9)</span></td>
           <td class="num"><span class="sr">55.3</span><span class="pg">(92.0)</span></td><td class="num"><span class="sr">7.3</span><span class="pg">(66.5)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(0.8)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
@@ -116,7 +116,7 @@
           <td class="num">—</td><td class="num">—</td>
         </tr>
         <tr>
-          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="sticky-col"><strong>Unseen mission (HM)</strong></td>
           <td class="num"><span class="sr">71.3</span><span class="pg">(92.8)</span></td><td class="num"><span class="sr">3.6</span><span class="pg">(54.6)</span></td>
           <td class="num"><span class="sr">47.2</span><span class="pg">(91.1)</span></td><td class="num"><span class="sr">4.7</span><span class="pg">(50.3)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(0.1)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.9)</span></td>
@@ -136,10 +136,10 @@
 
 </main>
 <footer class="wrap">
-  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222b" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../../families/">22 Families</a>
-    <a href="../../benchmark/#taxonomy">Taxonomy</a>
+    <a href="../../benchmark/#taxonomy">Design &amp; Protocol</a>
     <a href="../../benchmark/#results">Results</a>
     <a href="../../guide/">Quickstart &amp; Data</a>
     <a href="../../#citation">Citation</a>

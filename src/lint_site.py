@@ -24,7 +24,7 @@ ALLOWED_EXTERNAL_URLS = {
     *(f"https://huggingface.co/datasets/{f['hf_repo']}" for f in FAMILIES),
 }
 
-ALLOWED_TAG_LABELS = {"Result Mission", "Process Mission"}
+ALLOWED_TAG_LABELS = {"Result", "Process"}
 ALLOWED_FAMILY_FILTERS = {"all", "result", "process"}
 
 REQUIRED_META_PROPERTIES = {
@@ -185,6 +185,7 @@ class _PageAuditor(HTMLParser):
             "href",
             "src",
             "poster",
+            "data-href",
             "data-src",
             "data-inst-src",
             "data-exec-src",

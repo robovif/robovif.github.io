@@ -20,16 +20,16 @@
 <meta name="twitter:title" content="Touch in Order Object · RoboVIF">
 <meta name="twitter:description" content="Touch in Order Object (Process): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.">
 <meta name="twitter:image" content="https://robovif.github.io/og-card.png">
-<link rel="icon" href="../../favicon.ico?v=v2-20261222a" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="../../mark.svg?v=v2-20261222a">
-<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=v2-20261222a">
-<link rel="stylesheet" href="../../style.css?v=v2-20261222a">
-<script src="../../site.js?v=v2-20261222a" defer></script>
+<link rel="icon" href="../../favicon.ico?v=v2-20261222b" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../../mark.svg?v=v2-20261222b">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=v2-20261222b">
+<link rel="stylesheet" href="../../style.css?v=v2-20261222b">
+<script src="../../site.js?v=v2-20261222b" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222b" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#touch-in-order">Touch in Order</a> / <span>Touch in Order Object</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag process" href="../../families/?filter=process" title="Process Mission: order, manner, or trajectory">Process Mission</a>
-    <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Mission taxonomy &amp; definitions →</a>
+    <a class="tag process" href="../../families/?filter=process" title="Process task: order, direction, or trajectory also matters">Process</a>
+    <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Touch in Order Object</h1>
   <p class="lead">Press 3–5 distinct procedurally generated toys in the instructed order among 4–8 table toys without contacting any distractor.</p>
   <div class="variant-switch" aria-label="Families in Touch in Order"><a href="../touch-in-order-object/" aria-current="page">Touch in Order Object</a><a href="../touch-in-order-spatial/">Touch in Order Spatial</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>touch_in_order/object</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Budget &amp; siblings</a></div><div class="meta-v">884 steps (44 s) · K = 3</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">884 steps (44 s) · 3 demos/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (closed; tool channel inert)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/touch_in_order-object">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,793 eps · 2.30 GB)</span></div></div>
   </div>
@@ -54,18 +54,18 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
     <p>Held-out environment example: the instruction video and test execution fulfill the same four-toy sequence across rearranged positions. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="touch-in-order-object" data-label="Touch in Order Object" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 1.5×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/touch_object-inst-poster.jpg" src="../../media/touch_object-inst.mp4" aria-label="Touch in Order Object video instruction"></video>
+        <figcaption>Demonstration video <small>Different scene · 1.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/touch_object-inst-poster.jpg" src="../../media/touch_object-inst.mp4" aria-label="Touch in Order Object demonstration video"></video>
       </figure>
       <figure>
-        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 1.5×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/touch_object-exec-poster.jpg" src="../../media/touch_object-exec.mp4" aria-label="Touch in Order Object scripted execution in test environment"></video>
+        <figcaption>Robot execution <small>Test scene · 1.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/touch_object-exec-poster.jpg" src="../../media/touch_object-exec.mp4" aria-label="Touch in Order Object robot execution in test scene"></video>
       </figure>
     </div>
   </div>
@@ -73,12 +73,12 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task, transfer, evaluator &amp; splits.</h2>
+  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
   <div class="spec-grid">
-    <div class="spec-block"><h3>Required behavior</h3><p>Press each named toy cleanly in sequence while avoiding contact with every uninstructed toy.</p></div>
-    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Between the instruction environment and test environment, the same toy identities are rearranged to new table coordinates (at least 12 cm apart). Pressed toys illuminate and remain lit, exposing completed targets in the current state while leaving press order unreadable from the final image.</p></div>
-    <div class="spec-block"><h3>Evaluator (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Success holds iff the recorded contact sequence over the entire rollout matches the instructed list exactly (no missing, extra, repeated, or wrong-toy contact by any robot link). Progress equals the fraction of target presses completed in order before the first error.</p></div>
-    <div class="spec-block"><h3>Held-out rule · HE · HM</h3><p>Four toy kinds (bee, chick, fish, snail) are excluded from every training environment and video; every held-out mission presses at least one held-out toy. <a href="../../benchmark/#splits">Split protocol →</a></p></div>
+    <div class="spec-block"><h3>What the robot must do</h3><p>Press each named toy cleanly in sequence while avoiding contact with every uninstructed toy.</p></div>
+    <div class="spec-block"><h3>What changes in the new scene</h3><p>Between the instruction environment and test environment, the same toy identities are rearranged to new table coordinates (at least 12 cm apart). Pressed toys illuminate and remain lit, exposing completed targets in the current state while leaving press order unreadable from the final image.</p></div>
+    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Success holds iff the recorded contact sequence over the entire rollout matches the instructed list exactly (no missing, extra, repeated, or wrong-toy contact by any robot link). Progress equals the fraction of target presses completed in order before the first error.</p></div>
+    <div class="spec-block"><h3>What is held out · HE · HM</h3><p>Four toy kinds (bee, chick, fish, snail) are excluded from every training environment and video; every held-out mission presses at least one held-out toy. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   
 </section>
@@ -86,7 +86,7 @@
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
   <h2 id="scores-heading">Policy performance on Touch in Order Object.</h2>
-  <p class="note" style="margin-top:8px">0–100 scale, <span class="sr">Success</span> <span class="pg">(Progress)</span>; see <a href="../../benchmark/#taxonomy">HE/HM/UC definitions</a> and <a href="../../benchmark/#results">full paper tables</a>. Need install or CLI usage? See <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
+  <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -108,7 +108,7 @@
       </thead>
       <tbody>
         <tr>
-          <td class="sticky-col"><strong>Held-out env. (HE)</strong></td>
+          <td class="sticky-col"><strong>Unseen scene (HE)</strong></td>
           <td class="num"><span class="sr">65.3</span><span class="pg">(82.4)</span></td><td class="num"><span class="sr">100.0</span><span class="pg">(100.0)</span></td>
           <td class="num"><span class="sr">2.0</span><span class="pg">(5.5)</span></td><td class="num"><span class="sr">100.0</span><span class="pg">(100.0)</span></td>
           <td class="num"><span class="sr">85.3</span><span class="pg">(91.2)</span></td><td class="num"><span class="sr">96.7</span><span class="pg">(98.3)</span></td>
@@ -116,7 +116,7 @@
           <td class="num">—</td><td class="num">—</td>
         </tr>
         <tr>
-          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="sticky-col"><strong>Unseen mission (HM)</strong></td>
           <td class="num"><span class="sr">46.0</span><span class="pg">(66.1)</span></td><td class="num"><span class="sr">14.0</span><span class="pg">(41.9)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(5.8)</span></td><td class="num"><span class="sr">19.3</span><span class="pg">(43.3)</span></td>
           <td class="num"><span class="sr">80.0</span><span class="pg">(88.6)</span></td><td class="num"><span class="sr">58.3</span><span class="pg">(70.3)</span></td>
@@ -136,10 +136,10 @@
 
 </main>
 <footer class="wrap">
-  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222b" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../../families/">22 Families</a>
-    <a href="../../benchmark/#taxonomy">Taxonomy</a>
+    <a href="../../benchmark/#taxonomy">Design &amp; Protocol</a>
     <a href="../../benchmark/#results">Results</a>
     <a href="../../guide/">Quickstart &amp; Data</a>
     <a href="../../#citation">Citation</a>

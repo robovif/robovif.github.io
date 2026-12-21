@@ -318,7 +318,43 @@ function initPairPlayer(root) {
   }
 }
 
-/* 3. Homepage Pour Manner counterfactual switcher */
+/* 3. Homepage Grounding (new-scene transfer) switcher */
+function initGroundingSwitcher(swapGrounding) {
+  const section = $('#grounding')
+  if (!section || !swapGrounding) return
+  const buttons = all('.picks button', section)
+  const noteEl = $('#ground-note', section)
+  const linkEl = $('#ground-link', section)
+  const speedEls = all('.pair-speed', section)
+  if (!buttons.length) return
+
+  function show(index, shouldSwap = true) {
+    const idx = Math.max(0, Math.min(buttons.length - 1, index))
+    const btn = buttons[idx]
+    selectPressed(buttons, idx)
+    if (noteEl) noteEl.textContent = btn.dataset.note || ''
+    if (linkEl && btn.dataset.href) {
+      linkEl.href = btn.dataset.href
+      linkEl.textContent = btn.dataset.linkLabel || 'Inspect task →'
+    }
+    if (btn.dataset.speed) {
+      speedEls.forEach(el => { el.textContent = btn.dataset.speed })
+    }
+    if (shouldSwap) {
+      swapGrounding({
+        instSrc: btn.dataset.instSrc,
+        instPoster: btn.dataset.instPoster,
+        execSrc: btn.dataset.execSrc,
+        execPoster: btn.dataset.execPoster,
+      })
+    }
+  }
+
+  buttons.forEach((btn, i) => { btn.onclick = () => show(i, true) })
+  show(0, false)
+}
+
+/* 4. Homepage Pour Manner counterfactual switcher */
 function initPourSwitcher(swapTea) {
   const section = $('#missions')
   if (!section || !swapTea) return
@@ -368,7 +404,7 @@ function initPourSwitcher(swapTea) {
   restore()
 }
 
-/* 4. Homepage Result vs Process goal-image / video toggle */
+/* 5. Homepage Result vs Process goal-image / video toggle */
 function initRvpToggles() {
   all('.rvp-col').forEach(col => {
     const buttons = all('.rvp-switch button', col)
@@ -382,7 +418,7 @@ function initRvpToggles() {
       selectPressed(buttons, isVideo ? 1 : 0)
       img.hidden = isVideo
       video.hidden = !isVideo
-      if (badge) badge.textContent = isVideo ? (video.dataset.label || 'Full video instruction') : 'Final frame (goal image)'
+      if (badge) badge.textContent = isVideo ? (video.dataset.label || 'Full video') : 'Final frame'
       if (isVideo) {
         if (!video.getAttribute('src') && video.dataset.src) {
           video.setAttribute('src', video.dataset.src)
@@ -519,11 +555,14 @@ function initCopyButtons() {
 
 /* Initialize present modules */
 initReel()
+let groundingSwapper = null
 let teaSwapper = null
 all('.player').forEach(root => {
   const swap = initPairPlayer(root)
+  if (root.dataset.pair === 'grounding') groundingSwapper = swap
   if (root.dataset.pair === 'tea') teaSwapper = swap
 })
+initGroundingSwitcher(groundingSwapper)
 initPourSwitcher(teaSwapper)
 initRvpToggles()
 initFamilyFilters()

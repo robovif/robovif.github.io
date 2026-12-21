@@ -20,16 +20,16 @@
 <meta name="twitter:title" content="Pour Manner · RoboVIF">
 <meta name="twitter:description" content="Pour Manner (Process): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.">
 <meta name="twitter:image" content="https://robovif.github.io/og-card.png">
-<link rel="icon" href="../../favicon.ico?v=v2-20261222a" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="../../mark.svg?v=v2-20261222a">
-<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=v2-20261222a">
-<link rel="stylesheet" href="../../style.css?v=v2-20261222a">
-<script src="../../site.js?v=v2-20261222a" defer></script>
+<link rel="icon" href="../../favicon.ico?v=v2-20261222b" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../../mark.svg?v=v2-20261222b">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=v2-20261222b">
+<link rel="stylesheet" href="../../style.css?v=v2-20261222b">
+<script src="../../site.js?v=v2-20261222b" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222b" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#pour-manner">Pour Manner</a> / <span>Pour Manner</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag process" href="../../families/?filter=process" title="Process Mission: order, manner, or trajectory">Process Mission</a>
-    <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Mission taxonomy &amp; definitions →</a>
+    <a class="tag process" href="../../families/?filter=process" title="Process task: order, direction, or trajectory also matters">Process</a>
+    <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Pour Manner</h1>
   <p class="lead">Pour tea into 1–5 cups in the instructed sequence and from the instructed spout-approach side while carrying the teapot continuously.</p>
   
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>pour_manner/pour_tea</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Budget &amp; siblings</a></div><div class="meta-v">2,175 steps (109 s) · K = 3</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">2,175 steps (109 s) · 3 demos/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (continuous control)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/pour_manner-pour_tea">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,787 eps · 3.98 GB)</span></div></div>
   </div>
@@ -54,18 +54,18 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
+    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
     <p>Held-out environment example: white → green → blue → yellow cups poured across rearranged trays; all three counterfactual siblings of this case are interactive on the homepage. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="pour-manner" data-label="Pour Manner" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Video instruction <span class="math">(e′)</span> <small>Scripted · 2×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/pour_manner-inst-poster.jpg" src="../../media/pour_manner-inst.mp4" aria-label="Pour Manner video instruction"></video>
+        <figcaption>Demonstration video <small>Different scene · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/pour_manner-inst-poster.jpg" src="../../media/pour_manner-inst.mp4" aria-label="Pour Manner demonstration video"></video>
       </figure>
       <figure>
-        <figcaption>Scripted execution <span class="math">(e)</span> <small>Test environment · 2×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/pour_manner-exec-poster.jpg" src="../../media/pour_manner-exec.mp4" aria-label="Pour Manner scripted execution in test environment"></video>
+        <figcaption>Robot execution <small>Test scene · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/pour_manner-exec-poster.jpg" src="../../media/pour_manner-exec.mp4" aria-label="Pour Manner robot execution in test scene"></video>
       </figure>
     </div>
   </div>
@@ -73,12 +73,12 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task, transfer, evaluator &amp; splits.</h2>
+  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
   <div class="spec-grid">
-    <div class="spec-block"><h3>Required behavior</h3><p>Grasp the teapot handle, carry it continuously from cup to cup without setting it down or colliding with cups, tilt to pour each cup in sequence from its instructed side, and return the pot to its mat once finished.</p></div>
-    <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Cup positions on the tray are rearranged between the instruction and test environments; cup color establishes identity while approach sides remain anchored to the fixed robot/table reference frame.</p></div>
-    <div class="spec-block"><h3>Evaluator (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Every instructed cup must receive the target pour volume in exact mission order and from the instructed approach side (within 25° of its reference bearing), with minimal spillage, no pot–cup contact, and no intermediate set-down between cups. Progress is the fraction of cups filled in order with the requested manner.</p></div>
-    <div class="spec-block"><h3>Held-out rule · HE · UC · HM</h3><p>Five directed adjacent (cup, side) → (cup, side) transition pairs are reserved from training (4,045 held-out missions); every held-out mission contains at least one reserved consecutive pair. <a href="../../benchmark/#splits">Split protocol →</a></p></div>
+    <div class="spec-block"><h3>What the robot must do</h3><p>Grasp the teapot handle, carry it continuously from cup to cup without setting it down or colliding with cups, tilt to pour each cup in sequence from its instructed side, and return the pot to its mat once finished.</p></div>
+    <div class="spec-block"><h3>What changes in the new scene</h3><p>Cup positions on the tray are rearranged between the instruction and test environments; cup color establishes identity while approach sides remain anchored to the fixed robot/table reference frame.</p></div>
+    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Every instructed cup must receive the target pour volume in exact mission order and from the instructed approach side (within 25° of its reference bearing), with minimal spillage, no pot–cup contact, and no intermediate set-down between cups. Progress is the fraction of cups filled in order with the requested manner.</p></div>
+    <div class="spec-block"><h3>What is held out · HE · UC · HM</h3><p>Five directed adjacent (cup, side) → (cup, side) transition pairs are reserved from training (4,045 held-out missions); every held-out mission contains at least one reserved consecutive pair. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   
 </section>
@@ -86,7 +86,7 @@
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
   <h2 id="scores-heading">Policy performance on Pour Manner.</h2>
-  <p class="note" style="margin-top:8px">0–100 scale, <span class="sr">Success</span> <span class="pg">(Progress)</span>; see <a href="../../benchmark/#taxonomy">HE/HM/UC definitions</a> and <a href="../../benchmark/#results">full paper tables</a>. Need install or CLI usage? See <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
+  <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -108,7 +108,7 @@
       </thead>
       <tbody>
         <tr>
-          <td class="sticky-col"><strong>Held-out env. (HE)</strong></td>
+          <td class="sticky-col"><strong>Unseen scene (HE)</strong></td>
           <td class="num"><span class="sr">0.7</span><span class="pg">(0.9)</span></td><td class="num"><span class="sr">11.3</span><span class="pg">(36.1)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(1.7)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(2.2)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
@@ -116,14 +116,14 @@
           <td class="num">—</td><td class="num">—</td>
         </tr>
         <tr>
-          <td class="sticky-col"><strong>Held-out mission (HM)</strong></td>
+          <td class="sticky-col"><strong>Unseen mission (HM)</strong></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(0.3)</span></td><td class="num"><span class="sr">15.3</span><span class="pg">(39.5)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(1.8)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.9)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(0.6)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td>
         </tr>
-        <tr><td class="sticky-col"><strong>Unseen comb. (UC)</strong></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.7)</span></td><td class="num"><span class="sr">12.7</span><span class="pg">(38.5)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.5)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.6)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.5)</span></td><td class="num">—</td><td class="num">—</td></tr>
+        <tr><td class="sticky-col"><strong>Unseen combo (UC)</strong></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.7)</span></td><td class="num"><span class="sr">12.7</span><span class="pg">(38.5)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.5)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.6)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.0)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(0.5)</span></td><td class="num">—</td><td class="num">—</td></tr>
       </tbody>
     </table>
   </div>
@@ -136,10 +136,10 @@
 
 </main>
 <footer class="wrap">
-  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222b" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../../families/">22 Families</a>
-    <a href="../../benchmark/#taxonomy">Taxonomy</a>
+    <a href="../../benchmark/#taxonomy">Design &amp; Protocol</a>
     <a href="../../benchmark/#results">Results</a>
     <a href="../../guide/">Quickstart &amp; Data</a>
     <a href="../../#citation">Citation</a>

@@ -3,33 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="RoboVIF mission taxonomy (Result Mission, Process Mission), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.">
+<meta name="description" content="RoboVIF benchmark design (Result and Process tasks, counterfactual evaluation) and verified paper tables across all 22 manipulation families.">
 <meta name="referrer" content="no-referrer">
-<title>Benchmark Taxonomy &amp; Results · RoboVIF</title>
+<title>Benchmark Design &amp; Results · RoboVIF</title>
 <link rel="canonical" href="https://robovif.github.io/benchmark/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RoboVIF">
-<meta property="og:title" content="Benchmark Taxonomy &amp; Results · RoboVIF">
-<meta property="og:description" content="RoboVIF mission taxonomy (Result Mission, Process Mission), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.">
+<meta property="og:title" content="Benchmark Design &amp; Results · RoboVIF">
+<meta property="og:description" content="RoboVIF benchmark design (Result and Process tasks, counterfactual evaluation) and verified paper tables across all 22 manipulation families.">
 <meta property="og:url" content="https://robovif.github.io/benchmark/">
 <meta property="og:image" content="https://robovif.github.io/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="RoboVIF: Do Robots Follow What They Are Shown? — 22 Manipulation Families">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Benchmark Taxonomy &amp; Results · RoboVIF">
-<meta name="twitter:description" content="RoboVIF mission taxonomy (Result Mission, Process Mission), counterfactual evaluation splits, and verified paper benchmark tables across 22 families.">
+<meta name="twitter:title" content="Benchmark Design &amp; Results · RoboVIF">
+<meta name="twitter:description" content="RoboVIF benchmark design (Result and Process tasks, counterfactual evaluation) and verified paper tables across all 22 manipulation families.">
 <meta name="twitter:image" content="https://robovif.github.io/og-card.png">
-<link rel="icon" href="../favicon.ico?v=v2-20261222a" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="../mark.svg?v=v2-20261222a">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=v2-20261222a">
-<link rel="stylesheet" href="../style.css?v=v2-20261222a">
-<script src="../site.js?v=v2-20261222a" defer></script>
+<link rel="icon" href="../favicon.ico?v=v2-20261222b" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../mark.svg?v=v2-20261222b">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=v2-20261222b">
+<link rel="stylesheet" href="../style.css?v=v2-20261222b">
+<script src="../site.js?v=v2-20261222b" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222b" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary"><a href="../">Overview</a><a href="../families/">Families (22)</a><a href="../benchmark/" aria-current="page">Benchmark</a><a href="../guide/">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
@@ -37,57 +37,57 @@
 
 <section class="page-head wrap">
   <div class="crumb"><a href="../">Home</a> / <span>Benchmark</span></div>
-  <p class="eyebrow">Taxonomy, Protocol &amp; Results</p>
-  <h1>Benchmark Protocol &amp; Results</h1>
-  <p class="lead">Definitions of RoboVIF's mission types, evaluation splits, scoring rules, and full baseline results across all 22 families (0–100 scale, one decimal).</p>
+  <p class="eyebrow">Design, Evaluation &amp; Results</p>
+  <h1>Benchmark Design &amp; Results</h1>
+  <p class="lead">How RoboVIF tests visual instruction following across new scenes and unseen missions, plus complete baseline tables for all 22 manipulation families (0–100 scale, one decimal).</p>
 </section>
 
 <section id="taxonomy" class="wrap chapter" aria-labelledby="tax-h">
-  <p class="eyebrow">01 / Benchmark Concepts</p>
-  <h2 id="tax-h">Key terms used across the site.</h2>
+  <p class="eyebrow">01 / Benchmark Design &amp; Evaluation</p>
+  <h2 id="tax-h">How RoboVIF tests visual instruction following.</h2>
   <div class="taxonomy-grid">
     <article class="taxonomy-card accent">
       <div class="taxonomy-card-head">
-        <h3>Result Mission (14 families)</h3>
-        <a class="tag result" href="../families/?filter=result" title="Result Mission: final state only">Result Mission</a>
+        <h3>Result Tasks (14 families)</h3>
+        <a class="tag result" href="../families/?filter=result" title="Result task: judged by the final outcome">Result</a>
       </div>
-      <p>Fulfillment (<span class="math">τ ⊨ φ<sub>m</sub></span>) depends only on the settled final state <span class="math">s<sub>H</sub></span>. Video demonstrations still supply execution strategy and motion guidance on how to reach <span class="math">s<sub>H</sub></span>.</p>
+      <p>Success depends only on the settled final state of the scene. Watching the full demonstration still helps whenever the video shows a feasible build order or manipulation strategy.</p>
     </article>
 
     <article class="taxonomy-card accent">
       <div class="taxonomy-card-head">
-        <h3>Process Mission (8 families)</h3>
-        <a class="tag process" href="../families/?filter=process" title="Process Mission: order, manner, or trajectory">Process Mission</a>
+        <h3>Process Tasks (8 families)</h3>
+        <a class="tag process" href="../families/?filter=process" title="Process task: order, direction, or trajectory also matters">Process</a>
       </div>
-      <p>Fulfillment also constrains events, order, manner, or trajectory along the rollout <span class="math">τ</span>, so distinct sibling missions can share observationally identical final states.</p>
+      <p>Success also depends on visiting order, direction, approach side, or hidden steps along the rollout—so conflicting demonstrations can finish in identical final scenes.</p>
     </article>
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
-        <h3>22 Task Families</h3>
+        <h3>22 Manipulation Families</h3>
       </div>
-      <p>22 manipulation families (including paired Basic/Advanced variants): <strong>17 discrete families</strong> (&gt;10M missions) and <strong>5 continuous families</strong> (Desk Lamp Basic/Advanced, Paper Cut Basic/Advanced, Touch in Order Spatial), totaling <strong>39,252</strong> training episodes (120.87 GB). <a href="../families/">Browse catalog →</a></p>
+      <p>17 discrete families (&gt;10M distinct missions) plus 5 continuous families (Desk Lamp Basic/Advanced, Paper Cut Basic/Advanced, Touch in Order Spatial), totaling <strong>39,252</strong> training episodes (120.87 GB). <a href="../families/">Browse catalog →</a></p>
     </article>
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
-        <h3>Generalization Splits (HE / HM / UC)</h3>
+        <h3>Unseen Scenes, Missions &amp; Combos (HE / HM / UC)</h3>
       </div>
-      <p><strong>HE</strong> (Held-out Environment): trained missions in unseen environments (22 families). <strong>HM</strong> (Held-out Mission): unseen missions absent from training in new environments (22 families). <strong>UC</strong> (Unseen Combinations): withheld recombinations of familiar components (9 participating families). <a href="#splits">Split rules ↓</a></p>
+      <p><strong>Unseen Scene (HE)</strong> tests trained missions in rearranged scenes (22 families). <strong>Unseen Mission (HM)</strong> tests brand-new missions absent from training in new scenes (22 families). <strong>Unseen Combo (UC)</strong> tests withheld recombinations of familiar parts (9 participating families). <a href="#splits">Split rules ↓</a></p>
     </article>
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
-        <h3>Counterfactual Siblings (<span class="math">K</span>)</h3>
+        <h3>Counterfactual Testing</h3>
       </div>
-      <p>Each test case pairs one fixed test environment <span class="math">e</span> with <span class="math">K</span> mutually exclusive sibling demonstrations from separate scenes (<span class="math">K = 3</span> in 21 families; <span class="math">K = 2</span> in Jump Start Basic; <span class="math">K = 4</span> in the multimodal Wandwork Circling study), capping blind guessing at <span class="math">1/K</span>.</p>
+      <p>Each test case fixes the robot's starting scene and pairs it with conflicting demonstrations filmed in separate scenes (3 per case in 21 families; 2 in Jump Start Basic; 4 in the multimodal Wandwork Circling study), capping blind guessing from the table alone at 1 in 3 (or 1 in 2).</p>
     </article>
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
-        <h3>Scoring: Success, Confusion &amp; Progress</h3>
+        <h3>Grading: Success, Confusion &amp; Progress</h3>
       </div>
-      <p>Rollouts are cross-scored against all <span class="math">K</span> sibling evaluators into <strong>Success</strong>, <strong>Confusion</strong> (fulfilling a wrong sibling), or <strong>Fail</strong>, alongside normalized <strong>Progress</strong> in [0, 100] (100.0 iff success).</p>
+      <p>Every rollout is checked against all conflicting instructions for that test scene and marked as <strong>Success</strong>, <strong>Confusion</strong> (fulfilling one of the other instructions by mistake), or <strong>Fail</strong>, alongside a 0–100 <strong>Progress</strong> score (100.0 only on full success).</p>
     </article>
   </div>
 </section>
@@ -97,32 +97,32 @@
   <h2 id="splits-h">How policies are tested and scored.</h2>
   <div class="table-scroll">
     <table>
-      <thead><tr><th>Split</th><th>CLI key</th><th>Missions</th><th>Environments</th><th>Role</th></tr></thead>
+      <thead><tr><th>Split</th><th>CLI key</th><th>Missions</th><th>Scenes</th><th>Role</th></tr></thead>
       <tbody>
         <tr><td><strong>Train</strong></td><td><code>train</code></td><td>Training-eligible missions</td><td>~1,800 oracle episodes / family</td><td>Training only</td></tr>
         <tr><td><strong>Validation</strong></td><td><code>validation</code></td><td>Trained missions</td><td>Held-out validation scenes</td><td>Checkpoint selection only</td></tr>
-        <tr><td><strong>Held-out environment (HE)</strong></td><td><code>heldout_scene</code></td><td>Trained missions</td><td>Unseen environments</td><td>Reported: 50 cases × K siblings (22 families)</td></tr>
-        <tr><td><strong>Unseen combination (UC)</strong></td><td><code>unseen_combination</code></td><td>Withheld combinations of familiar parts</td><td>Fresh environments</td><td>Reported: 9 participating families</td></tr>
-        <tr><td><strong>Held-out mission (HM)</strong></td><td><code>heldout_mission</code></td><td>Family-specific held-out unit / cell</td><td>New environments</td><td>Reported: 50 cases × K siblings (22 families)</td></tr>
+        <tr><td><strong>Unseen scene (HE)</strong></td><td><code>heldout_scene</code></td><td>Trained missions</td><td>Rearranged unseen scenes</td><td>Reported: 50 cases × 3 demos (2 in Jump Start Basic), 22 families</td></tr>
+        <tr><td><strong>Unseen combo (UC)</strong></td><td><code>unseen_combination</code></td><td>Withheld combinations of familiar parts</td><td>Fresh scenes</td><td>Reported: 9 participating families</td></tr>
+        <tr><td><strong>Unseen mission (HM)</strong></td><td><code>heldout_mission</code></td><td>Family-specific held-out missions</td><td>New scenes</td><td>Reported: 50 cases × 3 demos (2 in Jump Start Basic), 22 families</td></tr>
       </tbody>
     </table>
   </div>
   <ul id="protocol" class="takeaways">
-    <li><strong>Observation-only boundary:</strong> At reset, policies receive only the sibling's 224 × 224 20 fps RGB instruction clip (no actions, proprioception, or <code>mission_text</code> in the main video benchmark). At each step, policies receive the 224 × 224 front image and 24-D robot state.</li>
-    <li><strong>Shared step budget:</strong> All siblings in a family share the same fixed 20 Hz step budget (<span class="math">3 × p95</span> of oracle rollout lengths, minimum 300 controls), so horizon leaks no sibling identity.</li>
-    <li><strong>Oracle-certified admissibility:</strong> Every published test case is verified so the scripted oracle fulfills all <span class="math">K</span> siblings and none of its rollouts fulfills a different sibling.</li>
+    <li><strong>Observation-only video boundary:</strong> At reset, policies receive only the 224 × 224 20 fps RGB demonstration clip (no demonstrator actions, joint states, or text in the main video benchmark). At each control step, policies receive the 224 × 224 front camera image and 24-D robot state.</li>
+    <li><strong>Shared time budget:</strong> All conflicting demonstrations for a family share the same fixed 20 Hz step limit (3× the 95th-percentile oracle length, minimum 300 steps), so episode length never leaks which instruction was given.</li>
+    <li><strong>Verified solvability:</strong> Every published test case is oracle-checked so the scripted demonstrator solves all conflicting instructions for that scene without accidentally satisfying another one.</li>
   </ul>
 </section>
 
 <section id="results" class="wrap chapter" aria-labelledby="res-h">
   <p class="eyebrow">03 / Baseline Results</p>
   <h2 id="res-h">How current policies perform across all 22 families.</h2>
-  <p class="note" style="margin-top:8px">Results on a 0–100 scale as <span class="sr">Success</span> <span class="pg">(Progress)</span>. See <a href="../families/">individual family pages</a> for videos and task rules.</p>
+  <p class="note" style="margin-top:8px">Results on a 0–100 scale as <span class="sr">Success</span> <span class="pg">(Progress)</span> across <strong>Unseen Scene (HE)</strong>, <strong>Unseen Mission (HM)</strong>, and <strong>Unseen Combo (UC)</strong>. Open any family below for paired videos and task rules.</p>
 
   <div data-tabs style="margin-top:18px">
     <div class="tabs" role="tablist" aria-label="Benchmark table split view">
-      <button type="button" role="tab" aria-selected="true" id="tab-he" aria-controls="panel-he">Held-out Environment (HE)</button>
-      <button type="button" role="tab" aria-selected="false" id="tab-hm" aria-controls="panel-hm">Held-out Mission (HM)</button>
+      <button type="button" role="tab" aria-selected="true" id="tab-he" aria-controls="panel-he">Unseen Scene (HE)</button>
+      <button type="button" role="tab" aria-selected="false" id="tab-hm" aria-controls="panel-hm">Unseen Mission (HM)</button>
       <button type="button" role="tab" aria-selected="false" id="tab-zs" aria-controls="panel-zs">Zero-shot VLM Agent (HM)</button>
     </div>
 
@@ -179,7 +179,7 @@
       </div>
     </div>
   </div>
-  <p class="table-caption">*Macro mean averages paired Basic/Advanced (or dual-variant) families first before averaging across task types, matching paper Table 1 &amp; Table 2. Per-family, per-modality policies are evaluated on up to 50 cases × K siblings per split; zero-shot VLM agent (Qwen3.8-Flash) runs 10 HM cases (1 sibling each).</p>
+  <p class="table-caption">*Macro mean averages paired Basic/Advanced (or dual-variant) families first before averaging across task types, matching paper Table 1 &amp; Table 2. Per-family, per-modality policies are evaluated on up to 50 cases × 3 demos (2 in Jump Start Basic) per split; zero-shot VLM agent (Qwen3.8-Flash) runs 10 unseen-mission cases (1 demo each).</p>
 
   <h3 style="margin-top:32px">Unseen combinations (UC · 9 families)</h3>
   <div class="table-scroll">
@@ -250,10 +250,10 @@
 
 </main>
 <footer class="wrap">
-  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222a" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222b" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../families/">22 Families</a>
-    <a href="../benchmark/#taxonomy">Taxonomy</a>
+    <a href="../benchmark/#taxonomy">Design &amp; Protocol</a>
     <a href="../benchmark/#results">Results</a>
     <a href="../guide/">Quickstart &amp; Data</a>
     <a href="../#citation">Citation</a>
