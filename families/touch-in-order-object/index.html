@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Touch in Order Object (Tabletop, Process): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="description" content="Touch in Order Object (Process): task specification, environment transfer, generalization splits, paired 640x512 scripted recordings, and benchmark results.">
 <meta name="referrer" content="no-referrer">
 <title>Touch in Order Object · RoboVIF</title>
 <link rel="icon" href="../../mark.svg">
-<link rel="stylesheet" href="../../style.css?v=v2-20261219">
-<script src="../../site.js?v=v2-20261219" defer></script>
+<link rel="stylesheet" href="../../style.css?v=v2-20261221">
+<script src="../../site.js?v=v2-20261221" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,11 +23,10 @@
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#touch-in-order">Touch in Order</a> / <span>Touch in Order Object</span></div>
   <div class="tags" style="margin-bottom:10px">
     <span class="tag process">Process · Sequence</span>
-    <span class="tag">Tabletop</span>
     <span class="tag lite">RoboVIF-Lite</span>
   </div>
   <h1>Touch in Order Object</h1>
-  <p class="lead">Press 3–5 distinct procedurally generated toys in the instructed order among 4–8 tabletop toys without contacting any distractor.</p>
+  <p class="lead">Press 3–5 distinct procedurally generated toys in the instructed order among 4–8 table toys without contacting any distractor.</p>
   <div class="variant-switch" aria-label="Families in Touch in Order"><a href="../touch-in-order-object/" aria-current="page">Touch in Order Object</a><a href="../touch-in-order-spatial/">Touch in Order Spatial</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>touch_in_order/object</code></div></div>
@@ -40,7 +39,7 @@
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
     <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
-    <p>Held-out environment case (seed 11000): the instruction video and test execution fulfill the same four-toy sequence across rearranged positions. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+    <p>Held-out environment example: the instruction video and test execution fulfill the same four-toy sequence across rearranged positions. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
   </div>
   <div class="player" data-pair="touch-in-order-object" data-label="Touch in Order Object" data-autoplay="false">
     <div class="pair">
@@ -64,34 +63,34 @@
     <div class="spec-block"><h3>Required manipulation behavior</h3><p>Press each named toy cleanly in sequence while avoiding contact with every uninstructed toy.</p></div>
     <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Between the instruction environment and test environment, the same toy identities are rearranged to new table coordinates (at least 12 cm apart). Pressed toys illuminate and remain lit, exposing completed targets in the current state while leaving press order unreadable from the final image.</p></div>
     <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>A mission is an ordered list of 3–5 toy identities. All K=3 sibling missions of a test case select the same subset of toys in mutually exclusive orders.</p></div>
-    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Success holds iff the recorded contact sequence over the entire rollout matches the instructed list exactly (no missing, extra, repeated, or wrong-toy contact by any robot link). Progress equals the fraction of target presses completed in order before the first error. Under the Tabletop scoring protocol, non-critical end-state checks (release, settle, holder/mat return) are logged diagnostically without overriding completed-unit success absent wrong actions or physical invalidity (contact penetration beyond the 20 mm policy-evaluation limit is physics-invalid).</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Success holds iff the recorded contact sequence over the entire rollout matches the instructed list exactly (no missing, extra, repeated, or wrong-toy contact by any robot link). Progress equals the fraction of target presses completed in order before the first error.</p></div>
     <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Four toy kinds (bee, chick, fish, snail) are excluded from every training environment and video; every held-out mission presses at least one held-out toy.</p></div>
   </div>
   <div class="meta-grid" style="margin-top:26px">
-    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (fingers closed, tool channel inert)</div></div>
-    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">Native 224 × 224 center crop (45° vertical FoV)</div></div>
-    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main, validation (1,793 train / 90 val)</div></div>
-    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">2.30 GB (LeRobot v3.0)</div></div>
+    <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (closed; tool channel inert)</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">224 × 224 center crop</div></div>
+    <div><div class="meta-k">Training episodes</div><div class="meta-v" style="font-weight:400">1,793 episodes (LeRobot v3.0)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">2.30 GB</div></div>
   </div>
   
 </section>
 
 <section class="wrap chapter" aria-labelledby="splits-heading">
-  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <p class="eyebrow">Generalization Splits</p>
   <h2 id="splits-heading">Evaluation splits for Touch in Order Object.</h2>
   <div class="table-scroll">
     <table>
-      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
-      <tbody><tr><td><strong>Train</strong></td><td><code>10000–10599</code></td><td class="num">600</td><td>12 training toy kinds</td></tr><tr><td><strong>Validation</strong></td><td><code>10600–10629</code></td><td class="num">30</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>11000–11049</code></td><td class="num">50</td><td>Trained toy sets and orders in rearranged layouts</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>None</code></td><td class="num">—</td><td>Not applicable</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>12000–12049</code></td><td class="num">50</td><td>At least one held-out toy kind per mission</td></tr></tbody>
+      <thead><tr><th>Split</th><th class="num">Scale</th><th>Generalization rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td class="num">1,793 episodes</td><td>12 training toy kinds</td></tr><tr><td><strong>Validation</strong></td><td class="num">30 cases</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td class="num">50 cases</td><td>Trained toy sets and orders in rearranged layouts</td></tr><tr><td><strong>Unseen combination</strong></td><td class="num">—</td><td>Not applicable</td></tr><tr><td><strong>Held-out mission</strong></td><td class="num">50 cases</td><td>At least one held-out toy kind per mission</td></tr></tbody>
     </table>
   </div>
-  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+  <p class="table-caption">Full evaluation scores up to 50 test cases per reported split × K mutually exclusive siblings. See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
 </section>
 
 <section class="wrap chapter" aria-labelledby="scores-heading">
   <p class="eyebrow">Paper Benchmark Reference</p>
   <h2 id="scores-heading">Baseline performance on Touch in Order Object.</h2>
-  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports the best fine-tuned recipe per family from the paper. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -137,11 +136,9 @@
 <section class="wrap chapter no-border" aria-labelledby="run-heading">
   <p class="eyebrow">Run Locally</p>
   <h2 id="run-heading">Smoke-test Touch in Order Object.</h2>
-  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
-robovif-eval --policy examples.random_policy:RandomPolicy \
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>robovif-eval --policy examples.random_policy:RandomPolicy \
   --families touch_in_order/object --splits heldout_scene \
-  --cases 1 --rollout-seeds 0 --allow-generated \
-  --out results/touch-in-order-object</code></pre></div>
+  --cases 1 --out results/touch-in-order-object</code></pre></div>
   <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
   <nav class="prev-next" aria-label="Family pagination">
     <a href="../paper-cut-advanced/"><small>← Previous family</small><span>Paper Cut Advanced</span></a>

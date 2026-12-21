@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Box Modules Advanced (Furniture, Result): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="description" content="Box Modules Advanced (Result): task specification, environment transfer, generalization splits, paired 640x512 scripted recordings, and benchmark results.">
 <meta name="referrer" content="no-referrer">
 <title>Box Modules Advanced · RoboVIF</title>
 <link rel="icon" href="../../mark.svg">
-<link rel="stylesheet" href="../../style.css?v=v2-20261219">
-<script src="../../site.js?v=v2-20261219" defer></script>
+<link rel="stylesheet" href="../../style.css?v=v2-20261221">
+<script src="../../site.js?v=v2-20261221" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,6 @@
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#box-modules">Box Modules</a> / <span>Box Modules Advanced</span></div>
   <div class="tags" style="margin-bottom:10px">
     <span class="tag result">Result · Column-height profile</span>
-    <span class="tag">Furniture</span>
     
   </div>
   <h1>Box Modules Advanced</h1>
@@ -40,7 +39,7 @@
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
     <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
-    <p>Held-out environment case (seed 14000): restacking from 2 / 3 / 1 / 1 / 3 to 2 / 3 / 3 / 0 / 2 across scaled and translated 5-column kits. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+    <p>Held-out environment example: restacking from 2 / 3 / 1 / 1 / 3 to 2 / 3 / 3 / 0 / 2 across scaled and translated 5-column kits. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
   </div>
   <div class="player" data-pair="box-modules-advanced" data-label="Box Modules Advanced" data-autoplay="false">
     <div class="pair">
@@ -64,34 +63,34 @@
     <div class="spec-block"><h3>Required manipulation behavior</h3><p>Adapt pickup and placement coordinates to the test kit&#x27;s scale and offset to produce the exact 5-column height profile.</p></div>
     <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Both environments begin from the same starting height profile while sampling independent rigid-kit scale (0.9–1.1×) and ±20 mm horizontal translation jitter, invalidating raw coordinate replay.</p></div>
     <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>A 5-column height profile (101 legal profiles total). K=3 siblings specify distinct profiles different from the shared starting arrangement.</p></div>
-    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Exact match of all occupied cells with every box released. Progress is target cells filled net of stack breakage. Unlike Tabletop's end-state relaxation, Furniture result families retain end-of-episode held-object checks (all placed parts must be released, <code>held_at_end == 0</code>) and run as kinematic mocap rigs (<code>mj_forward</code>).</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Exact match of all occupied cells with every box released. Progress is target cells filled net of stack breakage.</p></div>
     <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Twenty of the 101 legal 5-column profiles are reserved for held-out missions (81 training profiles). Reserved targets may still occur as initial layouts in training.</p></div>
   </div>
   <div class="meta-grid" style="margin-top:26px">
-    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Gripper latch (&gt;0.5 close / &lt;-0.5 open; rotation inert)</div></div>
-    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">640 × 512 full frame resized to 224 × 224 (cv2.INTER_AREA)</div></div>
-    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main only (1,800 train / Online sim val)</div></div>
-    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">9.47 GB (LeRobot v3.0)</div></div>
+    <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (rotation inert)</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">Full frame resized to 224 × 224</div></div>
+    <div><div class="meta-k">Training episodes</div><div class="meta-v" style="font-weight:400">1,800 episodes (LeRobot v3.0)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">9.47 GB</div></div>
   </div>
-  <div class="callout"><strong>Protocol note:</strong> Furniture HF repositories publish main only; validate via online simulation on seeds 13400–13429.</div>
+  
 </section>
 
 <section class="wrap chapter" aria-labelledby="splits-heading">
-  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <p class="eyebrow">Generalization Splits</p>
   <h2 id="splits-heading">Evaluation splits for Box Modules Advanced.</h2>
   <div class="table-scroll">
     <table>
-      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
-      <tbody><tr><td><strong>Train</strong></td><td><code>793 recorded seeds from 13000</code></td><td class="num">793</td><td>81 training target profiles (1,800 episodes)</td></tr><tr><td><strong>Validation</strong></td><td><code>13400–13429</code></td><td class="num">30</td><td>Online simulation validation</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>14000–14049</code></td><td class="num">50</td><td>Trained 5-column profiles with new kit geometry</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>None</code></td><td class="num">—</td><td>Not applicable</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>12000–12049</code></td><td class="num">50</td><td>20 reserved 5-column target profiles</td></tr></tbody>
+      <thead><tr><th>Split</th><th class="num">Scale</th><th>Generalization rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td class="num">1,800 episodes</td><td>81 training target height profiles</td></tr><tr><td><strong>Validation</strong></td><td class="num">30 cases</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td class="num">50 cases</td><td>Trained 5-column profiles with new kit geometry</td></tr><tr><td><strong>Unseen combination</strong></td><td class="num">—</td><td>Not applicable</td></tr><tr><td><strong>Held-out mission</strong></td><td class="num">50 cases</td><td>20 reserved 5-column target profiles</td></tr></tbody>
     </table>
   </div>
-  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+  <p class="table-caption">Full evaluation scores up to 50 test cases per reported split × K mutually exclusive siblings. See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
 </section>
 
 <section class="wrap chapter" aria-labelledby="scores-heading">
   <p class="eyebrow">Paper Benchmark Reference</p>
   <h2 id="scores-heading">Baseline performance on Box Modules Advanced.</h2>
-  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports the best fine-tuned recipe per family from the paper. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -137,11 +136,9 @@
 <section class="wrap chapter no-border" aria-labelledby="run-heading">
   <p class="eyebrow">Run Locally</p>
   <h2 id="run-heading">Smoke-test Box Modules Advanced.</h2>
-  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
-robovif-eval --policy examples.random_policy:RandomPolicy \
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>robovif-eval --policy examples.random_policy:RandomPolicy \
   --families box_modules/advanced --splits heldout_scene \
-  --cases 1 --rollout-seeds 0 --allow-generated \
-  --out results/box-modules-advanced</code></pre></div>
+  --cases 1 --out results/box-modules-advanced</code></pre></div>
   <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
   <nav class="prev-next" aria-label="Family pagination">
     <a href="../box-modules-basic/"><small>← Previous family</small><span>Box Modules Basic</span></a>

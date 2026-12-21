@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Organize Desk Zones (Tabletop, Result): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="description" content="Organize Desk Zones (Result): task specification, environment transfer, generalization splits, paired 640x512 scripted recordings, and benchmark results.">
 <meta name="referrer" content="no-referrer">
 <title>Organize Desk Zones · RoboVIF</title>
 <link rel="icon" href="../../mark.svg">
-<link rel="stylesheet" href="../../style.css?v=v2-20261219">
-<script src="../../site.js?v=v2-20261219" defer></script>
+<link rel="stylesheet" href="../../style.css?v=v2-20261221">
+<script src="../../site.js?v=v2-20261221" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,6 @@
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#organize">Organize</a> / <span>Organize Desk Zones</span></div>
   <div class="tags" style="margin-bottom:10px">
     <span class="tag result">Result · Final arrangement</span>
-    <span class="tag">Tabletop</span>
     
   </div>
   <h1>Organize Desk Zones</h1>
@@ -40,7 +39,7 @@
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
     <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
-    <p>Held-out environment case (seed 20000): glue stick left, sharpener and wrench behind, tape in front of the open book across rearranged initial layouts. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+    <p>Held-out environment example: glue stick left, sharpener and wrench behind, tape in front of the open book across rearranged initial layouts. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
   </div>
   <div class="player" data-pair="organize-desk-zones" data-label="Organize Desk Zones" data-autoplay="false">
     <div class="pair">
@@ -64,34 +63,34 @@
     <div class="spec-block"><h3>Required manipulation behavior</h3><p>Place every object cleanly inside its instructed zone without crossing zone borders, touching another object, or shifting the book or mat.</p></div>
     <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>The open book and zone mat shift as a coupled reference frame while initial object positions vary between instruction and test environments. Left and right are defined in the book reader&#x27;s frame rather than camera coordinates.</p></div>
     <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>A mission maps four of ten desk objects to the four book-relative zones (capacity ≤2 per zone). Siblings assign mutually exclusive zone allocations over the same four objects.</p></div>
-    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Every object must rest inside its assigned zone without crossing borders or contacting the book or other objects, with book and mat unmoved. Progress is the fraction of objects placed in their assigned zones. Under the Tabletop scoring protocol, non-critical end-state checks (release, settle, holder/mat return) are logged diagnostically without overriding completed-unit success absent wrong actions or physical invalidity (contact penetration beyond the 20 mm policy-evaluation limit is physics-invalid).</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Every object must rest inside its assigned zone without crossing borders or contacting the book or other objects, with book and mat unmoved. Progress is the fraction of objects placed in their assigned zones.</p></div>
     <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Five specific object-to-zone pairs are held out from training (marker behind, glue stick behind, tape left, sharpener right, paintbrush in front). Every held-out mission requires at least one reserved pairing even though every object and zone is individually familiar.</p></div>
   </div>
   <div class="meta-grid" style="margin-top:26px">
-    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (desired tool state, ±0.2/step plant slew)</div></div>
-    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">Native 224 × 224 center crop</div></div>
-    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main, validation (1,800 train / 90 val)</div></div>
-    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">4.25 GB (LeRobot v3.0)</div></div>
+    <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (continuous control)</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">224 × 224 center crop</div></div>
+    <div><div class="meta-k">Training episodes</div><div class="meta-v" style="font-weight:400">1,800 episodes (LeRobot v3.0)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">4.25 GB</div></div>
   </div>
   
 </section>
 
 <section class="wrap chapter" aria-labelledby="splits-heading">
-  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <p class="eyebrow">Generalization Splits</p>
   <h2 id="splits-heading">Evaluation splits for Organize Desk Zones.</h2>
   <div class="table-scroll">
     <table>
-      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
-      <tbody><tr><td><strong>Train</strong></td><td><code>10000–10599</code></td><td class="num">600</td><td>Excludes the five reserved object–zone pairs</td></tr><tr><td><strong>Validation</strong></td><td><code>10600–10629</code></td><td class="num">30</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>20000–20049</code></td><td class="num">50</td><td>Trained zone assignments under shifted book/mat and initial poses</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>30000–30049</code></td><td class="num">50</td><td>Withheld combinations of eligible object–zone pairs</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>40000–40049</code></td><td class="num">50</td><td>Contains at least one reserved object–zone pairing</td></tr></tbody>
+      <thead><tr><th>Split</th><th class="num">Scale</th><th>Generalization rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td class="num">1,800 episodes</td><td>Excludes the five reserved object–zone pairs</td></tr><tr><td><strong>Validation</strong></td><td class="num">30 cases</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td class="num">50 cases</td><td>Trained zone assignments under shifted book/mat and initial poses</td></tr><tr><td><strong>Unseen combination</strong></td><td class="num">50 cases</td><td>Withheld combinations of eligible object–zone pairs</td></tr><tr><td><strong>Held-out mission</strong></td><td class="num">50 cases</td><td>Contains at least one reserved object–zone pairing</td></tr></tbody>
     </table>
   </div>
-  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+  <p class="table-caption">Full evaluation scores up to 50 test cases per reported split × K mutually exclusive siblings. See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
 </section>
 
 <section class="wrap chapter" aria-labelledby="scores-heading">
   <p class="eyebrow">Paper Benchmark Reference</p>
   <h2 id="scores-heading">Baseline performance on Organize Desk Zones.</h2>
-  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports the best fine-tuned recipe per family from the paper. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -137,11 +136,9 @@
 <section class="wrap chapter no-border" aria-labelledby="run-heading">
   <p class="eyebrow">Run Locally</p>
   <h2 id="run-heading">Smoke-test Organize Desk Zones.</h2>
-  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
-robovif-eval --policy examples.random_policy:RandomPolicy \
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>robovif-eval --policy examples.random_policy:RandomPolicy \
   --families organize/desk_zones --splits heldout_scene \
-  --cases 1 --rollout-seeds 0 --allow-generated \
-  --out results/organize-desk-zones</code></pre></div>
+  --cases 1 --out results/organize-desk-zones</code></pre></div>
   <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
   <nav class="prev-next" aria-label="Family pagination">
     <a href="../organize-placement/"><small>← Previous family</small><span>Organize Placement</span></a>

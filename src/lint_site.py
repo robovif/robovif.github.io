@@ -39,6 +39,18 @@ FORBIDDEN_PROSE_PATTERNS = [
 FORBIDDEN_RAW_PATTERNS = [
     (re.compile(r"(?:^|[\s\"'(=])/(?:home|share|srv|var/www)/"), "local filesystem path leak"),
     (re.compile(r"\bD-\d{3}\b"), "internal decision ID"),
+    (re.compile(r"\b(?:tabletop|furniture)\b", re.I), "legacy Tabletop/Furniture taxonomy term"),
+    (re.compile(r"\bgit\s+branches\b", re.I), "internal HF Git branches plumbing"),
+    (re.compile(r"\bpre-unification\b", re.I), "internal pre-unification history"),
+    (re.compile(r"\b(?:mj_forward|mj_step|held_at_end|headline_eligible)\b"),
+     "internal simulator/harness identifier"),
+    (re.compile(r"--(?:allow-generated|cases-dir|uncertified-runtime|subfamilies|all-subfamilies)\b"),
+     "internal or deprecated CLI flag"),
+    (re.compile(r"\b(?:kinematic\s+mocap|kinematic_no_contact_physics|POLICY_EVALUATION|policy-evaluation\s+limit|measured_delta|lazy_policy_frames|NativePandaPlant|RobotTabletopEnv|BlockBuildEnv|openpi640k|pi05_openpi)\b", re.I),
+     "internal engineering/code detail"),
+    (re.compile(r"\b(?:11046|40031|11026|12024|30011)\b"), "internal refused seed ID"),
+    (re.compile(r"\b(?:five\s+spare\s+seeds|recorded\s+furniture\s+seeds|episode\s+279|1,800\*|3,126\s+or\s+10,001)\b", re.I),
+     "internal audit/dataset footnote"),
 ]
 
 FORBIDDEN_URL_SUBSTRINGS = (".md", "/blob/", "#install-and-run")

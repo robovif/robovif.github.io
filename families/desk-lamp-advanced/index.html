@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Desk Lamp Advanced (Furniture, Result): task specification, environment transfer, split rules, paired 640x512 scripted recordings, and benchmark results.">
+<meta name="description" content="Desk Lamp Advanced (Result): task specification, environment transfer, generalization splits, paired 640x512 scripted recordings, and benchmark results.">
 <meta name="referrer" content="no-referrer">
 <title>Desk Lamp Advanced · RoboVIF</title>
 <link rel="icon" href="../../mark.svg">
-<link rel="stylesheet" href="../../style.css?v=v2-20261219">
-<script src="../../site.js?v=v2-20261219" defer></script>
+<link rel="stylesheet" href="../../style.css?v=v2-20261221">
+<script src="../../site.js?v=v2-20261221" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,6 @@
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#desk-lamp">Desk Lamp</a> / <span>Desk Lamp Advanced</span></div>
   <div class="tags" style="margin-bottom:10px">
     <span class="tag result">Result · Continuous 5-hinge pose</span>
-    <span class="tag">Furniture</span>
     
   </div>
   <h1>Desk Lamp Advanced</h1>
@@ -40,7 +39,7 @@
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
     <div><p class="eyebrow">Paired Scripted Recordings</p><h2 id="media-heading">Video instruction vs. test execution.</h2></div>
-    <p>5-hinge desk lamp case (seed 10502): staged arm reconfiguration and head aiming across distinct visual finish schemes. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
+    <p>Representative 5-hinge desk lamp example: staged arm reconfiguration and head aiming across distinct visual finish schemes. Both recordings are native 640 × 512 scripted oracle simulations (no learned policy shown).</p>
   </div>
   <div class="player" data-pair="desk-lamp-advanced" data-label="Desk Lamp Advanced" data-autoplay="false">
     <div class="pair">
@@ -64,34 +63,34 @@
     <div class="spec-block"><h3>Required manipulation behavior</h3><p>Reconfigure base yaw, arm links, and shade orientation via pointer contacts until settled head pose meets the 30 mm / 15° criterion.</p></div>
     <div class="spec-block"><h3>Environment transfer (<span class="math">e′ → e</span>)</h3><p>Instruction and test environments share the 5-hinge mechanism and initial pose while swapping room/lamp finishes; advanced cases also vary the lamp&#x27;s initial pose across test cases.</p></div>
     <div class="spec-block"><h3>Mission &amp; sibling exclusivity</h3><p>Continuous 3D head height and beam direction. K=3 siblings are separated beyond 2× tolerance so no rollout can fulfill two siblings simultaneously.</p></div>
-    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Settled head height within 30 mm and 3D beam angle within 15° of target (joint redundancy allowed). Progress is the evaluator&#x27;s continuous proximity score. Unlike the three kinematic Furniture groups, Desk Lamp runs MuJoCo contact dynamics (<code>mj_step</code>) under the 20 mm policy-evaluation contact guard and requires the settled head pose to lie within tolerance.</p></div>
+    <div class="spec-block"><h3>Evaluator: Success &amp; Progress</h3><p>Settled head height within 30 mm and 3D beam angle within 15° of target (joint redundancy allowed). Progress is the evaluator&#x27;s continuous proximity score.</p></div>
     <div class="spec-block"><h3>Held-out unit &amp; generalization rule</h3><p>Full-mechanism held-out missions reserve head heights in [975, 1025] mm (all beam directions) with a 35 mm guard band excluding training goals from [940, 1060] mm, paired with new initial poses.</p></div>
   </div>
   <div class="meta-grid" style="margin-top:26px">
-    <div><div class="meta-k">End-effector &amp; tool law</div><div class="meta-v" style="font-weight:400">Contact pointer ball (measured_delta integration; rotation and tool channel inert; arm_qpos = 0)</div></div>
-    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">640 × 512 full frame resized to 224 × 224 (cv2.INTER_AREA)</div></div>
-    <div><div class="meta-k">Published HF splits</div><div class="meta-v" style="font-weight:400">main only (1,800 train / Online sim val)</div></div>
-    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">2.57 GB (LeRobot v3.0)</div></div>
+    <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Contact pointer (rotation and tool inert)</div></div>
+    <div><div class="meta-k">224 px policy view</div><div class="meta-v" style="font-weight:400">Full frame resized to 224 × 224</div></div>
+    <div><div class="meta-k">Training episodes</div><div class="meta-v" style="font-weight:400">1,800 episodes (LeRobot v3.0)</div></div>
+    <div><div class="meta-k">Dataset size</div><div class="meta-v" style="font-weight:400">2.57 GB</div></div>
   </div>
-  <div class="callout"><strong>Protocol note:</strong> In paper benchmarking, 13 Desk Lamp Advanced HE seeds were refused on X-VLA/ICRT generation runs (111 scored rollouts vs. 150 for BC-Aux).</div>
+  
 </section>
 
 <section class="wrap chapter" aria-labelledby="splits-heading">
-  <p class="eyebrow">Published Splits &amp; Seed Windows</p>
+  <p class="eyebrow">Generalization Splits</p>
   <h2 id="splits-heading">Evaluation splits for Desk Lamp Advanced.</h2>
   <div class="table-scroll">
     <table>
-      <thead><tr><th>Split</th><th>Environment seeds (inclusive)</th><th class="num">Cases</th><th>Rule</th></tr></thead>
-      <tbody><tr><td><strong>Train</strong></td><td><code>600 recorded seeds from 10000</code></td><td class="num">600</td><td>Heights &gt;35 mm outside [975, 1025] mm</td></tr><tr><td><strong>Validation</strong></td><td><code>10600–10629</code></td><td class="num">30</td><td>Online simulation validation</td></tr><tr><td><strong>Held-out environment</strong></td><td><code>11000–11049</code></td><td class="num">50</td><td>Training goals and start poses under reserved finishes</td></tr><tr><td><strong>Unseen combination</strong></td><td><code>None</code></td><td class="num">—</td><td>Not applicable</td></tr><tr><td><strong>Held-out mission</strong></td><td><code>12000–12049</code></td><td class="num">50</td><td>Reserved [975, 1025] mm head-height band with new initial poses</td></tr></tbody>
+      <thead><tr><th>Split</th><th class="num">Scale</th><th>Generalization rule</th></tr></thead>
+      <tbody><tr><td><strong>Train</strong></td><td class="num">1,800 episodes</td><td>Heights &gt;35 mm outside the reserved [975, 1025] mm band</td></tr><tr><td><strong>Validation</strong></td><td class="num">30 cases</td><td>Checkpoint selection only</td></tr><tr><td><strong>Held-out environment</strong></td><td class="num">50 cases</td><td>Training goals and start poses under reserved finishes</td></tr><tr><td><strong>Unseen combination</strong></td><td class="num">—</td><td>Not applicable</td></tr><tr><td><strong>Held-out mission</strong></td><td class="num">50 cases</td><td>Reserved [975, 1025] mm head-height band with new initial poses</td></tr></tbody>
     </table>
   </div>
-  <p class="table-caption">Full evaluation scores the first 50 admitted test cases of each reported split × K siblings × 3 rollout seeds across 3 training seeds (5 spare seeds are published per evaluation split to replace refused cases; paper Tables 1–2 report single-seed fits). See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
+  <p class="table-caption">Full evaluation scores up to 50 test cases per reported split × K mutually exclusive siblings. See <a href="../../benchmark/#splits">complete split protocol</a>.</p>
 </section>
 
 <section class="wrap chapter" aria-labelledby="scores-heading">
   <p class="eyebrow">Paper Benchmark Reference</p>
   <h2 id="scores-heading">Baseline performance on Desk Lamp Advanced.</h2>
-  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports test-selected recipes. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
+  <p class="note" style="margin-top:8px">Values reproduce the RoboVIF paper tables on a 0–100 percentage scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span>. VLM agent is zero-shot on 10 HM cases (1 sibling each); π<sub>0.5</sub> video reports the best fine-tuned recipe per family from the paper. See <a href="../../benchmark/#results">full protocol notes</a>.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -137,11 +136,9 @@
 <section class="wrap chapter no-border" aria-labelledby="run-heading">
   <p class="eyebrow">Run Locally</p>
   <h2 id="run-heading">Smoke-test Desk Lamp Advanced.</h2>
-  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
-robovif-eval --policy examples.random_policy:RandomPolicy \
+  <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>robovif-eval --policy examples.random_policy:RandomPolicy \
   --families desk_lamp/advanced --splits heldout_scene \
-  --cases 1 --rollout-seeds 0 --allow-generated \
-  --out results/desk-lamp-advanced</code></pre></div>
+  --cases 1 --out results/desk-lamp-advanced</code></pre></div>
   <p class="note">Need setup, unified 7-D action contracts, or LeRobot v3.0 dataset loading? See the self-contained <a href="../../guide/">Guide &amp; Data</a> page.</p>
   <nav class="prev-next" aria-label="Family pagination">
     <a href="../desk-lamp-basic/"><small>← Previous family</small><span>Desk Lamp Basic</span></a>

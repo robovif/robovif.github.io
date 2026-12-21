@@ -18,7 +18,7 @@ Then open <http://localhost:8000/> in a browser (Python's built-in HTTP server s
 
 All 26 static HTML pages and web assets at the repository root are generated from the lightweight Python sources under `src/`:
 
-- `src/data.py` — Structured metadata for all 22 families (12 family groups), split seed windows, and paper benchmark tables (with built-in group-weighted mean consistency checks).
+- `src/data.py` — Structured metadata for all 22 families (12 family groups), generalization splits, and paper benchmark tables (with built-in group-weighted mean consistency checks).
 - `src/pages.py` — HTML templates for the homepage, filterable 22-family catalog, 22 per-family specification pages, benchmark protocol/results page, and developer/dataset guide.
 - `src/style.css` · `src/site.js` · `src/mark.svg` — Stylesheet, client-side video/filter/tab/copy helpers, and site mark.
 - `src/lint_site.py` — Static HTML, relative-link, URL-allowlist, terminology, and self-containment validator.
@@ -46,7 +46,7 @@ python3 src/lint_site.py .
 ├── families/
 │   ├── index.html                 # Filterable 22-family / 12-group catalog
 │   └── <family-slug>/index.html   # 22 dedicated family pages with paired videos
-├── benchmark/index.html           # Formalism, protocol, split windows, full paper tables
+├── benchmark/index.html           # Formalism, protocol, splits, full paper tables
 ├── guide/index.html               # Install, CLI, 24-D/7-D contracts, adapter, HF datasets
 ├── style.css · site.js · mark.svg # Built static web assets copied from src/
 ├── *.woff2 · *-license.txt        # Self-hosted Newsreader & DM Sans fonts

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="RoboVIF: Do Robots Follow What They Are Shown? Benchmark for visual instruction following across 22 robotic manipulation families in 12 family groups with counterfactual video-instruction evaluation.">
+<meta name="description" content="RoboVIF: A Robotic Visual Instruction Following Benchmark across 22 manipulation families in 12 family groups with counterfactual video-instruction evaluation.">
 <meta name="referrer" content="no-referrer">
-<title>RoboVIF: Do Robots Follow What They Are Shown? · RoboVIF</title>
+<title>RoboVIF: Do Robots Follow What They Are Shown?</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=v2-20261219">
-<script src="site.js?v=v2-20261219" defer></script>
+<link rel="stylesheet" href="style.css?v=v2-20261221">
+<script src="site.js?v=v2-20261221" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +20,7 @@
 <main id="main">
 
 <section class="hero wrap" aria-labelledby="title">
-  <p class="eyebrow">RoboVIF · Visual Instruction Following Benchmark</p>
+  <p class="hero-kicker">RoboVIF: A Robotic Visual Instruction Following Benchmark</p>
   <h1 id="title">Do robots follow <span>what they <em>are shown?</em></span></h1>
   <div class="paper-meta" aria-label="Authors and affiliation">
     <p class="authors">
@@ -85,19 +85,19 @@
     <article class="contrib-item">
       <p class="contrib-num">02</p>
       <h3>22 Families &amp; Counterfactual Video Protocol</h3>
-      <p>Instantiates <strong>22 manipulation families</strong> across <strong>12 family groups</strong> (14 Tabletop, 8 Furniture), spanning over 10M discrete missions plus continuous goal spaces (~1,800 oracle training episodes per family across typically 600 environments; 900 in Jump Start Basic, 600–910 recorded seeds in Furniture). Each counterfactual test case pairs one fixed test environment <span class="math">e</span> with <span class="math">K = 3</span> mutually exclusive sibling missions (<span class="math">K = 2</span> in Jump Start Basic), cross-scored in a <span class="math">K × K</span> matrix (<strong>Success / Confusion / Fail + Progress</strong>) across held-out environment, held-out mission, and unseen combination splits.</p>
+      <p>Instantiates <strong>22 manipulation families</strong> across <strong>12 family groups</strong> (14 result, 8 process), spanning over 10M discrete missions plus continuous goal spaces (~1,800 oracle training episodes per family). Each counterfactual test case pairs one fixed test environment <span class="math">e</span> with <span class="math">K = 3</span> mutually exclusive sibling missions (<span class="math">K = 2</span> in Jump Start Basic), cross-scored in a <span class="math">K × K</span> matrix (<strong>Success / Confusion / Fail + Progress</strong>) across held-out environment, held-out mission, and unseen combination splits.</p>
     </article>
     <article class="contrib-item">
       <p class="contrib-num">03</p>
       <h3>Multi-Format Studies &amp; Empirical Findings</h3>
-      <p>The v1.0 release pairs every mission's observation-only video instruction with ordinary language; the paper's diagnostic studies also analyze technical language (coordinates, distances, angles), goal images (selected result families), pointer videos, schematics, and multimodal video+language inputs. Evaluations across BC-Aux, X-VLA, π<sub>0.5</sub>, ICRT, and a zero-shot VLM agent quantify environment vs. mission generalization gaps and reveal when video supplies execution or spatial precision absent from goal images or everyday text.</p>
+      <p>The benchmark pairs every mission's observation-only video instruction with ordinary language; the paper's diagnostic studies also analyze technical language (coordinates, distances, angles), goal images (selected result families), pointer videos, schematics, and multimodal video+language inputs. Evaluations across BC-Aux, X-VLA, π<sub>0.5</sub>, ICRT, and a zero-shot VLM agent quantify environment vs. mission generalization gaps and reveal when video supplies execution or spatial precision absent from goal images or everyday text.</p>
     </article>
   </div>
 
   <div class="stat-strip" aria-label="Benchmark scale summary">
     <div><div class="stat-val">22 / 12</div><div class="stat-lbl">Manipulation families across 12 family groups</div></div>
     <div><div class="stat-val">&gt;10M</div><div class="stat-lbl">Discrete missions plus continuous goal spaces</div></div>
-    <div><div class="stat-val">40,501</div><div class="stat-lbl">LeRobot v3.0 episodes (120.87 GB, 22 repos)</div></div>
+    <div><div class="stat-val">39,252</div><div class="stat-lbl">LeRobot v3.0 training episodes (120.87 GB, 22 repos)</div></div>
     <div><div class="stat-val">K = 3</div><div class="stat-lbl">Mutually exclusive siblings per case (K = 2 Jump Start Basic)</div></div>
   </div>
 
@@ -122,7 +122,7 @@
         <tbody><tr><td class="sticky-col">BC-Aux (<0.02B, trained on RoboVIF)</td><td class="num"><span class="sr">49.2</span><span class="pg">(58.9)</span></td><td class="num"><span class="sr">49.3</span><span class="pg">(60.0)</span></td><td class="num"><span class="sr">37.1</span><span class="pg">(50.5)</span></td><td class="num"><span class="sr">24.2</span><span class="pg">(41.0)</span></td><td class="num"><span class="sr">18.2</span><span class="pg">(29.2)</span></td><td class="num"><span class="sr">26.4</span><span class="pg">(37.8)</span></td></tr><tr><td class="sticky-col">X-VLA (0.9B, fine-tuned)</td><td class="num"><span class="sr">28.2</span><span class="pg">(38.6)</span></td><td class="num"><span class="sr">33.3</span><span class="pg">(44.6)</span></td><td class="num"><span class="sr">22.2</span><span class="pg">(34.2)</span></td><td class="num"><span class="sr">16.2</span><span class="pg">(28.1)</span></td><td class="num"><span class="sr">1.9</span><span class="pg">(9.7)</span></td><td class="num"><span class="sr">14.5</span><span class="pg">(23.7)</span></td></tr><tr><td class="sticky-col">ICRT (DROID init, obs.-only video prompt)</td><td class="num"><span class="sr">21.0</span><span class="pg">(25.0)</span></td><td class="num"><span class="muted">—</span></td><td class="num"><span class="sr">18.7</span><span class="pg">(23.9)</span></td><td class="num"><span class="muted">—</span></td><td class="num"><span class="sr">2.2</span><span class="pg">(3.5)</span></td><td class="num"><span class="muted">—</span></td></tr><tr><td class="sticky-col">π<sub>0.5</sub> (3B, fine-tuned*)</td><td class="num"><span class="sr">13.5</span><span class="pg">(18.3)</span></td><td class="num"><span class="sr">5.3</span><span class="pg">(8.8)</span></td><td class="num"><span class="sr">12.1</span><span class="pg">(19.5)</span></td><td class="num"><span class="sr">3.0</span><span class="pg">(5.8)</span></td><td class="num"><span class="sr">1.9</span><span class="pg">(3.5)</span></td><td class="num"><span class="sr">1.5</span><span class="pg">(2.7)</span></td></tr><tr><td class="sticky-col">VLM agent (zero-shot Qwen3.8-Flash†)</td><td class="num"><span class="muted">—</span></td><td class="num"><span class="muted">—</span></td><td class="num"><span class="sr">22.9</span><span class="pg">(34.6)</span></td><td class="num"><span class="sr">22.5</span><span class="pg">(34.1)</span></td><td class="num"><span class="muted">—</span></td><td class="num"><span class="muted">—</span></td></tr></tbody>
       </table>
     </div>
-    <p class="table-caption">*π<sub>0.5</sub> video columns report test-selected recipes across <code>openpi</code>, <code>openpi640k</code>, and LeRobot fits; fixed <code>openpi</code> reaches 6.7 HE / 5.5 HM. †Zero-shot VLM agent (Qwen3.8-Flash) is evaluated on 10 HM cases per family (1 sibling each) rather than 50 cases × K siblings. <a href="benchmark/#results">Inspect all 22 family rows &amp; ablations →</a></p>
+    <p class="table-caption">*π<sub>0.5</sub> video columns report the best fine-tuned recipe per family from the paper. †Zero-shot VLM agent (Qwen3.8-Flash) is evaluated on 10 HM cases per family (1 sibling each) rather than 50 cases × K siblings. <a href="benchmark/#results">Inspect all 22 family rows &amp; ablations →</a></p>
     <ul class="takeaways">
       <li><strong>Held-out missions remain harder than held-out environments:</strong> BC-Aux video drops from 49.2 HE to 37.1 HM across all 12 groups, and even recombining familiar components on the 9 unseen-combination families drops BC-Aux video to 18.2 (X-VLA video 1.9).</li>
       <li><strong>Modality reversals separate spatial specification from visual reading:</strong> Video outperforms ordinary language where spatial precision matters (X-VLA Touch Spatial HE: 94.6 vs. 5.4; Paper Cut Basic HE: 55.3 vs. 7.3), whereas ordinary language outperforms video for X-VLA when targets are directly nameable (Touch Object HE: 100.0 vs. 2.0; Train Cargo HE: 77.3 vs. 0.0).</li>
@@ -150,7 +150,7 @@
     </div>
   </div>
   <div class="under">
-    <p>Held-out environment case (seed 20000). Both rollouts satisfy the same assignment predicate <span class="math">φ<sub>m</sub></span> through distinct arm trajectories.</p>
+    <p>Held-out environment example. Both rollouts satisfy the same assignment predicate <span class="math">φ<sub>m</sub></span> through distinct arm trajectories.</p>
     <a href="families/organize-placement/">Organize Placement specification →</a>
   </div>
 </section>
@@ -161,11 +161,11 @@
       <div><p class="eyebrow">03 / Counterfactual Test Case · Pour Manner</p><h2 id="pour-heading">Fixed test environment.<br><em>K = 3 mutually exclusive siblings.</em></h2></div>
       <p>Each counterfactual test case pairs one shared test environment <span class="math">e</span> with mutually exclusive sibling missions <span class="math">m<sub>1</sub>, …, m<sub>K</sub> ∈ M(e)</span>. Every rollout is cross-scored against all <span class="math">K</span> siblings; an instruction-blind policy is bounded at <span class="math">1/K</span> (33.3 for <span class="math">K = 3</span>).</p>
     </div>
-    <div class="picks" role="group" aria-label="Select sibling mission for Pour Manner seed 1000">
+    <div class="picks" role="group" aria-label="Select sibling mission for Pour Manner">
       <button type="button" aria-pressed="true" data-order="white-green"
         data-inst-src="media/pour_manner-inst.mp4" data-inst-poster="media/pour_manner-inst-poster.jpg"
         data-exec-src="media/pour_manner-exec.mp4" data-exec-poster="media/pour_manner-exec-poster.jpg"
-        data-note="Sibling 0: white (corner) → green (corner) → blue (back) → yellow (back). Continuous carry on fixed test tray (seed 1000).">
+        data-note="Sibling 0: white (corner) → green (corner) → blue (back) → yellow (back). Continuous carry on the fixed test tray.">
         <i class="dot"></i>White → <i class="dot green"></i>Green → <i class="dot blue"></i>Blue → <i class="dot yellow"></i>Yellow
       </button>
       <button type="button" aria-pressed="false" data-order="white-blue"
@@ -195,7 +195,7 @@
       </div>
     </div>
     <div class="under">
-      <p>All three siblings terminate with all four cups filled; fulfillment depends on pouring order and spout-approach side in robot/table coordinates. Native 640 × 512 unbadged renders.</p>
+      <p>All three siblings terminate with all four cups filled; fulfillment depends on pouring order and spout-approach side in robot/table coordinates.</p>
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
         <a id="permalink" href="?order=white-green#missions">Copy pair link</a>
         <a href="families/pour-manner/">Pour Manner specification →</a>
@@ -279,14 +279,14 @@
 <section id="families" class="wrap chapter" aria-labelledby="fam-heading">
   <div class="intro">
     <div><p class="eyebrow">05 / Task Coverage</p><h2 id="fam-heading">22 families in 12 family groups.</h2></div>
-    <p>Every family ships its own environment generator, scripted oracle, evaluator, split windows, and LeRobot v3.0 training repository—sharing unified 7-D Tabletop and Furniture control contracts. <a href="families/">Open filterable catalog with HD posters →</a></p>
+    <p>Every family ships its own environment generator, scripted oracle, formal evaluator, generalization splits, and LeRobot v3.0 training repository—sharing a unified 7-D end-effector control interface. <a href="families/">Open filterable catalog with HD posters →</a></p>
   </div>
-  <div class="home-groups"><div class="home-group"><div class="home-group-top"><h3>Touch in Order</h3><span class="tag process">Process · Tabletop</span></div><p>Ordered target pressing among distinct toys or identical spatial configurations.</p><div class="home-group-links"><a href="families/touch-in-order-object/">Object</a> · <a href="families/touch-in-order-spatial/">Spatial</a></div></div><div class="home-group"><div class="home-group-top"><h3>Organize</h3><span class="tag result">Result · Tabletop</span></div><p>Object-to-receptacle and book-relative desk-zone placement across rearranged layouts.</p><div class="home-group-links"><a href="families/organize-placement/">Placement</a> · <a href="families/organize-desk-zones/">Desk Zones</a></div></div><div class="home-group"><div class="home-group-top"><h3>Pour Manner</h3><span class="tag process">Process · Tabletop</span></div><p>Continuous teapot pouring over ordered cups from instructed approach directions.</p><div class="home-group-links"><a href="families/pour-manner/">Pour Manner</a></div></div><div class="home-group"><div class="home-group-top"><h3>Coloring</h3><span class="tag result">Result · Tabletop</span></div><p>Fine-grained close-shade marker selection and region assignment on printed line drawings.</p><div class="home-group-links"><a href="families/coloring-basic/">Basic</a> · <a href="families/coloring-advanced/">Advanced</a></div></div><div class="home-group"><div class="home-group-top"><h3>Block Build</h3><span class="tag result">Result · Tabletop</span></div><p>Multi-piece structural assembly of bridges and castles with height and color-order constraints.</p><div class="home-group-links"><a href="families/block-build-bridge/">Bridge</a> · <a href="families/block-build-castle/">Castle</a></div></div><div class="home-group"><div class="home-group-top"><h3>Train Cargo</h3><span class="tag process">Process · Tabletop</span></div><p>Bottom-to-top crate stacking on named rail cars where upper crates occlude lower top-face labels.</p><div class="home-group-links"><a href="families/train-cargo/">Train Cargo</a></div></div><div class="home-group"><div class="home-group-top"><h3>Wandwork</h3><span class="tag process">Process · Tabletop</span></div><p>Wand-guided path topology and signed local circling around carved rune stones with fading trails.</p><div class="home-group-links"><a href="families/wandwork-route/">Route</a> · <a href="families/wandwork-circling/">Circling</a></div></div><div class="home-group"><div class="home-group-top"><h3>Jump Start</h3><span class="tag process">Process · Tabletop</span></div><p>Four-step jumper-clamp connection sequence separating flat and donor car roles.</p><div class="home-group-links"><a href="families/jump-start-basic/">Basic</a> · <a href="families/jump-start-advanced/">Advanced</a></div></div><div class="home-group"><div class="home-group-top"><h3>Bookcase Shelves</h3><span class="tag result">Result · Furniture</span></div><p>Suction-cup shelf installation into discrete slots or staggered pin-hole levels.</p><div class="home-group-links"><a href="families/bookcase-shelves-basic/">Basic</a> · <a href="families/bookcase-shelves-advanced/">Advanced</a></div></div><div class="home-group"><div class="home-group-top"><h3>Box Modules</h3><span class="tag result">Result · Furniture</span></div><p>Restacking identical open storage modules into a target column-height profile.</p><div class="home-group-links"><a href="families/box-modules-basic/">Basic</a> · <a href="families/box-modules-advanced/">Advanced</a></div></div><div class="home-group"><div class="home-group-top"><h3>Desk Lamp</h3><span class="tag result">Result · Furniture</span></div><p>Contact-nudging a multi-hinge articulated desk lamp to a continuous head height and beam pose.</p><div class="home-group-links"><a href="families/desk-lamp-basic/">Basic</a> · <a href="families/desk-lamp-advanced/">Advanced</a></div></div><div class="home-group"><div class="home-group-top"><h3>Paper Cut</h3><span class="tag result">Result · Furniture</span></div><p>Suction placement of paper motifs onto continuous window coordinates and upright orientations.</p><div class="home-group-links"><a href="families/paper-cut-basic/">Basic</a> · <a href="families/paper-cut-advanced/">Advanced</a></div></div></div>
+  <div class="home-groups"><div class="home-group"><div class="home-group-top"><h3>Touch in Order</h3><span class="tag process">Process</span></div><p>Ordered target pressing among distinct toys or identical spatial configurations.</p><div class="home-group-links"><a href="families/touch-in-order-object/">Object</a> · <a href="families/touch-in-order-spatial/">Spatial</a></div></div><div class="home-group"><div class="home-group-top"><h3>Organize</h3><span class="tag result">Result</span></div><p>Object-to-receptacle and book-relative desk-zone placement across rearranged layouts.</p><div class="home-group-links"><a href="families/organize-placement/">Placement</a> · <a href="families/organize-desk-zones/">Desk Zones</a></div></div><div class="home-group"><div class="home-group-top"><h3>Pour Manner</h3><span class="tag process">Process</span></div><p>Continuous teapot pouring over ordered cups from instructed approach directions.</p><div class="home-group-links"><a href="families/pour-manner/">Pour Manner</a></div></div><div class="home-group"><div class="home-group-top"><h3>Coloring</h3><span class="tag result">Result</span></div><p>Fine-grained close-shade marker selection and region assignment on printed line drawings.</p><div class="home-group-links"><a href="families/coloring-basic/">Basic</a> · <a href="families/coloring-advanced/">Advanced</a></div></div><div class="home-group"><div class="home-group-top"><h3>Block Build</h3><span class="tag result">Result</span></div><p>Multi-piece structural assembly of bridges and castles with height and color-order constraints.</p><div class="home-group-links"><a href="families/block-build-bridge/">Bridge</a> · <a href="families/block-build-castle/">Castle</a></div></div><div class="home-group"><div class="home-group-top"><h3>Train Cargo</h3><span class="tag process">Process</span></div><p>Bottom-to-top crate stacking on named rail cars where upper crates occlude lower top-face labels.</p><div class="home-group-links"><a href="families/train-cargo/">Train Cargo</a></div></div><div class="home-group"><div class="home-group-top"><h3>Wandwork</h3><span class="tag process">Process</span></div><p>Wand-guided path topology and signed local circling around carved rune stones with fading trails.</p><div class="home-group-links"><a href="families/wandwork-route/">Route</a> · <a href="families/wandwork-circling/">Circling</a></div></div><div class="home-group"><div class="home-group-top"><h3>Jump Start</h3><span class="tag process">Process</span></div><p>Four-step jumper-clamp connection sequence separating flat and donor car roles.</p><div class="home-group-links"><a href="families/jump-start-basic/">Basic</a> · <a href="families/jump-start-advanced/">Advanced</a></div></div><div class="home-group"><div class="home-group-top"><h3>Bookcase Shelves</h3><span class="tag result">Result</span></div><p>Suction-cup shelf installation into discrete slots or staggered pin-hole levels.</p><div class="home-group-links"><a href="families/bookcase-shelves-basic/">Basic</a> · <a href="families/bookcase-shelves-advanced/">Advanced</a></div></div><div class="home-group"><div class="home-group-top"><h3>Box Modules</h3><span class="tag result">Result</span></div><p>Restacking identical open storage modules into a target column-height profile.</p><div class="home-group-links"><a href="families/box-modules-basic/">Basic</a> · <a href="families/box-modules-advanced/">Advanced</a></div></div><div class="home-group"><div class="home-group-top"><h3>Desk Lamp</h3><span class="tag result">Result</span></div><p>Contact-nudging a multi-hinge articulated desk lamp to a continuous head height and beam pose.</p><div class="home-group-links"><a href="families/desk-lamp-basic/">Basic</a> · <a href="families/desk-lamp-advanced/">Advanced</a></div></div><div class="home-group"><div class="home-group-top"><h3>Paper Cut</h3><span class="tag result">Result</span></div><p>Suction placement of paper motifs onto continuous window coordinates and upright orientations.</p><div class="home-group-links"><a href="families/paper-cut-basic/">Basic</a> · <a href="families/paper-cut-advanced/">Advanced</a></div></div></div>
 </section>
 
 <section id="start" class="dark" aria-labelledby="start-heading">
   <div class="wrap chapter no-border">
-    <p class="eyebrow">06 / Self-Contained Reference &amp; Quickstart</p>
+    <p class="eyebrow">06 / Quickstart &amp; Resources</p>
     <h2 id="start-heading">Evaluate a policy on RoboVIF.</h2>
     <div class="quick">
       <div>
@@ -303,12 +303,10 @@
         </div>
       </div>
       <div>
-        <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
-robovif-eval --policy examples.random_policy:RandomPolicy \
+        <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy command">Copy command</button><pre tabindex="0"><code>robovif-eval --policy examples.random_policy:RandomPolicy \
   --families touch_in_order/object --splits heldout_scene \
-  --cases 1 --rollout-seeds 0 --allow-generated \
-  --out results/random_touch_object</code></pre></div>
-        <p class="note"><strong>Development vs. reportable runs:</strong> <code>--allow-generated</code> renders test cases live from published seeds and marks rows <code>headline_eligible: false</code>. Reportable numbers require the certified CPU OSMesa runtime and frozen test sets via <code>--cases-dir</code>. See <a href="guide/">Guide &amp; Data</a> for v1.0 CLI compatibility notes and dataset loading.</p>
+  --cases 1 --out results/random_touch_object</code></pre></div>
+        <p class="note">Supports both in-process Python policies and cross-process HTTP policy servers. See <a href="guide/">Guide &amp; Data</a> for installation, unified observation/action contracts, and LeRobot v3.0 dataset loading.</p>
       </div>
     </div>
   </div>
