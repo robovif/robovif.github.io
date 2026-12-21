@@ -266,7 +266,7 @@
   <div class="stat-strip" aria-label="Benchmark scale summary">
     <div><div class="stat-val">22</div><div class="stat-lbl">Manipulation families (<a href="families/?filter=result">14 Result</a> · <a href="families/?filter=process">8 Process</a>)</div></div>
     <div><div class="stat-val">&gt;10M</div><div class="stat-lbl">Distinct missions (17 discrete + 5 continuous families)</div></div>
-    <div><div class="stat-val">39,252</div><div class="stat-lbl">LeRobot v3.0 training episodes (120.87 GB)</div></div>
+    <div><div class="stat-val">39,252</div><div class="stat-lbl">Valid LeRobot v3.0 training episodes (120.87 GB; <a href="guide/#datasets">40,501 total on HF</a>)</div></div>
     <div><div class="stat-val">3×</div><div class="stat-lbl">Conflicting demos per test scene (<a href="benchmark/#taxonomy">2×</a> in Jump Start Basic)</div></div>
   </div>
 
@@ -318,6 +318,7 @@
   --families touch_in_order/object --splits heldout_scene \
   --cases 1 --rollout-seeds 0 --allow-generated \
   --out results/random_touch_object</code></pre></div>
+        <p class="note" style="margin-top:10px">Note: CPU OSMesa video-instruction rendering plus rollout takes several minutes per counterfactual sibling; pass <code>--condition text</code> for a faster wiring check or <code>--instruction-cache-dir</code> to cache rendered videos.</p>
       </div>
     </div>
   </div>

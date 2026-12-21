@@ -464,7 +464,7 @@ def render_homepage() -> str:
   <div class="stat-strip" aria-label="Benchmark scale summary">
     <div><div class="stat-val">22</div><div class="stat-lbl">Manipulation families (<a href="families/?filter=result">14 Result</a> · <a href="families/?filter=process">8 Process</a>)</div></div>
     <div><div class="stat-val">&gt;10M</div><div class="stat-lbl">Distinct missions (17 discrete + 5 continuous families)</div></div>
-    <div><div class="stat-val">39,252</div><div class="stat-lbl">LeRobot v3.0 training episodes (120.87 GB)</div></div>
+    <div><div class="stat-val">39,252</div><div class="stat-lbl">Valid LeRobot v3.0 training episodes (120.87 GB; <a href="guide/#datasets">40,501 total on HF</a>)</div></div>
     <div><div class="stat-val">3×</div><div class="stat-lbl">Conflicting demos per test scene (<a href="benchmark/#taxonomy">2×</a> in Jump Start Basic)</div></div>
   </div>
 
@@ -513,6 +513,7 @@ def render_homepage() -> str:
       </div>
       <div>
         {_code_block(home_quickstart_code, 'Copy command')}
+        <p class="note" style="margin-top:10px">Note: CPU OSMesa video-instruction rendering plus rollout takes several minutes per counterfactual sibling; pass <code>--condition text</code> for a faster wiring check or <code>--instruction-cache-dir</code> to cache rendered videos.</p>
       </div>
     </div>
   </div>
@@ -784,8 +785,15 @@ def render_benchmark_page() -> str:
         + "</tr>"
     )
 
+    section04_split_labels = {
+        "Held-out environment": "Unseen Scene (HE)",
+        "Held-out mission": "Unseen Mission (HM)",
+        "Unseen combination": "Unseen Combo (UC)",
+    }
+
     goal_trs = "".join(
-        f'<tr><td><a href="../families/{row["slug"]}/">{escape(row["family"])}</a></td><td>{escape(row["split"])}</td>'
+        f'<tr><td><a href="../families/{row["slug"]}/">{escape(row["family"])}</a></td>'
+        f'<td>{escape(section04_split_labels.get(row["split"], row["split"]))}</td>'
         f'<td class="num">{_fmt_sp((row["video_s"], row["video_p"]))}</td>'
         f'<td class="num">{_fmt_sp((row["goal_s"], row["goal_p"]))}</td>'
         f'<td>{escape(row["delta"])}</td></tr>'
@@ -793,7 +801,8 @@ def render_benchmark_page() -> str:
     )
 
     tech_trs = "".join(
-        f'<tr><td><a href="../families/{row["slug"]}/">{escape(row["family"])}</a></td><td>{escape(row["split"])}</td>'
+        f'<tr><td><a href="../families/{row["slug"]}/">{escape(row["family"])}</a></td>'
+        f'<td>{escape(section04_split_labels.get(row["split"], row["split"]))}</td>'
         f'<td class="num">{_fmt_sp(row["video"])}</td>'
         f'<td class="num">{_fmt_sp(row["ordinary"])}</td>'
         f'<td class="num">{_fmt_sp(row["technical"])}</td></tr>'
@@ -813,7 +822,7 @@ def render_benchmark_page() -> str:
         )
 
     mm_trs = "".join(
-        f'<tr><td>{escape(row["split"])}</td>'
+        f'<tr><td>{escape(section04_split_labels.get(row["split"], row["split"]))}</td>'
         f'<td class="num">{_fmt_sp(row["vl"])}</td>'
         f'<td class="num">{_fmt_sp(row["l"])}</td>'
         f'<td class="num">{_fmt_sp(row["v"])}</td></tr>'
@@ -1071,16 +1080,21 @@ def render_guide_page() -> str:
         "robovif-eval --policy examples.adapters.custom_policy_adapter:CustomAdapterPolicy \\\n"
         "  --all-families --quick --allow-generated --out results/custom_all"
     )
+    loader_install_code = (
+        "# Optional CPU-only PyTorch wheel index: --extra-index-url https://download.pytorch.org/whl/cpu\n"
+        'pip install "lerobot==0.4.4" huggingface-hub av'
+    )
     loader_code = (
         "from huggingface_hub import hf_hub_download\n"
         "from lerobot.datasets.lerobot_dataset import LeRobotDataset\n\n"
-        'ds = LeRobotDataset("robovif/touch_in_order-object", video_backend="pyav")\n'
+        'repo = "robovif/touch_in_order-object"\n'
+        '# Pass episodes=[0] for a quick anonymous preview (~25-55 MiB)\n'
+        'ds = LeRobotDataset(repo, episodes=[0], video_backend="pyav")\n'
         "sample = ds[0]  # observation.images.front, observation.state (24-D), action (7-D)\n"
         "clip_path = hf_hub_download(\n"
-        '    "robovif/touch_in_order-object",\n'
-        '    sample["instruction.video_reference"],\n'
-        '    repo_type="dataset",\n'
-        ")  # 224x224 instruction clip"
+        '    repo, sample["instruction.video_reference"], repo_type="dataset"\n'
+        ")  # 224x224 instruction clip\n"
+        'print(len(ds), tuple(sample["observation.images.front"].shape), clip_path)'
     )
 
     body = f"""
@@ -1104,6 +1118,7 @@ def render_guide_page() -> str:
       <h3>Run evaluation</h3>
       <p class="note" style="margin-top:6px">Evaluate Python or HTTP policies on single families or across all 22 families. See <a href="../benchmark/#taxonomy">design &amp; split definitions</a>.</p>
       {_code_block(quickstart_code, 'Copy eval commands')}
+      <p class="note" style="margin-top:10px">Note: CPU OSMesa video-instruction rendering plus rollout takes several minutes per counterfactual sibling; pass <code>--condition text</code> for a faster wiring check or <code>--instruction-cache-dir</code> to cache rendered videos.</p>
     </div>
   </div>
 </section>
@@ -1113,7 +1128,9 @@ def render_guide_page() -> str:
   <h2 id="data-h">22 Hugging Face repositories (39,252 episodes, 120.87 GB).</h2>
   <p class="note" style="margin-top:6px">Hosted under <a href="{HF_ORG_URL}">huggingface.co/robovif ↗</a> in the <a href="{HF_FULL_COLLECTION_URL}">Full Suite (22 families) ↗</a> collection. Each repository provides ~1,800 oracle episodes (roughly half with perturbations and oracle recoveries) paired with clean 224 × 224 video instructions and ordinary-language captions.</p>
   <p class="note" style="margin-top:8px">Hugging Face hosts standard video + ordinary language demonstrations; code recipes for generating additional instruction formats (goal images, technical language, schematics, pointers, multimodal) live in <a href="{INSTRUCTION_FORMATS_DOC_URL}">docs/instruction_formats.md ↗</a>.</p>
+  {_code_block(loader_install_code, 'Copy install command')}
   {_code_block(loader_code, 'Copy loader snippet')}
+  <p class="note" style="margin-top:8px">For full-repository downloads (all episodes), sign in with <code>hf auth login</code> first to avoid anonymous Hugging Face rate limits.</p>
 
   <div class="table-scroll" style="margin-top:24px">
     <table>
@@ -1135,7 +1152,7 @@ def render_guide_page() -> str:
       </tbody>
     </table>
   </div>
-  <p class="table-caption">Sizes are decimal GB. Code license: MIT; dataset license: CC BY 4.0.</p>
+  <p class="table-caption">Episode count note: 39,252 valid training episodes across 22 repos (+ 1 excluded in <code>coloring-advanced</code> + 1,248 offline validation episodes = 40,501 total on Hugging Face). Sizes are decimal GB. Code license: MIT; dataset license: CC BY 4.0.</p>
 </section>
 """
     return _shell(
