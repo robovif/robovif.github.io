@@ -105,7 +105,7 @@ pre code{background:none;padding:0;color:inherit;font-size:inherit}
 
 /* Uniform 5:4 HD Media (640x512 native across all 22 families) */
 img{max-width:100%}
-video,figure img,.rvp-media img,.fam-thumb img{display:block;width:100%;height:auto;background:#182a27;border-radius:6px;object-fit:cover;aspect-ratio:5/4}
+video,figure img,.fam-thumb img{display:block;width:100%;height:auto;background:#182a27;border-radius:6px;object-fit:cover;aspect-ratio:5/4}
 .reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 figcaption{gap:10px;padding:10px 0;font-size:15px;font-weight:600}
 .reel figcaption{font-size:14px;font-weight:400;color:var(--muted);flex-wrap:wrap;gap:6px 8px}
@@ -157,10 +157,14 @@ i.dot.yellow{background:#eabc52}
 .rvp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .rvp-head h3{font-size:22px}
 .rvp-desc{font-size:14.5px;color:var(--muted);flex:1}
-.rvp-switch{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:6px;font-size:13.5px}
-.rvp-switch button{padding:4px 0;min-height:36px;color:var(--muted);border-bottom:2px solid transparent}
-.rvp-switch button[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
 .rvp-media{position:relative}
+.rvp-stage{position:relative;border-radius:6px;overflow:hidden;background:#182a27}
+.rvp-video{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:6px}
+.rvp-pip{position:absolute;top:10px;right:10px;width:35%;min-height:0;padding:0;display:block;line-height:0;border:2px solid rgba(255,255,255,.92);border-radius:5px;overflow:hidden;background:#182a27;box-shadow:0 4px 14px rgba(15,28,25,.32);cursor:zoom-in;transform-origin:top right;transition:transform 180ms ease,box-shadow 180ms ease;z-index:2}
+.rvp-pip:hover,.rvp-pip:focus-visible,.rvp-pip.is-expanded{transform:scale(1.62);box-shadow:0 10px 26px rgba(15,28,25,.42);color:#fff}
+.rvp-pip.is-expanded{cursor:zoom-out}
+.rvp-pip .rvp-still{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:0;background:#182a27}
+.rvp-pip-tag{position:absolute;left:0;right:0;bottom:0;padding:2px 6px;font-size:10.5px;line-height:1.3;font-weight:600;letter-spacing:.01em;color:#fff;background:linear-gradient(to top,rgba(18,30,27,.86),rgba(18,30,27,.52));text-align:left;white-space:nowrap;pointer-events:none}
 .rvp-media .media-badge{margin-top:6px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
 
 /* Tables & Numbers (0-100 scale, 1 decimal, no %) */

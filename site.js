@@ -449,55 +449,73 @@ function initPourSwitcher(swapTea) {
   restore()
 }
 
-/* 5. Homepage Result vs Process goal-image / video toggle */
-function initRvpToggles() {
-  all('.rvp-col').forEach(col => {
-    const buttons = all('.rvp-switch button', col)
-    const img = $('.rvp-still', col)
-    const video = $('.rvp-video', col)
-    const badge = $('.rvp-mode-label', col)
-    if (!buttons.length || !img || !video) return
+/* 5. Homepage Result vs Process autoplaying videos + top-right Final frame PiP */
+function initRvpVideos() {
+  const cols = all('.rvp-col')
+  if (!cols.length) return
+  const pips = []
 
-    let mode = 'still'
-    let pausedByObserver = false
-
-    function setMode(nextMode) {
-      mode = nextMode
-      const isVideo = mode === 'video'
-      selectPressed(buttons, isVideo ? 1 : 0)
-      img.hidden = isVideo
-      video.hidden = !isVideo
-      if (badge) badge.textContent = isVideo ? (video.dataset.label || 'Full video') : 'Final frame'
-      if (isVideo) {
-        video.muted = true
-        video.loop = true
-        video.playsInline = true
-        if (!video.getAttribute('src') && video.dataset.src) {
-          video.setAttribute('src', video.dataset.src)
-          video.preload = 'auto'
-          video.load()
-        }
-        video.currentTime = 0
-        pausedByObserver = false
-        video.play().catch(() => {})
-      } else {
-        pausedByObserver = false
-        video.pause()
+  function collapseAll(except = null) {
+    pips.forEach(pip => {
+      if (pip !== except && pip.classList.contains('is-expanded')) {
+        pip.classList.remove('is-expanded')
+        pip.setAttribute('aria-pressed', 'false')
       }
+    })
+  }
+
+  cols.forEach(col => {
+    const video = $('.rvp-video', col)
+    const pip = $('.rvp-pip', col)
+
+    if (video) {
+      video.muted = true
+      video.loop = true
+      video.playsInline = true
+      let visible = isNearViewport(col) && !document.hidden
+
+      const sync = () => {
+        const shouldPlay = visible && !document.hidden && !motion.matches
+        if (shouldPlay) {
+          if (!video.getAttribute('src') && video.dataset.src) {
+            video.setAttribute('src', video.dataset.src)
+            video.preload = 'auto'
+          }
+          if (video.paused) video.play().catch(() => {})
+        } else if (!video.paused) {
+          video.pause()
+        }
+      }
+
+      sync()
+      observeVisibility(col, inView => {
+        visible = inView
+        sync()
+      }, 0.12)
+      motion.addEventListener('change', sync)
     }
 
-    buttons[0].onclick = () => setMode('still')
-    buttons[1].onclick = () => setMode('video')
-    observeVisibility(col, inView => {
-      if (!inView) {
-        if (!video.paused) pausedByObserver = true
-        video.pause()
-      } else if (mode === 'video' && pausedByObserver && !motion.matches) {
-        pausedByObserver = false
-        video.play().catch(() => {})
-      }
-    }, 0.12)
+    if (pip) {
+      pips.push(pip)
+      pip.addEventListener('click', event => {
+        event.stopPropagation()
+        const expanded = !pip.classList.contains('is-expanded')
+        collapseAll(pip)
+        pip.classList.toggle('is-expanded', expanded)
+        pip.setAttribute('aria-pressed', String(expanded))
+        if (!expanded) pip.blur()
+      })
+    }
   })
+
+  if (pips.length) {
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.rvp-pip')) collapseAll()
+    })
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') collapseAll()
+    })
+  }
 }
 
 /* 6. 22-Family Catalog viewport-aware lazy autoplay videos */
@@ -682,7 +700,7 @@ all('.player').forEach(root => {
 })
 initGroundingSwitcher(groundingSwapper)
 initPourSwitcher(teaSwapper)
-initRvpToggles()
+initRvpVideos()
 const syncCatalogVideos = initCatalogVideos()
 initFamilyFilters(syncCatalogVideos)
 initTabs()

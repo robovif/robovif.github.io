@@ -37,7 +37,7 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261222d"
+ASSET_VER = "v2-20261222e"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Result": ("Result", "result", "result", "Result mission: judged only by the final state"),
@@ -354,7 +354,7 @@ def render_homepage() -> str:
 <section id="result-vs-process" class="wrap chapter" aria-labelledby="rvp-heading">
   <div class="intro">
     <div><p class="eyebrow">02 / Result &amp; Process Missions</p><h2 id="rvp-heading">When the final state defines the task—and when motion carries the task.</h2></div>
-    <p>In <strong>Result</strong> missions (<a href="families/?filter=result">14 families</a>), the final arrangement uniquely defines what to achieve, yet watching the full video still demonstrates a workable execution strategy (such as build order or joint adjustment). In <strong>Process</strong> missions (<a href="families/?filter=process">8 families</a>), order, approach direction, or intermediate actions matter: different missions can end in the exact same scene, so only the motion in the video specifies the task. Toggle between the final frame and the full video below.</p>
+    <p>In <strong>Result</strong> missions (<a href="families/?filter=result">14 families</a>), the final arrangement uniquely defines what to achieve, yet watching the full video still demonstrates a workable execution strategy (such as build order or joint adjustment). In <strong>Process</strong> missions (<a href="families/?filter=process">8 families</a>), order, approach direction, or intermediate actions matter: different missions can end in the exact same scene, so only the motion in the video specifies the task. Each card plays the full demonstration while pinning the final frame in the top-right corner for direct comparison.</p>
   </div>
   <div class="rvp-grid">
     <article class="rvp-col">
@@ -363,15 +363,16 @@ def render_homepage() -> str:
         {_tag_link(r, "Result")}
       </div>
       <div class="rvp-media">
-        <img class="rvp-still" src="media/block_bridge-exec-end.jpg" alt="Final frame of Block Build Bridge showing two openings, two-cube piers, and slate blue then rust beams">
-        <video class="rvp-video" hidden muted loop playsinline controls preload="none" poster="media/block_bridge-exec-poster.jpg" data-src="media/block_bridge-exec.mp4" data-label="Full video · 3×"></video>
-        <div class="media-badge"><span class="rvp-mode-label">Final frame</span><span>640 × 512</span></div>
+        <div class="rvp-stage">
+          <video class="rvp-video" muted loop playsinline preload="none" poster="media/block_bridge-exec-poster.jpg" data-src="media/block_bridge-exec.mp4" aria-label="Full execution video of Block Build Bridge assembling a two-span bridge"></video>
+          <button type="button" class="rvp-pip" aria-label="Expand final frame" aria-pressed="false">
+            <img class="rvp-still" src="media/block_bridge-exec-end.jpg" alt="Final frame of Block Build Bridge showing two openings, two-cube piers, and slate blue then rust beams">
+            <span class="rvp-pip-tag">Final frame</span>
+          </button>
+        </div>
+        <div class="media-badge"><span>Full video · 3×</span><span>640 × 512</span></div>
       </div>
       <p class="rvp-desc">The final frame specifies the finished bridge (openings, pier height, and beam colors), while the full video shows a workable sequence for stacking piers before laying beams.</p>
-      <div class="rvp-switch" role="group" aria-label="Toggle Block Build Bridge view">
-        <button type="button" aria-pressed="true">Final frame</button>
-        <button type="button" aria-pressed="false">Full video</button>
-      </div>
     </article>
 
     <article class="rvp-col is-process">
@@ -380,15 +381,16 @@ def render_homepage() -> str:
         {_tag_link(r, "Process")}
       </div>
       <div class="rvp-media">
-        <img class="rvp-still" src="media/train_cargo-exec-end.jpg" alt="Final frame of Train Cargo where the upper rust crate occludes the mustard yellow label underneath">
-        <video class="rvp-video" hidden muted loop playsinline controls preload="none" poster="media/train_cargo-exec-poster.jpg" data-src="media/train_cargo-exec.mp4" data-label="Full video · 1.5×"></video>
-        <div class="media-badge"><span class="rvp-mode-label">Final frame</span><span>640 × 512</span></div>
+        <div class="rvp-stage">
+          <video class="rvp-video" muted loop playsinline preload="none" poster="media/train_cargo-exec-poster.jpg" data-src="media/train_cargo-exec.mp4" aria-label="Full execution video of Train Cargo stacking top-labeled crates onto rail cars"></video>
+          <button type="button" class="rvp-pip" aria-label="Expand final frame" aria-pressed="false">
+            <img class="rvp-still" src="media/train_cargo-exec-end.jpg" alt="Final frame of Train Cargo where the upper rust crate occludes the mustard yellow label underneath">
+            <span class="rvp-pip-tag">Final frame</span>
+          </button>
+        </div>
+        <div class="media-badge"><span>Full video · 1.5×</span><span>640 × 512</span></div>
       </div>
       <p class="rvp-desc">Each crate's color label sits only on its top face, so upper crates hide lower labels in the final frame; only watching the video reveals which crate was loaded first.</p>
-      <div class="rvp-switch" role="group" aria-label="Toggle Train Cargo view">
-        <button type="button" aria-pressed="true">Final frame</button>
-        <button type="button" aria-pressed="false">Full video</button>
-      </div>
     </article>
 
     <article class="rvp-col is-process">
@@ -397,15 +399,16 @@ def render_homepage() -> str:
         {_tag_link(r, "Process")}
       </div>
       <div class="rvp-media">
-        <img class="rvp-still" src="media/wand_circling-exec-end.jpg" alt="Final frame of Wandwork Circling showing three lit rune stones and docked wand after the trail has faded">
-        <video class="rvp-video" hidden muted loop playsinline controls preload="none" poster="media/wand_circling-exec-poster.jpg" data-src="media/wand_circling-exec.mp4" data-label="Full video · 2.5×"></video>
-        <div class="media-badge"><span class="rvp-mode-label">Final frame</span><span>640 × 512</span></div>
+        <div class="rvp-stage">
+          <video class="rvp-video" muted loop playsinline preload="none" poster="media/wand_circling-exec-poster.jpg" data-src="media/wand_circling-exec.mp4" aria-label="Full execution video of Wandwork Circling tracing loops around rune stones"></video>
+          <button type="button" class="rvp-pip" aria-label="Expand final frame" aria-pressed="false">
+            <img class="rvp-still" src="media/wand_circling-exec-end.jpg" alt="Final frame of Wandwork Circling showing three lit rune stones and docked wand after the trail has faded">
+            <span class="rvp-pip-tag">Final frame</span>
+          </button>
+        </div>
+        <div class="media-badge"><span>Full video · 2.5×</span><span>640 × 512</span></div>
       </div>
       <p class="rvp-desc">Completed stones stay lit in the final frame, but the fading trail erases visiting order, loop count (1 or 2 turns), and direction (clockwise vs. counterclockwise).</p>
-      <div class="rvp-switch" role="group" aria-label="Toggle Wandwork Circling view">
-        <button type="button" aria-pressed="true">Final frame</button>
-        <button type="button" aria-pressed="false">Full video</button>
-      </div>
     </article>
   </div>
   <p class="note" style="margin-top:18px">Even on Result missions, watching the full video outperforms a final goal image when execution strategy matters—for example, Box Modules Basic unseen missions: 30.7 vs. 12.2. <a href="benchmark/#formats">Format comparisons →</a></p>
