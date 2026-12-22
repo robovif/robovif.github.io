@@ -2,7 +2,6 @@
 const $ = (selector, root = document) => root.querySelector(selector)
 const all = (selector, root = document) => [...root.querySelectorAll(selector)]
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
-const single = matchMedia('(max-width: 620px)')
 
 function selectPressed(buttons, index) {
   buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)))
@@ -37,19 +36,14 @@ function formatTime(sec) {
   return mins + ':' + String(rem).padStart(2, '0')
 }
 
-/* 1. Homepage 3-clip hero reel */
+/* 1. Homepage 12-tile (4×3) autoplaying video mosaic */
 function initReel() {
-  const reelEl = $('.reel')
-  if (!reelEl) return
-  const videos = all('video', reelEl)
-  const choices = all('.mobile-picks button')
-  const button = $('#reel-toggle')
-  const resetBtn = $('#reel-reset')
-  if (!videos.length || !button) return
+  const mosaic = $('.hero-mosaic')
+  if (!mosaic) return
+  const videos = all('video', mosaic)
+  if (!videos.length) return
 
-  let active = 0
-  let visible = isNearViewport(reelEl) && !document.hidden
-  let enabled = !motion.matches
+  let visible = isNearViewport(mosaic) && !document.hidden
 
   videos.forEach(video => {
     video.muted = true
@@ -57,48 +51,24 @@ function initReel() {
     video.loop = true
   })
 
-  const render = () => {
-    const play = enabled && visible
-    playbackLabel(button, play, ' clips')
-    videos.forEach((video, i) => {
-      if (play && (!single.matches || active === i)) {
+  const sync = () => {
+    const shouldPlay = visible && !document.hidden && !motion.matches
+    videos.forEach(video => {
+      if (shouldPlay) {
         if (video.preload === 'none') video.preload = 'auto'
-        video.play().catch(error => {
-          if (error.name !== 'AbortError') {
-            enabled = false
-            render()
-          }
-        })
-      } else {
+        if (video.paused) video.play().catch(() => {})
+      } else if (!video.paused) {
         video.pause()
       }
     })
   }
 
-  render()
-  observeVisibility(reelEl, inView => {
+  sync()
+  observeVisibility(mosaic, inView => {
     visible = inView
-    render()
-  }, 0.15)
-
-  choices.forEach((choice, i) => {
-    choice.onclick = () => {
-      active = i
-      selectPressed(choices, i)
-      videos.forEach((video, j) => video.parentElement.classList.toggle('selected', i === j))
-      render()
-    }
-  })
-  button.onclick = () => { enabled = !enabled; render() }
-  if (resetBtn) {
-    resetBtn.onclick = () => {
-      videos.forEach(video => { video.currentTime = 0 })
-      enabled = true
-      render()
-    }
-  }
-  single.addEventListener('change', render)
-  motion.addEventListener('change', () => { enabled = !motion.matches; render() })
+    sync()
+  }, 0.05)
+  motion.addEventListener('change', sync)
 }
 
 /* 2. Synchronized unequal-duration paired video player (used on homepage & all 22 family pages) */
@@ -449,73 +419,95 @@ function initPourSwitcher(swapTea) {
   restore()
 }
 
-/* 5. Homepage Result vs Process autoplaying videos + top-right Final frame PiP */
+/* 5. Homepage Result vs Process autoplaying videos + Final frame full-res lightbox */
 function initRvpVideos() {
   const cols = all('.rvp-col')
   if (!cols.length) return
-  const pips = []
-
-  function collapseAll(except = null) {
-    pips.forEach(pip => {
-      if (pip !== except && pip.classList.contains('is-expanded')) {
-        pip.classList.remove('is-expanded')
-        pip.setAttribute('aria-pressed', 'false')
-      }
-    })
-  }
 
   cols.forEach(col => {
     const video = $('.rvp-video', col)
-    const pip = $('.rvp-pip', col)
+    if (!video) return
 
-    if (video) {
-      video.muted = true
-      video.loop = true
-      video.playsInline = true
-      let visible = isNearViewport(col) && !document.hidden
+    video.muted = true
+    video.loop = true
+    video.playsInline = true
+    let visible = isNearViewport(col) && !document.hidden
 
-      const sync = () => {
-        const shouldPlay = visible && !document.hidden && !motion.matches
-        if (shouldPlay) {
-          if (!video.getAttribute('src') && video.dataset.src) {
-            video.setAttribute('src', video.dataset.src)
-            video.preload = 'auto'
-          }
-          if (video.paused) video.play().catch(() => {})
-        } else if (!video.paused) {
-          video.pause()
+    const sync = () => {
+      const shouldPlay = visible && !document.hidden && !motion.matches
+      if (shouldPlay) {
+        if (!video.getAttribute('src') && video.dataset.src) {
+          video.setAttribute('src', video.dataset.src)
+          video.preload = 'auto'
         }
+        if (video.paused) video.play().catch(() => {})
+      } else if (!video.paused) {
+        video.pause()
       }
+    }
 
+    sync()
+    observeVisibility(col, inView => {
+      visible = inView
       sync()
-      observeVisibility(col, inView => {
-        visible = inView
-        sync()
-      }, 0.12)
-      motion.addEventListener('change', sync)
-    }
-
-    if (pip) {
-      pips.push(pip)
-      pip.addEventListener('click', event => {
-        event.stopPropagation()
-        const expanded = !pip.classList.contains('is-expanded')
-        collapseAll(pip)
-        pip.classList.toggle('is-expanded', expanded)
-        pip.setAttribute('aria-pressed', String(expanded))
-        if (!expanded) pip.blur()
-      })
-    }
+    }, 0.12)
+    motion.addEventListener('change', sync)
   })
 
-  if (pips.length) {
-    document.addEventListener('click', event => {
-      if (!event.target.closest('.rvp-pip')) collapseAll()
-    })
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') collapseAll()
-    })
+  const dialog = $('#rvp-lightbox')
+  const thumbs = all('.rvp-final-thumb')
+  if (!dialog || !thumbs.length) return
+
+  const img = $('#rvp-lightbox-img', dialog)
+  const titleEl = $('#rvp-lightbox-title', dialog)
+  const captionEl = $('#rvp-lightbox-caption', dialog)
+  const closeBtn = $('.rvp-lightbox-close', dialog)
+  let lastTrigger = null
+
+  function closeLightbox() {
+    if (typeof dialog.close === 'function' && dialog.open) {
+      dialog.close()
+    } else {
+      dialog.removeAttribute('open')
+      if (lastTrigger) lastTrigger.focus()
+    }
   }
+
+  function openLightbox(trigger) {
+    const fullSrc = trigger.dataset.fullSrc
+    if (!fullSrc) return
+    const thumbImg = $('img', trigger)
+    lastTrigger = trigger
+    if (img) {
+      img.src = fullSrc
+      img.alt = (thumbImg && thumbImg.alt) || trigger.dataset.fullTitle || 'Final frame'
+    }
+    if (titleEl) titleEl.textContent = trigger.dataset.fullTitle || 'Final frame'
+    if (captionEl) captionEl.textContent = trigger.dataset.fullCaption || ''
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal()
+    } else {
+      dialog.setAttribute('open', '')
+    }
+  }
+
+  thumbs.forEach(btn => {
+    btn.addEventListener('click', () => openLightbox(btn))
+  })
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeLightbox)
+  }
+
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) closeLightbox()
+  })
+
+  dialog.addEventListener('close', () => {
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus()
+    }
+  })
 }
 
 /* 6. 22-Family Catalog viewport-aware lazy autoplay videos */

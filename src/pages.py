@@ -37,7 +37,7 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261222e"
+ASSET_VER = "v2-20261222f"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Result": ("Result", "result", "result", "Result mission: judged only by the final state"),
@@ -45,6 +45,16 @@ _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Process": ("Process", "process", "process", "Process mission: order, approach direction, or intermediate actions also matter"),
     "Process Mission": ("Process", "process", "process", "Process mission: order, approach direction, or intermediate actions also matter"),
 }
+
+_ICON_EXPAND = (
+    '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+    '<polyline points="10 2 14 2 14 6"/>'
+    '<polyline points="6 14 2 14 2 10"/>'
+    '<line x1="14" y1="2" x2="9.5" y2="6.5"/>'
+    '<line x1="2" y1="14" x2="6.5" y2="9.5"/>'
+    "</svg>"
+)
 
 _ICON_PAPER = (
     '<svg class="cta-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" '
@@ -244,6 +254,28 @@ def render_homepage() -> str:
         "  --out results/random_touch_object"
     )
 
+    hero_mosaic_tiles = [
+        ("block_bridge", "block-build-bridge", "Block Build Bridge"),
+        ("wand_circling", "wandwork-circling", "Wandwork Circling"),
+        ("pour_manner", "pour-manner", "Pour Manner"),
+        ("train_cargo", "train-cargo", "Train Cargo"),
+        ("touch_object", "touch-in-order-object", "Touch in Order (Object)"),
+        ("jump_start", "jump-start-advanced", "Jump Start Advanced"),
+        ("bookcase_hard", "bookcase-shelves-advanced", "Bookcase Shelves Advanced"),
+        ("paper_hard", "paper-cut-advanced", "Paper Cut Advanced"),
+        ("organize_copy", "organize-placement", "Organize Placement"),
+        ("coloring", "coloring-advanced", "Coloring Advanced"),
+        ("box_hard", "box-modules-advanced", "Box Modules Advanced"),
+        ("lamp_hard", "desk-lamp-advanced", "Desk Lamp Advanced"),
+    ]
+    hero_mosaic_html = "\n".join(
+        f'    <a class="hero-tile" href="families/{slug}/" aria-label="{escape(label)}">'
+        f'<video autoplay muted loop playsinline preload="metadata" '
+        f'poster="media/{key}-exec-thumb.jpg" src="media/{key}-exec.mp4" aria-hidden="true"></video>'
+        f"</a>"
+        for key, slug, label in hero_mosaic_tiles
+    )
+
     body = f"""
 <section class="hero wrap" aria-labelledby="title">
   <p class="hero-kicker">RoboVIF: A Robotic Visual Instruction Following Benchmark</p>
@@ -260,29 +292,8 @@ def render_homepage() -> str:
     <p class="author-notes"><sup>*</sup> Equal contribution · <sup>†</sup> Corresponding author</p>
   </div>
   <p class="lead">A visual demonstration can communicate both what to achieve and how to do it—including spatial and procedural details that are cumbersome to express in words. RoboVIF tests whether a robot infers the intended task from a video demonstration and fulfills it in a different scene.</p>
-  <div class="mobile-picks" role="group" aria-label="Select showcase recording">
-    <button type="button" aria-pressed="true">Block Build</button>
-    <button type="button" aria-pressed="false">Wandwork</button>
-    <button type="button" aria-pressed="false">Train Cargo</button>
-  </div>
-  <div class="reel">
-    <figure class="selected">
-      <video autoplay muted loop playsinline preload="metadata" poster="media/block_bridge-exec-thumb.jpg" src="media/block_bridge-exec.mp4" aria-label="Scripted execution of Block Build Bridge assembling a two-span bridge"></video>
-      <figcaption><b><a href="families/block-build-bridge/">Block Build Bridge</a></b> <small>3×</small></figcaption>
-    </figure>
-    <figure>
-      <video autoplay muted loop playsinline preload="metadata" poster="media/wand_circling-exec-thumb.jpg" src="media/wand_circling-exec.mp4" aria-label="Scripted execution of Wandwork Circling tracing clockwise and counterclockwise loops around rune stones"></video>
-      <figcaption><b><a href="families/wandwork-circling/">Wandwork Circling</a></b> <small>2.5×</small></figcaption>
-    </figure>
-    <figure>
-      <video autoplay muted loop playsinline preload="metadata" poster="media/train_cargo-exec-thumb.jpg" src="media/train_cargo-exec.mp4" aria-label="Scripted execution of Train Cargo stacking top-labeled crates onto rail cars"></video>
-      <figcaption><b><a href="families/train-cargo/">Train Cargo</a></b> <small>1.5×</small></figcaption>
-    </figure>
-  </div>
-  <div class="reel-tools">
-    <button id="reel-toggle" class="toggle playing" type="button">Pause clips</button>
-    <button id="reel-reset" type="button" aria-label="Replay showcase clips">↺ Replay</button>
-    <p>640 × 512 scripted oracle simulations (playback speed shown per clip).</p>
+  <div class="hero-mosaic" aria-label="Overview of all 12 RoboVIF manipulation task groups">
+{hero_mosaic_html}
   </div>
   <div class="btn-row">
     <a class="cta" href="families/">Explore 22 tasks →</a>
@@ -307,10 +318,10 @@ def render_homepage() -> str:
     <button type="button" aria-pressed="true" data-family="touch-in-order-object"
       data-inst-src="media/touch_object-inst.mp4" data-inst-poster="media/touch_object-inst-poster.jpg"
       data-exec-src="media/touch_object-exec.mp4" data-exec-poster="media/touch_object-exec-poster.jpg"
-      data-speed="1.5×"
+      data-speed="2×"
       data-href="families/touch-in-order-object/"
       data-link-label="Inspect Touch in Order (Object) →"
-      data-note="Touch in Order (Object): same four target toys and press order, while every toy moves to a new table position.">
+      data-note="Touch in Order (Object): press the same four toys in order (ladybug → penguin → duck → frog) among eight toys, while every toy moves to a new table position.">
       Touch in Order (Object)
     </button>
     <button type="button" aria-pressed="false" data-family="organize-placement"
@@ -332,15 +343,15 @@ def render_homepage() -> str:
       Bookcase Shelves Basic
     </button>
   </div>
-  <p aria-live="polite" id="ground-note" class="note" style="margin:14px 0 10px;color:var(--ink)">Touch in Order (Object): same four target toys and press order, while every toy moves to a new table position.</p>
+  <p aria-live="polite" id="ground-note" class="note" style="margin:14px 0 10px;color:var(--ink)">Touch in Order (Object): press the same four toys in order (ladybug → penguin → duck → frog) among eight toys, while every toy moves to a new table position.</p>
   <div class="player" data-pair="grounding" data-label="new-scene transfer" data-autoplay="true">
     <div class="pair">
       <figure>
-        <figcaption>Instruction video <small>Source scene · <span class="pair-speed">1.5×</span></small></figcaption>
+        <figcaption>Instruction video <small>Source scene · <span class="pair-speed">2×</span></small></figcaption>
         <video preload="none" muted loop playsinline poster="media/touch_object-inst-poster.jpg" src="media/touch_object-inst.mp4" aria-label="Instruction video in source scene"></video>
       </figure>
       <figure>
-        <figcaption>Robot execution <small>Rearranged test scene · <span class="pair-speed">1.5×</span></small></figcaption>
+        <figcaption>Robot execution <small>Rearranged test scene · <span class="pair-speed">2×</span></small></figcaption>
         <video preload="none" muted loop playsinline poster="media/touch_object-exec-poster.jpg" src="media/touch_object-exec.mp4" aria-label="Robot execution in rearranged test scene"></video>
       </figure>
     </div>
@@ -354,7 +365,7 @@ def render_homepage() -> str:
 <section id="result-vs-process" class="wrap chapter" aria-labelledby="rvp-heading">
   <div class="intro">
     <div><p class="eyebrow">02 / Result &amp; Process Missions</p><h2 id="rvp-heading">When the final state defines the task—and when motion carries the task.</h2></div>
-    <p>In <strong>Result</strong> missions (<a href="families/?filter=result">14 families</a>), the final arrangement uniquely defines what to achieve, yet watching the full video still demonstrates a workable execution strategy (such as build order or joint adjustment). In <strong>Process</strong> missions (<a href="families/?filter=process">8 families</a>), order, approach direction, or intermediate actions matter: different missions can end in the exact same scene, so only the motion in the video specifies the task. Each card plays the full demonstration while pinning the final frame in the top-right corner for direct comparison.</p>
+    <p>In <strong>Result</strong> missions (<a href="families/?filter=result">14 families</a>), the final arrangement uniquely defines what to achieve, yet watching the full video still demonstrates a workable execution strategy (such as build order or joint adjustment). In <strong>Process</strong> missions (<a href="families/?filter=process">8 families</a>), order, approach direction, or intermediate actions matter: different missions can end in the exact same scene, so only the motion in the video specifies the task. Each card plays the full demonstration above its final frame for unobstructed side-by-side comparison; click any final frame to inspect it at full size.</p>
   </div>
   <div class="rvp-grid">
     <article class="rvp-col">
@@ -363,16 +374,18 @@ def render_homepage() -> str:
         {_tag_link(r, "Result")}
       </div>
       <div class="rvp-media">
-        <div class="rvp-stage">
-          <video class="rvp-video" muted loop playsinline preload="none" poster="media/block_bridge-exec-poster.jpg" data-src="media/block_bridge-exec.mp4" aria-label="Full execution video of Block Build Bridge assembling a two-span bridge"></video>
-          <button type="button" class="rvp-pip" aria-label="Expand final frame" aria-pressed="false">
-            <img class="rvp-still" src="media/block_bridge-exec-end.jpg" alt="Final frame of Block Build Bridge showing two openings, two-cube piers, and slate blue then rust beams">
-            <span class="rvp-pip-tag">Final frame</span>
-          </button>
-        </div>
-        <div class="media-badge"><span>Full video · 3×</span><span>640 × 512</span></div>
+        <video class="rvp-video" muted loop playsinline preload="none" poster="media/block_bridge-exec-poster.jpg" data-src="media/block_bridge-exec.mp4" aria-label="Full execution video of Block Build Bridge assembling a two-span bridge"></video>
       </div>
-      <p class="rvp-desc">The final frame specifies the finished bridge (openings, pier height, and beam colors), while the full video shows a workable sequence for stacking piers before laying beams.</p>
+      <div class="rvp-final">
+        <button type="button" class="rvp-final-thumb" data-full-src="media/block_bridge-exec-end.jpg" data-full-title="Block Build Bridge — Final frame" data-full-caption="The final frame specifies the finished bridge (openings, pier height, and beam colors), while the full video shows a workable sequence for stacking piers before laying beams." aria-label="Inspect Block Build Bridge final frame at full size">
+          <img class="rvp-still" src="media/block_bridge-exec-end.jpg" alt="Final frame of Block Build Bridge showing two openings, two-cube piers, and slate blue then rust beams">
+          <span class="rvp-zoom-hint" aria-hidden="true">{_ICON_EXPAND}</span>
+        </button>
+        <div class="rvp-final-body">
+          <span class="rvp-final-kicker">Final frame</span>
+          <p class="rvp-desc">The final frame specifies the finished bridge (openings, pier height, and beam colors), while the full video shows a workable sequence for stacking piers before laying beams.</p>
+        </div>
+      </div>
     </article>
 
     <article class="rvp-col is-process">
@@ -381,16 +394,18 @@ def render_homepage() -> str:
         {_tag_link(r, "Process")}
       </div>
       <div class="rvp-media">
-        <div class="rvp-stage">
-          <video class="rvp-video" muted loop playsinline preload="none" poster="media/train_cargo-exec-poster.jpg" data-src="media/train_cargo-exec.mp4" aria-label="Full execution video of Train Cargo stacking top-labeled crates onto rail cars"></video>
-          <button type="button" class="rvp-pip" aria-label="Expand final frame" aria-pressed="false">
-            <img class="rvp-still" src="media/train_cargo-exec-end.jpg" alt="Final frame of Train Cargo where the upper rust crate occludes the mustard yellow label underneath">
-            <span class="rvp-pip-tag">Final frame</span>
-          </button>
-        </div>
-        <div class="media-badge"><span>Full video · 1.5×</span><span>640 × 512</span></div>
+        <video class="rvp-video" muted loop playsinline preload="none" poster="media/train_cargo-exec-poster.jpg" data-src="media/train_cargo-exec.mp4" aria-label="Full execution video of Train Cargo stacking top-labeled crates onto rail cars"></video>
       </div>
-      <p class="rvp-desc">Each crate's color label sits only on its top face, so upper crates hide lower labels in the final frame; only watching the video reveals which crate was loaded first.</p>
+      <div class="rvp-final">
+        <button type="button" class="rvp-final-thumb" data-full-src="media/train_cargo-exec-end.jpg" data-full-title="Train Cargo — Final frame" data-full-caption="Each crate's color label sits only on its top face, so upper crates hide two buried crates underneath—even by elimination, only watching the video reveals which hidden crate sits on which car." aria-label="Inspect Train Cargo final frame at full size">
+          <img class="rvp-still" src="media/train_cargo-exec-end.jpg" alt="Final frame of Train Cargo showing two 2-crate stacks on Cars 1 and 3 where rust and cream cover two buried lower crates (slate blue and muted plum)">
+          <span class="rvp-zoom-hint" aria-hidden="true">{_ICON_EXPAND}</span>
+        </button>
+        <div class="rvp-final-body">
+          <span class="rvp-final-kicker">Final frame</span>
+          <p class="rvp-desc">Each crate's color label sits only on its top face, so upper crates hide two buried crates underneath—even by elimination, only watching the video reveals which hidden crate sits on which car.</p>
+        </div>
+      </div>
     </article>
 
     <article class="rvp-col is-process">
@@ -399,19 +414,35 @@ def render_homepage() -> str:
         {_tag_link(r, "Process")}
       </div>
       <div class="rvp-media">
-        <div class="rvp-stage">
-          <video class="rvp-video" muted loop playsinline preload="none" poster="media/wand_circling-exec-poster.jpg" data-src="media/wand_circling-exec.mp4" aria-label="Full execution video of Wandwork Circling tracing loops around rune stones"></video>
-          <button type="button" class="rvp-pip" aria-label="Expand final frame" aria-pressed="false">
-            <img class="rvp-still" src="media/wand_circling-exec-end.jpg" alt="Final frame of Wandwork Circling showing three lit rune stones and docked wand after the trail has faded">
-            <span class="rvp-pip-tag">Final frame</span>
-          </button>
-        </div>
-        <div class="media-badge"><span>Full video · 2.5×</span><span>640 × 512</span></div>
+        <video class="rvp-video" muted loop playsinline preload="none" poster="media/wand_circling-exec-poster.jpg" data-src="media/wand_circling-exec.mp4" aria-label="Full execution video of Wandwork Circling tracing loops around rune stones"></video>
       </div>
-      <p class="rvp-desc">Completed stones stay lit in the final frame, but the fading trail erases visiting order, loop count (1 or 2 turns), and direction (clockwise vs. counterclockwise).</p>
+      <div class="rvp-final">
+        <button type="button" class="rvp-final-thumb" data-full-src="media/wand_circling-exec-end.jpg" data-full-title="Wandwork Circling — Final frame" data-full-caption="Completed stones stay lit in the final frame, but the fading trail erases visiting order, loop count (1 or 2 turns), and direction (clockwise vs. counterclockwise)." aria-label="Inspect Wandwork Circling final frame at full size">
+          <img class="rvp-still" src="media/wand_circling-exec-end.jpg" alt="Final frame of Wandwork Circling showing three lit rune stones and docked wand after the trail has faded">
+          <span class="rvp-zoom-hint" aria-hidden="true">{_ICON_EXPAND}</span>
+        </button>
+        <div class="rvp-final-body">
+          <span class="rvp-final-kicker">Final frame</span>
+          <p class="rvp-desc">Completed stones stay lit in the final frame, but the fading trail erases visiting order, loop count (1 or 2 turns), and direction (clockwise vs. counterclockwise).</p>
+        </div>
+      </div>
     </article>
   </div>
   <p class="note" style="margin-top:18px">Even on Result missions, watching the full video outperforms a final goal image when execution strategy matters—for example, Box Modules Basic unseen missions: 30.7 vs. 12.2. <a href="benchmark/#formats">Format comparisons →</a></p>
+  <dialog class="rvp-lightbox" id="rvp-lightbox" aria-label="Final frame preview">
+    <div class="rvp-lightbox-card">
+      <div class="rvp-lightbox-head">
+        <h3 class="rvp-lightbox-title" id="rvp-lightbox-title">Final frame</h3>
+        <button type="button" class="rvp-lightbox-close" aria-label="Close final frame preview">×</button>
+      </div>
+      <div class="rvp-lightbox-media">
+        <img id="rvp-lightbox-img" width="640" height="512" alt="">
+      </div>
+      <div class="rvp-lightbox-foot">
+        <p class="rvp-lightbox-caption" id="rvp-lightbox-caption"></p>
+      </div>
+    </div>
+  </dialog>
 </section>
 
 <section id="missions" class="dark" aria-labelledby="pour-heading">

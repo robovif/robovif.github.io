@@ -591,7 +591,7 @@ FAMILIES: list[dict] = [
         "train_eps": "1,793",
         "size_gb": "2.30",
         "media_key": "touch_object",
-        "speed_label": "1.5×",
+        "speed_label": "2×",
         "summary": "Press 3–5 distinct toys in the demonstrated order among 4–8 table toys without contacting any other toy.",
         "read_from_video": "Which 3–5 of the 4–8 distinct toys are pressed and their exact press order.",
         "robot_must_do": "Press each named toy cleanly in sequence while avoiding contact with every uninstructed toy.",
@@ -607,7 +607,7 @@ FAMILIES: list[dict] = [
             ("Held-out mission", "50 cases", "At least one held-out toy kind per mission"),
         ],
         "caveat": None,
-        "example_caption": "Held-out environment example: the instruction video and test execution fulfill the same four-toy sequence across rearranged positions.",
+        "example_caption": "Held-out environment example: the instruction video and test execution press the same four toys in order (ladybug → penguin → duck → frog) among eight toys across rearranged positions.",
     },
     {
         "slug": "jump-start-basic",
@@ -709,7 +709,7 @@ FAMILIES: list[dict] = [
             ("Held-out mission", "50 cases", "Contains at least one reserved lower-to-upper support pair"),
         ],
         "caveat": None,
-        "example_caption": "Held-out environment example: car 1 stacks mustard yellow under rust; car 2 loads slate blue—demonstrated and executed across shifted table layouts.",
+        "example_caption": "Held-out environment example: car 1 stacks slate blue under rust and car 3 stacks muted plum under cream (leaving mustard yellow and sage green unused)—demonstrated and executed across shifted table layouts.",
     },
     {
         "slug": "wandwork-route",
