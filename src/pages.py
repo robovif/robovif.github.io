@@ -37,7 +37,7 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261222g"
+ASSET_VER = "v2-20261222h"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Result": ("Result", "result", "result", "Result mission: judged only by the final state"),
@@ -445,109 +445,107 @@ def render_homepage() -> str:
   </dialog>
 </section>
 
-<section id="missions" class="dark" aria-labelledby="pour-heading">
-  <div class="wrap chapter no-border">
-    <div class="intro">
-      <div><p class="eyebrow">03 / Counterfactual Evaluation</p><h2 id="pour-heading">One execution scene, three conflicting instructions.</h2></div>
-      <p>A robot can complete a familiar task without watching the demonstration at all. To test whether it actually follows the video, each test case fixes the robot's initial scene and pairs it with three conflicting demonstrations recorded in different scenes (two in Jump Start Basic). The shared starting scene does not determine what is required—changing the video must change the robot's behavior, and guessing from the scene alone succeeds at most 1/3 of the time.</p>
+<section id="missions" class="wrap chapter" aria-labelledby="pour-heading">
+  <div class="intro">
+    <div><p class="eyebrow">03 / Counterfactual Evaluation</p><h2 id="pour-heading">One execution scene, three conflicting instructions.</h2></div>
+    <p>A robot can complete a familiar task without watching the demonstration at all. To test whether it actually follows the video, each test case fixes the robot's initial scene and pairs it with three conflicting demonstrations recorded in different scenes (two in Jump Start Basic). The shared starting scene does not determine what is required—changing the video must change the robot's behavior, and guessing from the scene alone succeeds at most 1/3 of the time.</p>
+  </div>
+  <div class="cf-board">
+    <aside class="cf-shared" aria-label="Shared initial observation">
+      <div class="cf-shared-head">
+        <span class="cf-shared-kicker">Shared initial observation</span>
+        <span class="cf-pill">Same start</span>
+      </div>
+      <img class="cf-shared-img" src="media/pour_manner-exec-poster.jpg" width="640" height="512" alt="Shared starting tray with four empty cups and teapot identical across all three counterfactual trials">
+      <p class="cf-shared-note">All three trials begin from this exact tray and cup layout. Guessing from the scene alone succeeds at most 1/3 of the time.</p>
+    </aside>
+    <div class="cf-connector" aria-hidden="true">
+      <svg viewBox="0 0 26 120" width="26" height="120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="3" cy="60" r="2.2" fill="currentColor" stroke="none"/>
+        <path d="M5 60 H9"/>
+        <path d="M9 60 C13 60 11 26 17 26 H22"/>
+        <path d="M9 60 H22"/>
+        <path d="M9 60 C13 60 11 94 17 94 H22"/>
+        <polyline points="19 22.5 23 26 19 29.5"/>
+        <polyline points="19 56.5 23 60 19 63.5"/>
+        <polyline points="19 90.5 23 94 19 97.5"/>
+      </svg>
     </div>
-    <div class="cf-board">
-      <aside class="cf-shared" aria-label="Shared initial observation">
-        <div class="cf-shared-head">
-          <span class="cf-shared-kicker">Shared initial observation</span>
-          <span class="cf-pill">Same start</span>
+    <div class="cf-cols">
+      <article class="cf-card">
+        <div class="cf-mission">
+          <span class="cf-eyebrow">Mission 1</span>
+          <p class="cf-order"><span class="cf-step"><i class="dot"></i>White</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot green"></i>Green</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot blue"></i>Blue</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot yellow"></i>Yellow</span></p>
+          <p class="cf-sub">corner · corner · back · back</p>
         </div>
-        <img class="cf-shared-img" src="media/pour_manner-exec-poster.jpg" width="640" height="512" alt="Shared starting tray with four empty cups and teapot identical across all three counterfactual trials">
-        <p class="cf-shared-note">All three trials begin from this exact tray and cup layout. Guessing from the scene alone succeeds at most 1/3 of the time.</p>
-      </aside>
-      <div class="cf-connector" aria-hidden="true">
-        <svg viewBox="0 0 26 120" width="26" height="120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="3" cy="60" r="2.2" fill="currentColor" stroke="none"/>
-          <path d="M5 60 H9"/>
-          <path d="M9 60 C13 60 11 26 17 26 H22"/>
-          <path d="M9 60 H22"/>
-          <path d="M9 60 C13 60 11 94 17 94 H22"/>
-          <polyline points="19 22.5 23 26 19 29.5"/>
-          <polyline points="19 56.5 23 60 19 63.5"/>
-          <polyline points="19 90.5 23 94 19 97.5"/>
-        </svg>
-      </div>
-      <div class="cf-cols">
-        <article class="cf-card">
-          <div class="cf-mission">
-            <span class="cf-eyebrow">Mission 1</span>
-            <p class="cf-order"><span class="cf-step"><i class="dot"></i>White</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot green"></i>Green</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot blue"></i>Blue</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot yellow"></i>Yellow</span></p>
-            <p class="cf-sub">corner · corner · back · back</p>
-          </div>
-          <div class="cf-slots">
-            <div class="cf-slot">
-              <div class="cf-slot-head">
-                <span class="cf-slot-lbl">Instruction video</span>
-                <span class="cf-slot-meta">Different scene</span>
-              </div>
-              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner-inst-poster.jpg" data-src="media/pour_manner-inst.mp4" aria-label="Mission 1 instruction video: pour white corner, green corner, blue back, yellow back"></video>
+        <div class="cf-slots">
+          <div class="cf-slot">
+            <div class="cf-slot-head">
+              <span class="cf-slot-lbl">Instruction video</span>
+              <span class="cf-slot-meta">Different scene</span>
             </div>
-            <div class="cf-slot is-exec">
-              <div class="cf-slot-head">
-                <span class="cf-slot-lbl"><span class="cf-arrow" aria-hidden="true">↓</span> Carry out</span>
-                <span class="cf-slot-meta">From shared start</span>
-              </div>
-              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner-exec-poster.jpg" data-src="media/pour_manner-exec.mp4" aria-label="Mission 1 robot execution from the shared starting table"></video>
-            </div>
+            <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner-inst-poster.jpg" data-src="media/pour_manner-inst.mp4" aria-label="Mission 1 instruction video: pour white corner, green corner, blue back, yellow back"></video>
           </div>
-        </article>
-        <article class="cf-card">
-          <div class="cf-mission">
-            <span class="cf-eyebrow">Mission 2</span>
-            <p class="cf-order"><span class="cf-step"><i class="dot"></i>White</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot blue"></i>Blue</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot yellow"></i>Yellow</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot green"></i>Green</span></p>
-            <p class="cf-sub">back · back · corner · back</p>
-          </div>
-          <div class="cf-slots">
-            <div class="cf-slot">
-              <div class="cf-slot-head">
-                <span class="cf-slot-lbl">Instruction video</span>
-                <span class="cf-slot-meta">Different scene</span>
-              </div>
-              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s1-inst-poster.jpg" data-src="media/pour_manner_s1-inst.mp4" aria-label="Mission 2 instruction video: pour white back, blue back, yellow corner, green back"></video>
+          <div class="cf-slot is-exec">
+            <div class="cf-slot-head">
+              <span class="cf-slot-lbl"><span class="cf-arrow" aria-hidden="true">↓</span> Carry out</span>
+              <span class="cf-slot-meta">From shared start</span>
             </div>
-            <div class="cf-slot is-exec">
-              <div class="cf-slot-head">
-                <span class="cf-slot-lbl"><span class="cf-arrow" aria-hidden="true">↓</span> Carry out</span>
-                <span class="cf-slot-meta">From shared start</span>
-              </div>
-              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s1-exec-poster.jpg" data-src="media/pour_manner_s1-exec.mp4" aria-label="Mission 2 robot execution from the shared starting table"></video>
-            </div>
+            <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner-exec-poster.jpg" data-src="media/pour_manner-exec.mp4" aria-label="Mission 1 robot execution from the shared starting table"></video>
           </div>
-        </article>
-        <article class="cf-card">
-          <div class="cf-mission">
-            <span class="cf-eyebrow">Mission 3</span>
-            <p class="cf-order"><span class="cf-step"><i class="dot yellow"></i>Yellow</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot blue"></i>Blue</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot green"></i>Green</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot"></i>White</span></p>
-            <p class="cf-sub">back · corner · corner · far</p>
-          </div>
-          <div class="cf-slots">
-            <div class="cf-slot">
-              <div class="cf-slot-head">
-                <span class="cf-slot-lbl">Instruction video</span>
-                <span class="cf-slot-meta">Different scene</span>
-              </div>
-              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s2-inst-poster.jpg" data-src="media/pour_manner_s2-inst.mp4" aria-label="Mission 3 instruction video: pour yellow back, blue corner, green corner, white far"></video>
+        </div>
+      </article>
+      <article class="cf-card">
+        <div class="cf-mission">
+          <span class="cf-eyebrow">Mission 2</span>
+          <p class="cf-order"><span class="cf-step"><i class="dot"></i>White</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot blue"></i>Blue</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot yellow"></i>Yellow</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot green"></i>Green</span></p>
+          <p class="cf-sub">back · back · corner · back</p>
+        </div>
+        <div class="cf-slots">
+          <div class="cf-slot">
+            <div class="cf-slot-head">
+              <span class="cf-slot-lbl">Instruction video</span>
+              <span class="cf-slot-meta">Different scene</span>
             </div>
-            <div class="cf-slot is-exec">
-              <div class="cf-slot-head">
-                <span class="cf-slot-lbl"><span class="cf-arrow" aria-hidden="true">↓</span> Carry out</span>
-                <span class="cf-slot-meta">From shared start</span>
-              </div>
-              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s2-exec-poster.jpg" data-src="media/pour_manner_s2-exec.mp4" aria-label="Mission 3 robot execution from the shared starting table"></video>
-            </div>
+            <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s1-inst-poster.jpg" data-src="media/pour_manner_s1-inst.mp4" aria-label="Mission 2 instruction video: pour white back, blue back, yellow corner, green back"></video>
           </div>
-        </article>
-      </div>
+          <div class="cf-slot is-exec">
+            <div class="cf-slot-head">
+              <span class="cf-slot-lbl"><span class="cf-arrow" aria-hidden="true">↓</span> Carry out</span>
+              <span class="cf-slot-meta">From shared start</span>
+            </div>
+            <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s1-exec-poster.jpg" data-src="media/pour_manner_s1-exec.mp4" aria-label="Mission 2 robot execution from the shared starting table"></video>
+          </div>
+        </div>
+      </article>
+      <article class="cf-card">
+        <div class="cf-mission">
+          <span class="cf-eyebrow">Mission 3</span>
+          <p class="cf-order"><span class="cf-step"><i class="dot yellow"></i>Yellow</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot blue"></i>Blue</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot green"></i>Green</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot"></i>White</span></p>
+          <p class="cf-sub">back · corner · corner · far</p>
+        </div>
+        <div class="cf-slots">
+          <div class="cf-slot">
+            <div class="cf-slot-head">
+              <span class="cf-slot-lbl">Instruction video</span>
+              <span class="cf-slot-meta">Different scene</span>
+            </div>
+            <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s2-inst-poster.jpg" data-src="media/pour_manner_s2-inst.mp4" aria-label="Mission 3 instruction video: pour yellow back, blue corner, green corner, white far"></video>
+          </div>
+          <div class="cf-slot is-exec">
+            <div class="cf-slot-head">
+              <span class="cf-slot-lbl"><span class="cf-arrow" aria-hidden="true">↓</span> Carry out</span>
+              <span class="cf-slot-meta">From shared start</span>
+            </div>
+            <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s2-exec-poster.jpg" data-src="media/pour_manner_s2-exec.mp4" aria-label="Mission 3 robot execution from the shared starting table"></video>
+          </div>
+        </div>
+      </article>
     </div>
-    <div class="under">
-      <p>Read the target cup, order, and pouring side from motion. All three demonstrations end with four full cups on the same starting tray.</p>
-      <a href="families/pour-manner/">Pour Manner details →</a>
-    </div>
+  </div>
+  <div class="under">
+    <p>Read the target cup, order, and pouring side from motion. All three demonstrations end with four full cups on the same starting tray.</p>
+    <a href="families/pour-manner/">Pour Manner details →</a>
   </div>
 </section>
 
@@ -610,23 +608,21 @@ def render_homepage() -> str:
   </div>
 </section>
 
-<section id="start" class="dark" aria-labelledby="start-heading">
-  <div class="wrap chapter no-border">
-    <p class="eyebrow">06 / Get Started</p>
-    <h2 id="start-heading">Run RoboVIF in one command.</h2>
-    <div class="quick">
-      <div>
-        <p class="lead" style="font-size:17px">Evaluate Python or HTTP policies on any single family or across all 22 families.</p>
-        <div class="quick-links">
-          <a href="guide/">Quickstart &amp; 22 HF datasets →</a>
-          <a href="benchmark/">Design &amp; full results →</a>
-          <a href="{GITHUB_REPO_URL}">Full docs on GitHub ↗</a>
-        </div>
+<section id="start" class="wrap chapter" aria-labelledby="start-heading">
+  <p class="eyebrow">06 / Get Started</p>
+  <h2 id="start-heading">Run RoboVIF in one command.</h2>
+  <div class="quick">
+    <div>
+      <p class="lead" style="font-size:17px">Evaluate Python or HTTP policies on any single family or across all 22 families.</p>
+      <div class="quick-links">
+        <a href="guide/">Quickstart &amp; 22 HF datasets →</a>
+        <a href="benchmark/">Design &amp; full results →</a>
+        <a href="{GITHUB_REPO_URL}">Full docs on GitHub ↗</a>
       </div>
-      <div>
-        {_code_block(home_quickstart_code, 'Copy command')}
-        <p class="note" style="margin-top:10px">Note: CPU OSMesa video-instruction rendering plus rollout takes several minutes per counterfactual sibling; pass <code>--condition text</code> for a faster wiring check or <code>--instruction-cache-dir</code> to cache rendered videos.</p>
-      </div>
+    </div>
+    <div>
+      {_code_block(home_quickstart_code, 'Copy command')}
+      <p class="note" style="margin-top:10px">Note: CPU OSMesa video-instruction rendering plus rollout takes several minutes per counterfactual sibling; pass <code>--condition text</code> for a faster wiring check or <code>--instruction-cache-dir</code> to cache rendered videos.</p>
     </div>
   </div>
 </section>
@@ -1016,9 +1012,9 @@ def render_benchmark_page() -> str:
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
-        <h3>Grading: Success, Confusion &amp; Progress</h3>
+        <h3>Metrics: Success Rate &amp; Progress</h3>
       </div>
-      <p>Every rollout is evaluated against all sibling missions for that test scene and classified as <strong>Success</strong>, <strong>Confusion</strong> (fulfilling a different sibling mission), or <strong>Fail</strong>, alongside a 0–100 <strong>Progress</strong> score (100.0 only on full success).</p>
+      <p>We report <strong>Success rate</strong> (the share of rollouts satisfying the instructed mission) and <strong>Progress</strong> on a 0–100 scale. On discrete missions, progress is <span class="math">c / (n + w)</span> for <span class="math">c</span> completed steps out of <span class="math">n</span> required with <span class="math">w</span> wrong or invalid events (reaching 100.0 only on full success); on continuous missions, it measures proximity to the goal configuration.</p>
     </article>
   </div>
 </section>

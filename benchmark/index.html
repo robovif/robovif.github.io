@@ -20,16 +20,16 @@
 <meta name="twitter:title" content="Benchmark Design &amp; Results · RoboVIF">
 <meta name="twitter:description" content="RoboVIF benchmark design (Result and Process tasks, counterfactual evaluation) and verified paper tables across all 22 manipulation families.">
 <meta name="twitter:image" content="https://robovif.github.io/og-card.png">
-<link rel="icon" href="../favicon.ico?v=v2-20261222g" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="../mark.svg?v=v2-20261222g">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=v2-20261222g">
-<link rel="stylesheet" href="../style.css?v=v2-20261222g">
-<script src="../site.js?v=v2-20261222g" defer></script>
+<link rel="icon" href="../favicon.ico?v=v2-20261222h" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../mark.svg?v=v2-20261222h">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=v2-20261222h">
+<link rel="stylesheet" href="../style.css?v=v2-20261222h">
+<script src="../site.js?v=v2-20261222h" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222g" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222h" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary"><a href="../">Overview</a><a href="../families/">Families (22)</a><a href="../benchmark/" aria-current="page">Benchmark</a><a href="../guide/">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
@@ -85,9 +85,9 @@
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
-        <h3>Grading: Success, Confusion &amp; Progress</h3>
+        <h3>Metrics: Success Rate &amp; Progress</h3>
       </div>
-      <p>Every rollout is evaluated against all sibling missions for that test scene and classified as <strong>Success</strong>, <strong>Confusion</strong> (fulfilling a different sibling mission), or <strong>Fail</strong>, alongside a 0–100 <strong>Progress</strong> score (100.0 only on full success).</p>
+      <p>We report <strong>Success rate</strong> (the share of rollouts satisfying the instructed mission) and <strong>Progress</strong> on a 0–100 scale. On discrete missions, progress is <span class="math">c / (n + w)</span> for <span class="math">c</span> completed steps out of <span class="math">n</span> required with <span class="math">w</span> wrong or invalid events (reaching 100.0 only on full success); on continuous missions, it measures proximity to the goal configuration.</p>
     </article>
   </div>
 </section>
@@ -250,7 +250,7 @@
 
 </main>
 <footer class="wrap">
-  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222g" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222h" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../families/">22 Families</a>
     <a href="../benchmark/#taxonomy">Design &amp; Protocol</a>
