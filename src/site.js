@@ -36,39 +36,225 @@ function formatTime(sec) {
   return mins + ':' + String(rem).padStart(2, '0')
 }
 
-/* 1. Homepage 12-tile (4×3) autoplaying video mosaic */
+/* Shared equal-duration synchronized video loop controller */
+function createSyncedVideoLoop(container, videos, options) {
+  const targetLoopSec = options.targetLoopSec
+  const threshold = options.threshold ?? 0.05
+  const lazySrc = Boolean(options.lazySrc)
+
+  let visible = isNearViewport(container) && !document.hidden
+  let active = false
+  let cycleElapsed = 0
+  let lastTickMs = null
+  let rafId = null
+  const lastResyncMs = videos.map(() => 0)
+  const lastPlayAttemptMs = videos.map(() => 0)
+  const alignedOnce = videos.map(() => false)
+
+  function computeRate(video) {
+    if (!Number.isFinite(video.duration) || video.duration <= 0) return null
+    return Math.min(3.0, Math.max(0.5, video.duration / targetLoopSec))
+  }
+
+  function applyRate(video) {
+    const rate = computeRate(video)
+    if (rate === null) return false
+    if (Math.abs(video.defaultPlaybackRate - rate) > 0.001) {
+      video.defaultPlaybackRate = rate
+    }
+    if (Math.abs(video.playbackRate - rate) > 0.001) {
+      video.playbackRate = rate
+    }
+    return true
+  }
+
+  function currentPhase() {
+    return Math.max(0, Math.min(0.999, cycleElapsed / targetLoopSec))
+  }
+
+  function alignVideoToPhase(video, phase, force = false) {
+    if (!applyRate(video) || video.readyState < 2) return
+    const dur = video.duration
+    const targetTime = Math.min(Math.max(0, phase * dur), Math.max(0, dur - 0.04))
+    const currentNorm = dur > 0 ? video.currentTime / dur : 0
+    if (force || Math.abs(currentNorm - phase) > 0.025) {
+      try {
+        video.currentTime = targetTime
+      } catch {
+        // Ignore transient seek errors while buffering
+      }
+    }
+  }
+
+  function ensureLoaded(video) {
+    video.muted = true
+    video.playsInline = true
+    video.loop = false
+    if (lazySrc && !video.getAttribute('src') && video.dataset.src) {
+      video.setAttribute('src', video.dataset.src)
+      video.preload = 'auto'
+    } else if (video.preload === 'none' || video.preload === 'metadata') {
+      video.preload = 'auto'
+    }
+  }
+
+  function tryPlay(video, idx, now) {
+    applyRate(video)
+    if (now - lastPlayAttemptMs[idx] < 250) return
+    lastPlayAttemptMs[idx] = now
+    const p = video.play()
+    if (p && typeof p.then === 'function') {
+      p.then(() => { applyRate(video) }).catch(() => {})
+    }
+  }
+
+  videos.forEach((video, idx) => {
+    video.muted = true
+    video.playsInline = true
+    video.loop = false
+
+    video.addEventListener('loadedmetadata', () => {
+      applyRate(video)
+      if (active && video.paused && !video.ended) {
+        tryPlay(video, idx, performance.now())
+      }
+    })
+
+    const onPlayable = () => {
+      applyRate(video)
+      if (!active) return
+      const now = performance.now()
+      const phase = currentPhase()
+      if (!alignedOnce[idx] && phase < 0.95 && !video.seeking) {
+        alignedOnce[idx] = true
+        alignVideoToPhase(video, phase, false)
+        lastResyncMs[idx] = now
+      }
+      if (video.paused && !video.ended) {
+        tryPlay(video, idx, now)
+      }
+    }
+
+    video.addEventListener('loadeddata', onPlayable)
+    video.addEventListener('canplay', onPlayable)
+    if (video.readyState >= 1) applyRate(video)
+  })
+
+  function stopTicker() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId)
+      rafId = null
+    }
+    lastTickMs = null
+  }
+
+  function restartCycle(now) {
+    cycleElapsed = 0
+    lastTickMs = now
+    videos.forEach((video, idx) => {
+      ensureLoaded(video)
+      if (applyRate(video) && video.readyState >= 2) {
+        try {
+          video.currentTime = 0
+        } catch {
+          // Ignore transient seek errors
+        }
+        alignedOnce[idx] = true
+        lastResyncMs[idx] = now
+      }
+      lastPlayAttemptMs[idx] = 0
+      tryPlay(video, idx, now)
+    })
+  }
+
+  function tick(now) {
+    if (!active) {
+      stopTicker()
+      return
+    }
+    if (lastTickMs === null) lastTickMs = now
+    const dt = Math.min(0.25, Math.max(0, (now - lastTickMs) / 1000))
+    lastTickMs = now
+
+    const anyAdvancing = videos.some(
+      v => v.readyState >= 2 && !v.paused && !v.seeking && Number.isFinite(v.duration) && v.duration > 0
+    )
+    if (anyAdvancing) {
+      cycleElapsed += dt
+    }
+
+    if (cycleElapsed >= targetLoopSec) {
+      restartCycle(now)
+      rafId = requestAnimationFrame(tick)
+      return
+    }
+
+    const phase = currentPhase()
+    videos.forEach((video, idx) => {
+      if (video.readyState < 2 || !applyRate(video)) return
+      if (video.seeking) return
+      const norm = video.currentTime / video.duration
+      if (video.readyState >= 3 && phase < 0.95 && Math.abs(norm - phase) > 0.045 && now - lastResyncMs[idx] > 1500) {
+        alignVideoToPhase(video, phase, true)
+        lastResyncMs[idx] = now
+      }
+      if (video.paused && !video.ended && phase < 0.95) {
+        tryPlay(video, idx, now)
+      }
+    })
+
+    rafId = requestAnimationFrame(tick)
+  }
+
+  function sync() {
+    const shouldPlay = visible && !document.hidden && !motion.matches
+    if (shouldPlay) {
+      if (active) return
+      active = true
+      const now = performance.now()
+      const phase = currentPhase()
+      videos.forEach((video, idx) => {
+        ensureLoaded(video)
+        if (video.readyState >= 2 && applyRate(video)) {
+          alignedOnce[idx] = true
+          alignVideoToPhase(video, phase, false)
+          lastResyncMs[idx] = now
+        }
+        lastPlayAttemptMs[idx] = 0
+        tryPlay(video, idx, now)
+      })
+      stopTicker()
+      lastTickMs = now
+      rafId = requestAnimationFrame(tick)
+    } else {
+      active = false
+      stopTicker()
+      videos.forEach(video => {
+        if (!video.paused) video.pause()
+      })
+    }
+  }
+
+  sync()
+  observeVisibility(container, inView => {
+    visible = inView
+    sync()
+  }, threshold)
+  motion.addEventListener('change', sync)
+}
+
+/* 1. Homepage 12-tile (4×3) synchronized 8.0s autoplaying video mosaic */
 function initReel() {
   const mosaic = $('.hero-mosaic')
   if (!mosaic) return
   const videos = all('video', mosaic)
   if (!videos.length) return
-
-  let visible = isNearViewport(mosaic) && !document.hidden
-
-  videos.forEach(video => {
-    video.muted = true
-    video.playsInline = true
-    video.loop = true
+  const TARGET_LOOP_SEC = 8.0
+  createSyncedVideoLoop(mosaic, videos, {
+    targetLoopSec: TARGET_LOOP_SEC,
+    threshold: 0.05,
+    lazySrc: false,
   })
-
-  const sync = () => {
-    const shouldPlay = visible && !document.hidden && !motion.matches
-    videos.forEach(video => {
-      if (shouldPlay) {
-        if (video.preload === 'none') video.preload = 'auto'
-        if (video.paused) video.play().catch(() => {})
-      } else if (!video.paused) {
-        video.pause()
-      }
-    })
-  }
-
-  sync()
-  observeVisibility(mosaic, inView => {
-    visible = inView
-    sync()
-  }, 0.05)
-  motion.addEventListener('change', sync)
 }
 
 /* 2. Synchronized unequal-duration paired video player (used on homepage & all 22 family pages) */
@@ -364,59 +550,18 @@ function initGroundingSwitcher(swapGrounding) {
   show(0, false)
 }
 
-/* 4. Homepage Pour Manner counterfactual switcher */
-function initPourSwitcher(swapTea) {
-  const section = $('#missions')
-  if (!section || !swapTea) return
-  const buttons = all('.picks button', section)
-  const changeEl = $('#change', section)
-  const linkBtn = $('#permalink', section)
-  if (!buttons.length || !changeEl || !linkBtn) return
-
-  let activeIdx = 0
-  let notice = null
-  linkBtn.onclick = async event => {
-    event.preventDefault()
-    try {
-      await navigator.clipboard.writeText(linkBtn.href)
-      linkBtn.textContent = 'Link copied'
-      clearTimeout(notice)
-      notice = setTimeout(() => { linkBtn.textContent = 'Copy pair link' }, 2200)
-    } catch {
-      window.prompt('Copy this link', linkBtn.href)
-    }
-  }
-
-  function show(index, push, forceSwap = false) {
-    const idx = Math.max(0, Math.min(buttons.length - 1, index))
-    const btn = buttons[idx]
-    const changed = idx !== activeIdx
-    activeIdx = idx
-    selectPressed(buttons, idx)
-    changeEl.textContent = btn.dataset.note || ''
-    const link = '?order=' + encodeURIComponent(btn.dataset.order) + '#missions'
-    linkBtn.href = link
-    linkBtn.textContent = 'Copy pair link'
-    if (push && !location.href.endsWith(link)) history.pushState(null, '', link)
-    if (forceSwap || changed) {
-      swapTea({
-        instSrc: btn.dataset.instSrc,
-        instPoster: btn.dataset.instPoster,
-        execSrc: btn.dataset.execSrc,
-        execPoster: btn.dataset.execPoster,
-      }, push)
-    }
-  }
-
-  function restore() {
-    const order = new URLSearchParams(location.search).get('order')
-    const idx = buttons.findIndex(b => b.dataset.order === order)
-    show(idx >= 0 ? idx : 0, false, false)
-  }
-
-  buttons.forEach((btn, i) => { btn.onclick = () => show(i, true, true) })
-  window.addEventListener('popstate', restore)
-  restore()
+/* 4. Homepage Section 03 Counterfactual 6-video synchronized 14.5s lockstep */
+function initCounterfactualVideos() {
+  const board = $('.cf-board')
+  if (!board) return
+  const videos = all('.cf-video', board)
+  if (!videos.length) return
+  const TARGET_LOOP_SEC = 14.5
+  createSyncedVideoLoop(board, videos, {
+    targetLoopSec: TARGET_LOOP_SEC,
+    threshold: 0.05,
+    lazySrc: true,
+  })
 }
 
 /* 5. Homepage Result vs Process autoplaying videos + Final frame full-res lightbox */
@@ -684,14 +829,12 @@ function initCopyButtons() {
 /* Initialize present modules */
 initReel()
 let groundingSwapper = null
-let teaSwapper = null
 all('.player').forEach(root => {
   const swap = initPairPlayer(root)
   if (root.dataset.pair === 'grounding') groundingSwapper = swap
-  if (root.dataset.pair === 'tea') teaSwapper = swap
 })
 initGroundingSwitcher(groundingSwapper)
-initPourSwitcher(teaSwapper)
+initCounterfactualVideos()
 initRvpVideos()
 const syncCatalogVideos = initCatalogVideos()
 initFamilyFilters(syncCatalogVideos)

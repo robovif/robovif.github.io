@@ -37,7 +37,7 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261222f"
+ASSET_VER = "v2-20261222g"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Result": ("Result", "result", "result", "Result mission: judged only by the final state"),
@@ -270,7 +270,7 @@ def render_homepage() -> str:
     ]
     hero_mosaic_html = "\n".join(
         f'    <a class="hero-tile" href="families/{slug}/" aria-label="{escape(label)}">'
-        f'<video autoplay muted loop playsinline preload="metadata" '
+        f'<video muted playsinline preload="metadata" '
         f'poster="media/{key}-exec-thumb.jpg" src="media/{key}-exec.mp4" aria-hidden="true"></video>'
         f"</a>"
         for key, slug, label in hero_mosaic_tiles
@@ -451,45 +451,102 @@ def render_homepage() -> str:
       <div><p class="eyebrow">03 / Counterfactual Evaluation</p><h2 id="pour-heading">One execution scene, three conflicting instructions.</h2></div>
       <p>A robot can complete a familiar task without watching the demonstration at all. To test whether it actually follows the video, each test case fixes the robot's initial scene and pairs it with three conflicting demonstrations recorded in different scenes (two in Jump Start Basic). The shared starting scene does not determine what is required—changing the video must change the robot's behavior, and guessing from the scene alone succeeds at most 1/3 of the time.</p>
     </div>
-    <div class="picks" role="group" aria-label="Select conflicting instruction for Pour Manner">
-      <button type="button" aria-pressed="true" data-order="white-green"
-        data-inst-src="media/pour_manner-inst.mp4" data-inst-poster="media/pour_manner-inst-poster.jpg"
-        data-exec-src="media/pour_manner-exec.mp4" data-exec-poster="media/pour_manner-exec-poster.jpg"
-        data-note="Instruction 1: pour white (corner) → green (corner) → blue (back) → yellow (back).">
-        <i class="dot"></i>White → <i class="dot green"></i>Green → <i class="dot blue"></i>Blue → <i class="dot yellow"></i>Yellow
-      </button>
-      <button type="button" aria-pressed="false" data-order="white-blue"
-        data-inst-src="media/pour_manner_s1-inst.mp4" data-inst-poster="media/pour_manner_s1-inst-poster.jpg"
-        data-exec-src="media/pour_manner_s1-exec.mp4" data-exec-poster="media/pour_manner_s1-exec-poster.jpg"
-        data-note="Instruction 2: pour white (back) → blue (back) → yellow (corner) → green (back).">
-        <i class="dot"></i>White → <i class="dot blue"></i>Blue → <i class="dot yellow"></i>Yellow → <i class="dot green"></i>Green
-      </button>
-      <button type="button" aria-pressed="false" data-order="yellow-blue"
-        data-inst-src="media/pour_manner_s2-inst.mp4" data-inst-poster="media/pour_manner_s2-inst-poster.jpg"
-        data-exec-src="media/pour_manner_s2-exec.mp4" data-exec-poster="media/pour_manner_s2-exec-poster.jpg"
-        data-note="Instruction 3: pour yellow (back) → blue (corner) → green (corner) → white (far).">
-        <i class="dot yellow"></i>Yellow → <i class="dot blue"></i>Blue → <i class="dot green"></i>Green → <i class="dot"></i>White
-      </button>
-    </div>
-    <p aria-live="polite" id="change">Instruction 1: pour white (corner) → green (corner) → blue (back) → yellow (back).</p>
-    <div class="player" data-pair="tea" data-label="Pour Manner counterfactual" data-autoplay="true">
-      <div class="pair">
-        <figure>
-          <figcaption>Instruction video <small>Different scene · 2×</small></figcaption>
-          <video preload="none" muted loop playsinline poster="media/pour_manner-inst-poster.jpg" src="media/pour_manner-inst.mp4" aria-label="Pour Manner instruction video in a different scene"></video>
-        </figure>
-        <figure>
-          <figcaption>Robot execution <small>Fixed test scene · 2×</small></figcaption>
-          <video preload="none" muted loop playsinline poster="media/pour_manner-exec-poster.jpg" src="media/pour_manner-exec.mp4" aria-label="Pour Manner robot execution on fixed test table"></video>
-        </figure>
+    <div class="cf-board">
+      <aside class="cf-shared" aria-label="Shared initial observation">
+        <div class="cf-shared-head">
+          <span class="cf-shared-kicker">Shared initial observation</span>
+          <span class="cf-pill">Same start</span>
+        </div>
+        <img class="cf-shared-img" src="media/pour_manner-exec-poster.jpg" width="640" height="512" alt="Shared starting tray with four empty cups and teapot identical across all three counterfactual trials">
+        <p class="cf-shared-note">All three trials begin from this exact tray and cup layout. Guessing from the scene alone succeeds at most 1/3 of the time.</p>
+      </aside>
+      <div class="cf-connector" aria-hidden="true">
+        <svg viewBox="0 0 26 120" width="26" height="120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="3" cy="60" r="2.2" fill="currentColor" stroke="none"/>
+          <path d="M5 60 H9"/>
+          <path d="M9 60 C13 60 11 26 17 26 H22"/>
+          <path d="M9 60 H22"/>
+          <path d="M9 60 C13 60 11 94 17 94 H22"/>
+          <polyline points="19 22.5 23 26 19 29.5"/>
+          <polyline points="19 56.5 23 60 19 63.5"/>
+          <polyline points="19 90.5 23 94 19 97.5"/>
+        </svg>
+      </div>
+      <div class="cf-cols">
+        <article class="cf-card">
+          <div class="cf-mission">
+            <span class="cf-eyebrow">Mission 1</span>
+            <p class="cf-order"><span class="cf-step"><i class="dot"></i>White</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot green"></i>Green</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot blue"></i>Blue</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot yellow"></i>Yellow</span></p>
+            <p class="cf-sub">corner · corner · back · back</p>
+          </div>
+          <div class="cf-slots">
+            <div class="cf-slot">
+              <div class="cf-slot-head">
+                <span class="cf-slot-lbl">Instruction video</span>
+                <span class="cf-slot-meta">Different scene</span>
+              </div>
+              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner-inst-poster.jpg" data-src="media/pour_manner-inst.mp4" aria-label="Mission 1 instruction video: pour white corner, green corner, blue back, yellow back"></video>
+            </div>
+            <div class="cf-slot is-exec">
+              <div class="cf-slot-head">
+                <span class="cf-slot-lbl"><span class="cf-arrow" aria-hidden="true">↓</span> Carry out</span>
+                <span class="cf-slot-meta">From shared start</span>
+              </div>
+              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner-exec-poster.jpg" data-src="media/pour_manner-exec.mp4" aria-label="Mission 1 robot execution from the shared starting table"></video>
+            </div>
+          </div>
+        </article>
+        <article class="cf-card">
+          <div class="cf-mission">
+            <span class="cf-eyebrow">Mission 2</span>
+            <p class="cf-order"><span class="cf-step"><i class="dot"></i>White</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot blue"></i>Blue</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot yellow"></i>Yellow</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot green"></i>Green</span></p>
+            <p class="cf-sub">back · back · corner · back</p>
+          </div>
+          <div class="cf-slots">
+            <div class="cf-slot">
+              <div class="cf-slot-head">
+                <span class="cf-slot-lbl">Instruction video</span>
+                <span class="cf-slot-meta">Different scene</span>
+              </div>
+              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s1-inst-poster.jpg" data-src="media/pour_manner_s1-inst.mp4" aria-label="Mission 2 instruction video: pour white back, blue back, yellow corner, green back"></video>
+            </div>
+            <div class="cf-slot is-exec">
+              <div class="cf-slot-head">
+                <span class="cf-slot-lbl"><span class="cf-arrow" aria-hidden="true">↓</span> Carry out</span>
+                <span class="cf-slot-meta">From shared start</span>
+              </div>
+              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s1-exec-poster.jpg" data-src="media/pour_manner_s1-exec.mp4" aria-label="Mission 2 robot execution from the shared starting table"></video>
+            </div>
+          </div>
+        </article>
+        <article class="cf-card">
+          <div class="cf-mission">
+            <span class="cf-eyebrow">Mission 3</span>
+            <p class="cf-order"><span class="cf-step"><i class="dot yellow"></i>Yellow</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot blue"></i>Blue</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot green"></i>Green</span> <span class="cf-sep" aria-hidden="true">→</span> <span class="cf-step"><i class="dot"></i>White</span></p>
+            <p class="cf-sub">back · corner · corner · far</p>
+          </div>
+          <div class="cf-slots">
+            <div class="cf-slot">
+              <div class="cf-slot-head">
+                <span class="cf-slot-lbl">Instruction video</span>
+                <span class="cf-slot-meta">Different scene</span>
+              </div>
+              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s2-inst-poster.jpg" data-src="media/pour_manner_s2-inst.mp4" aria-label="Mission 3 instruction video: pour yellow back, blue corner, green corner, white far"></video>
+            </div>
+            <div class="cf-slot is-exec">
+              <div class="cf-slot-head">
+                <span class="cf-slot-lbl"><span class="cf-arrow" aria-hidden="true">↓</span> Carry out</span>
+                <span class="cf-slot-meta">From shared start</span>
+              </div>
+              <video class="cf-video" muted playsinline preload="none" poster="media/pour_manner_s2-exec-poster.jpg" data-src="media/pour_manner_s2-exec.mp4" aria-label="Mission 3 robot execution from the shared starting table"></video>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
     <div class="under">
       <p>Read the target cup, order, and pouring side from motion. All three demonstrations end with four full cups on the same starting tray.</p>
-      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-        <a id="permalink" href="?order=white-green#missions">Copy pair link</a>
-        <a href="families/pour-manner/">Pour Manner details →</a>
-      </div>
+      <a href="families/pour-manner/">Pour Manner details →</a>
     </div>
   </div>
 </section>
