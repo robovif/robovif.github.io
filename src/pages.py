@@ -38,7 +38,7 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261222i"
+ASSET_VER = "v2-20261223a"
 MEDIA_VER = "20261222r2"
 _VERSIONED_MEDIA_PREFIXES = ("touch_object-", "train_cargo-")
 
@@ -162,12 +162,13 @@ def _shell(
         for key, label, href in nav_items
     )
     canonical_url = f"{SITE_URL}/{canonical_path}"
-    og_image_url = f"{SITE_URL}/og-card.png"
+    og_image_url = f"{SITE_URL}/og-card.png?v={ASSET_VER}"
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf9f7">
 <meta name="description" content="{escape(description)}">
 <meta name="referrer" content="no-referrer">
 <title>{escape(title)}</title>
