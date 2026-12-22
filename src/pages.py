@@ -12,6 +12,9 @@ from __future__ import annotations
 from html import escape
 
 from data import (
+    ARXIV_ABS_URL,
+    ARXIV_ID,
+    ARXIV_PDF_URL,
     BIBTEX_CITATION,
     FAMILIES,
     FAMILIES_BY_SLUG,
@@ -34,7 +37,7 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261222c"
+ASSET_VER = "v2-20261222d"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Result": ("Result", "result", "result", "Result mission: judged only by the final state"),
@@ -179,6 +182,7 @@ def _shell(
     <a href="{_p(rel_root, 'benchmark/#results')}">Results</a>
     <a href="{_p(rel_root, 'guide/')}">Quickstart &amp; Data</a>
     <a href="{_p(rel_root, '#citation')}">Citation</a>
+    <a href="{ARXIV_ABS_URL}" target="_blank" rel="noopener">arXiv ↗</a>
     <a href="{GITHUB_REPO_URL}">GitHub ↗</a>
     <a href="{HF_ORG_URL}">Hugging Face ↗</a>
     <a href="#top">Top ↑</a>
@@ -282,7 +286,7 @@ def render_homepage() -> str:
   </div>
   <div class="btn-row">
     <a class="cta" href="families/">Explore 22 tasks →</a>
-    <a class="cta coming-soon" href="#citation" title="Preprint coming soon on arXiv">{_ICON_PAPER}<span>Paper</span></a>
+    <a class="cta secondary" href="{ARXIV_ABS_URL}" target="_blank" rel="noopener" title="Read the paper on arXiv ({ARXIV_ID})">{_ICON_PAPER}<span>Paper</span></a>
     <a class="cta secondary" href="{GITHUB_REPO_URL}" title="Code on GitHub">{_ICON_GITHUB}<span>Code</span></a>
     <a class="cta secondary" href="{HF_ORG_URL}" title="Datasets on Hugging Face">{_ICON_HF}<span>Datasets</span></a>
   </div>
@@ -543,7 +547,7 @@ def render_homepage() -> str:
     <div>
       <p class="cite-title">{escape(PAPER_TITLE)}</p>
       <p class="cite-authors">Yuyang Liu<sup>*</sup>, Xueguang Lyu<sup>*</sup>, Yang Gao<sup>†</sup> · {escape(PAPER_AFFILIATION)}</p>
-      <p class="cite-note">Preprint coming soon on arXiv (<code>arXiv:XXXX.XXXXX</code> placeholder).</p>
+      <p class="cite-note">Available on arXiv: <a href="{ARXIV_ABS_URL}" target="_blank" rel="noopener">arXiv:{ARXIV_ID} ↗</a> · <a href="{ARXIV_PDF_URL}" target="_blank" rel="noopener">PDF ↗</a></p>
     </div>
     <div>
       {_code_block(BIBTEX_CITATION, 'Copy BibTeX')}

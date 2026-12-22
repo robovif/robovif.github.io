@@ -3,6 +3,7 @@
 Static GitHub Pages website for **RoboVIF: Do Robots Follow What They Are Shown?** — served directly from the `main` branch root (`/` with `.nojekyll`).
 
 - **Project Page:** <https://robovif.github.io>
+- **Paper (arXiv):** <https://arxiv.org/abs/2612.35352> ([PDF](https://arxiv.org/pdf/2612.35352))
 - **Code:** <https://github.com/robovif/robovif>
 - **Datasets (Hugging Face):** <https://huggingface.co/robovif>
 

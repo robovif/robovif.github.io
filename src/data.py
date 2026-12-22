@@ -7,12 +7,14 @@ from __future__ import annotations
 
 PAPER_TITLE = "RoboVIF: Do Robots Follow What They Are Shown?"
 PAPER_AFFILIATION = "IIIS, Tsinghua University"
+ARXIV_ID = "2612.35352"
+ARXIV_ABS_URL = f"https://arxiv.org/abs/{ARXIV_ID}"
+ARXIV_PDF_URL = f"https://arxiv.org/pdf/{ARXIV_ID}"
 BIBTEX_CITATION = """@article{liu2026robovif,
   title   = {RoboVIF: Do Robots Follow What They Are Shown?},
   author  = {Liu, Yuyang and Lyu, Xueguang and Gao, Yang},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026},
-  url     = {https://robovif.github.io}
+  journal = {arXiv preprint arXiv:2612.35352},
+  year    = {2026}
 }"""
 
 SITE_URL = "https://robovif.github.io"

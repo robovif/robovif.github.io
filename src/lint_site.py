@@ -8,6 +8,8 @@ import sys
 from urllib.parse import parse_qs
 
 from data import (
+    ARXIV_ABS_URL,
+    ARXIV_PDF_URL,
     FAMILIES,
     GITHUB_REPO_URL,
     HF_FULL_COLLECTION_URL,
@@ -17,6 +19,8 @@ from data import (
 )
 
 ALLOWED_EXTERNAL_URLS = {
+    ARXIV_ABS_URL,
+    ARXIV_PDF_URL,
     GITHUB_REPO_URL,
     INSTRUCTION_FORMATS_DOC_URL,
     HF_ORG_URL,
