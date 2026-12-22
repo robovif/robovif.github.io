@@ -464,7 +464,7 @@ def render_homepage() -> str:
   <div class="stat-strip" aria-label="Benchmark scale summary">
     <div><div class="stat-val">22</div><div class="stat-lbl">Manipulation families (<a href="families/?filter=result">14 Result</a> · <a href="families/?filter=process">8 Process</a>)</div></div>
     <div><div class="stat-val">&gt;10M</div><div class="stat-lbl">Distinct missions (17 discrete + 5 continuous families)</div></div>
-    <div><div class="stat-val">39,252</div><div class="stat-lbl">Valid LeRobot v3.0 training episodes (120.87 GB; <a href="guide/#datasets">40,501 total on HF</a>)</div></div>
+    <div><div class="stat-val">39,252</div><div class="stat-lbl">Valid LeRobot v3.0 training episodes (63.27 GB; <a href="guide/#datasets">40,501 total on HF</a>)</div></div>
     <div><div class="stat-val">3×</div><div class="stat-lbl">Conflicting demos per test scene (<a href="benchmark/#taxonomy">2×</a> in Jump Start Basic)</div></div>
   </div>
 
@@ -861,7 +861,7 @@ def render_benchmark_page() -> str:
       <div class="taxonomy-card-head">
         <h3>22 Manipulation Families</h3>
       </div>
-      <p>17 discrete families (&gt;10M distinct missions) plus 5 continuous families (Desk Lamp Basic/Advanced, Paper Cut Basic/Advanced, Touch in Order Spatial), totaling <strong>39,252</strong> training episodes (120.87 GB). <a href="../families/">Browse catalog →</a></p>
+      <p>17 discrete families (&gt;10M distinct missions) plus 5 continuous families (Desk Lamp Basic/Advanced, Paper Cut Basic/Advanced, Touch in Order Spatial), totaling <strong>39,252</strong> training episodes (63.27 GB). <a href="../families/">Browse catalog →</a></p>
     </article>
 
     <article class="taxonomy-card">
@@ -1125,7 +1125,7 @@ def render_guide_page() -> str:
 
 <section id="datasets" class="wrap chapter no-border" aria-labelledby="data-h">
   <p class="eyebrow">02 / Training Datasets (LeRobot v3.0)</p>
-  <h2 id="data-h">22 Hugging Face repositories (39,252 episodes, 120.87 GB).</h2>
+  <h2 id="data-h">22 Hugging Face repositories (39,252 episodes, 63.27 GB).</h2>
   <p class="note" style="margin-top:6px">Hosted under <a href="{HF_ORG_URL}">huggingface.co/robovif ↗</a> in the <a href="{HF_FULL_COLLECTION_URL}">Full Suite (22 families) ↗</a> collection. Each repository provides ~1,800 oracle episodes (roughly half with perturbations and oracle recoveries) paired with clean 224 × 224 video instructions and ordinary-language captions.</p>
   <p class="note" style="margin-top:8px">Hugging Face hosts standard video + ordinary language demonstrations; code recipes for generating additional instruction formats (goal images, technical language, schematics, pointers, multimodal) live in <a href="{INSTRUCTION_FORMATS_DOC_URL}">docs/instruction_formats.md ↗</a>.</p>
   {_code_block(loader_install_code, 'Copy install command')}
@@ -1147,7 +1147,7 @@ def render_guide_page() -> str:
         {dataset_trs}
         <tr class="mean-row">
           <td class="sticky-col">Total (22 repos)</td><td></td><td>14 Result · 8 Process</td>
-          <td class="num">39,252</td><td class="num">120.87</td>
+          <td class="num">39,252</td><td class="num">63.27</td>
         </tr>
       </tbody>
     </table>
