@@ -204,8 +204,10 @@ class _PageAuditor(HTMLParser):
                 self._check_prose(attr_map[text_attr], f"<{tag} {text_attr}>")
 
         if tag == "video":
-            if attr_map.get("preload") != "none":
-                self.errors.append(f"{self.rel_path}: <video> missing preload='none'")
+            if attr_map.get("preload") not in ("none", "metadata"):
+                self.errors.append(
+                    f"{self.rel_path}: <video> missing preload='none' or preload='metadata'"
+                )
             if "muted" not in attr_map or "playsinline" not in attr_map:
                 self.errors.append(f"{self.rel_path}: <video> missing muted or playsinline")
 

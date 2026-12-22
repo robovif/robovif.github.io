@@ -13,14 +13,20 @@ function playbackLabel(button, playing, suffix = '') {
   button.textContent = (playing ? 'Pause' : 'Play') + suffix
 }
 
-function observeVisibility(element, onChange, threshold = 0.28) {
+function observeVisibility(element, onChange, threshold = 0.15) {
   let visible = false
   const update = () => onChange(visible && !document.hidden)
   new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= threshold
+    visible = entry.isIntersecting && entry.intersectionRatio >= threshold
     update()
   }, {threshold: [0, threshold]}).observe(element)
   document.addEventListener('visibilitychange', update)
+}
+
+function isNearViewport(element) {
+  const rect = element.getBoundingClientRect()
+  const vh = window.innerHeight || document.documentElement.clientHeight
+  return rect.bottom > 0 && rect.top < vh
 }
 
 function formatTime(sec) {
@@ -42,15 +48,21 @@ function initReel() {
   if (!videos.length || !button) return
 
   let active = 0
-  let visible = false
+  let visible = isNearViewport(reelEl) && !document.hidden
   let enabled = !motion.matches
-  let timer = null
+
+  videos.forEach(video => {
+    video.muted = true
+    video.playsInline = true
+    video.loop = true
+  })
 
   const render = () => {
     const play = enabled && visible
     playbackLabel(button, play, ' clips')
     videos.forEach((video, i) => {
       if (play && (!single.matches || active === i)) {
+        if (video.preload === 'none') video.preload = 'auto'
         video.play().catch(error => {
           if (error.name !== 'AbortError') {
             enabled = false
@@ -63,18 +75,11 @@ function initReel() {
     })
   }
 
-  let first = true
+  render()
   observeVisibility(reelEl, inView => {
     visible = inView
-    clearTimeout(timer)
-    if (first && visible && enabled) {
-      first = false
-      playbackLabel(button, true, ' clips')
-      timer = setTimeout(render, 1400)
-    } else {
-      render()
-    }
-  })
+    render()
+  }, 0.15)
 
   choices.forEach((choice, i) => {
     choice.onclick = () => {
@@ -127,8 +132,15 @@ function initPairPlayer(root) {
   const timeRead = $('.time-read', controls)
   const resetBtn = $('.reset', controls)
 
+  videos.forEach(v => {
+    v.muted = true
+    v.playsInline = true
+    // Synchronized looping is managed by the pair player so shorter clips stay aligned
+    v.loop = false
+  })
+
   let enabled = autoplay && !motion.matches
-  let visible = false
+  let visible = isNearViewport(root) && !document.hidden
   let generation = 0
   let rafId = null
 
@@ -152,6 +164,10 @@ function initPairPlayer(root) {
     return 0
   }
 
+  function isVideoFinished(v) {
+    return Number.isFinite(v.duration) && v.duration > 0 && (v.ended || v.currentTime >= v.duration - 0.05)
+  }
+
   function updateUI() {
     const total = sharedDuration()
     const t = Math.min(currentTimeline(), total || 0)
@@ -163,8 +179,7 @@ function initPairPlayer(root) {
     }
     videos.forEach((v, i) => {
       if (donePills[i]) {
-        const fin = Number.isFinite(v.duration) && v.duration > 0 && (v.ended || v.currentTime >= v.duration - 0.06)
-        donePills[i].hidden = !fin
+        donePills[i].hidden = !isVideoFinished(v)
       }
     })
   }
@@ -176,11 +191,22 @@ function initPairPlayer(root) {
     }
   }
 
+  function resetToStart() {
+    videos.forEach((v, i) => {
+      if (Number.isFinite(v.duration) && v.duration > 0) {
+        v.currentTime = 0
+      }
+      if (donePills[i]) donePills[i].hidden = true
+    })
+    slider.value = '0'
+  }
+
   function tick() {
     if (!enabled || !visible) {
       stopTicker()
       return
     }
+    const total = sharedDuration()
     const lead = activeVideo()
     const other = lead === videos[0] ? videos[1] : videos[0]
     if (Number.isFinite(other.duration) && other.duration > 0) {
@@ -191,13 +217,11 @@ function initPairPlayer(root) {
       }
     }
     updateUI()
-    const allEnded = videos.every(v => v.ended || (Number.isFinite(v.duration) && v.duration > 0 && v.currentTime >= v.duration - 0.04))
+    const allEnded = total > 0 && videos.every(isVideoFinished)
     if (allEnded) {
-      enabled = false
-      playbackLabel(button, false)
-      slider.value = '1000'
-      updateUI()
       stopTicker()
+      resetToStart()
+      render()
       return
     }
     rafId = requestAnimationFrame(tick)
@@ -213,14 +237,21 @@ function initPairPlayer(root) {
       updateUI()
       return
     }
-    const toPlay = videos.filter(v => !(Number.isFinite(v.duration) && v.duration > 0 && (v.ended || v.currentTime >= v.duration - 0.05)))
-    if (!toPlay.length) {
-      enabled = false
-      playbackLabel(button, false)
-      updateUI()
-      return
+    if (sharedDuration() > 0 && videos.every(isVideoFinished)) {
+      resetToStart()
     }
-    Promise.all(toPlay.map(v => v.play())).then(() => {
+    const toPlay = videos.filter(v => !isVideoFinished(v))
+    if (!toPlay.length) {
+      resetToStart()
+    }
+    const targets = toPlay.length ? toPlay : videos
+    targets.forEach(v => {
+      v.muted = true
+      v.playsInline = true
+      v.loop = false
+      if (v.preload === 'none') v.preload = 'auto'
+    })
+    Promise.all(targets.map(v => v.play())).then(() => {
       if (token !== generation) return
       stopTicker()
       rafId = requestAnimationFrame(tick)
@@ -271,7 +302,7 @@ function initPairPlayer(root) {
   }
 
   button.onclick = () => {
-    const allEnded = videos.every(v => v.ended || (Number.isFinite(v.duration) && v.duration > 0 && v.currentTime >= v.duration - 0.05))
+    const allEnded = sharedDuration() > 0 && videos.every(isVideoFinished)
     if (allEnded || slider.value === '1000') seekToFraction(0)
     if (!enabled || !visible) requestPlay()
     else {
@@ -285,18 +316,23 @@ function initPairPlayer(root) {
     requestPlay()
   }
 
+  render()
   observeVisibility(root, inView => {
     visible = inView
     render()
-  }, 0.35)
+  }, 0.12)
   motion.addEventListener('change', () => {
     if (motion.matches) enabled = false
     render()
   })
 
-  return function swapSources(spec) {
+  return function swapSources(spec, forcePlay = false) {
     enabled = false
     render()
+    if (forcePlay && !document.hidden && isNearViewport(root)) {
+      visible = true
+    }
+    const wantPlay = (forcePlay || autoplay) && !motion.matches
     const pairs = [
       {src: spec.instSrc, poster: spec.instPoster},
       {src: spec.execSrc, poster: spec.execPoster},
@@ -304,6 +340,10 @@ function initPairPlayer(root) {
     videos.forEach((v, i) => {
       v.onloadedmetadata = null
       v.pause()
+      v.muted = true
+      v.playsInline = true
+      v.loop = false
+      v.preload = wantPlay && visible ? 'auto' : 'none'
       v.poster = pairs[i].poster
       v.src = pairs[i].src
       v.load()
@@ -311,7 +351,7 @@ function initPairPlayer(root) {
     })
     slider.value = '0'
     timeRead.textContent = '0:00 / 0:00'
-    if (autoplay && !motion.matches) {
+    if (wantPlay) {
       enabled = true
       render()
     }
@@ -346,7 +386,7 @@ function initGroundingSwitcher(swapGrounding) {
         instPoster: btn.dataset.instPoster,
         execSrc: btn.dataset.execSrc,
         execPoster: btn.dataset.execPoster,
-      })
+      }, true)
     }
   }
 
@@ -363,6 +403,7 @@ function initPourSwitcher(swapTea) {
   const linkBtn = $('#permalink', section)
   if (!buttons.length || !changeEl || !linkBtn) return
 
+  let activeIdx = 0
   let notice = null
   linkBtn.onclick = async event => {
     event.preventDefault()
@@ -376,30 +417,34 @@ function initPourSwitcher(swapTea) {
     }
   }
 
-  function show(index, push) {
+  function show(index, push, forceSwap = false) {
     const idx = Math.max(0, Math.min(buttons.length - 1, index))
     const btn = buttons[idx]
+    const changed = idx !== activeIdx
+    activeIdx = idx
     selectPressed(buttons, idx)
     changeEl.textContent = btn.dataset.note || ''
     const link = '?order=' + encodeURIComponent(btn.dataset.order) + '#missions'
     linkBtn.href = link
     linkBtn.textContent = 'Copy pair link'
     if (push && !location.href.endsWith(link)) history.pushState(null, '', link)
-    swapTea({
-      instSrc: btn.dataset.instSrc,
-      instPoster: btn.dataset.instPoster,
-      execSrc: btn.dataset.execSrc,
-      execPoster: btn.dataset.execPoster,
-    })
+    if (forceSwap || changed) {
+      swapTea({
+        instSrc: btn.dataset.instSrc,
+        instPoster: btn.dataset.instPoster,
+        execSrc: btn.dataset.execSrc,
+        execPoster: btn.dataset.execPoster,
+      }, push)
+    }
   }
 
   function restore() {
     const order = new URLSearchParams(location.search).get('order')
     const idx = buttons.findIndex(b => b.dataset.order === order)
-    show(idx >= 0 ? idx : 0, false)
+    show(idx >= 0 ? idx : 0, false, false)
   }
 
-  buttons.forEach((btn, i) => { btn.onclick = () => show(i, true) })
+  buttons.forEach((btn, i) => { btn.onclick = () => show(i, true, true) })
   window.addEventListener('popstate', restore)
   restore()
 }
@@ -413,38 +458,106 @@ function initRvpToggles() {
     const badge = $('.rvp-mode-label', col)
     if (!buttons.length || !img || !video) return
 
-    function setMode(mode) {
+    let mode = 'still'
+    let pausedByObserver = false
+
+    function setMode(nextMode) {
+      mode = nextMode
       const isVideo = mode === 'video'
       selectPressed(buttons, isVideo ? 1 : 0)
       img.hidden = isVideo
       video.hidden = !isVideo
       if (badge) badge.textContent = isVideo ? (video.dataset.label || 'Full video') : 'Final frame'
       if (isVideo) {
+        video.muted = true
+        video.loop = true
+        video.playsInline = true
         if (!video.getAttribute('src') && video.dataset.src) {
           video.setAttribute('src', video.dataset.src)
           video.preload = 'auto'
           video.load()
         }
         video.currentTime = 0
+        pausedByObserver = false
         video.play().catch(() => {})
       } else {
+        pausedByObserver = false
         video.pause()
       }
     }
 
     buttons[0].onclick = () => setMode('still')
     buttons[1].onclick = () => setMode('video')
-    observeVisibility(col, inView => { if (!inView) video.pause() }, 0.1)
+    observeVisibility(col, inView => {
+      if (!inView) {
+        if (!video.paused) pausedByObserver = true
+        video.pause()
+      } else if (mode === 'video' && pausedByObserver && !motion.matches) {
+        pausedByObserver = false
+        video.play().catch(() => {})
+      }
+    }, 0.12)
   })
 }
 
-/* 5. Families catalog filter pills & clickable taxonomy tags */
-function initFamilyFilters() {
+/* 6. 22-Family Catalog viewport-aware lazy autoplay videos */
+function initCatalogVideos() {
+  const videos = all('.fam-video')
+  if (!videos.length) return () => {}
+
+  const inViewSet = new Set()
+
+  function syncOne(video) {
+    const entry = video.closest('.fam-entry')
+    const hiddenByFilter = Boolean(entry && (entry.hidden || entry.closest('[hidden]')))
+    const shouldPlay = inViewSet.has(video) && !hiddenByFilter && !document.hidden && !motion.matches
+    if (shouldPlay) {
+      video.muted = true
+      video.loop = true
+      video.playsInline = true
+      if (!video.getAttribute('src') && video.dataset.src) {
+        video.setAttribute('src', video.dataset.src)
+        video.preload = 'auto'
+      }
+      if (video.paused) video.play().catch(() => {})
+    } else if (!video.paused) {
+      video.pause()
+    }
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const video = entry.target
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
+        inViewSet.add(video)
+      } else {
+        inViewSet.delete(video)
+      }
+      syncOne(video)
+    })
+  }, {threshold: [0, 0.15]})
+
+  videos.forEach(video => {
+    video.muted = true
+    video.loop = true
+    video.playsInline = true
+    observer.observe(video)
+  })
+
+  const syncAll = () => { videos.forEach(syncOne) }
+  document.addEventListener('visibilitychange', syncAll)
+  motion.addEventListener('change', syncAll)
+  return syncAll
+}
+
+/* 7. Families catalog filter pills & clickable taxonomy tags */
+function initFamilyFilters(onFilterChange) {
   const bar = $('.fam-filters')
   if (!bar) return
   const buttons = all('button[data-filter]', bar)
   const entries = all('.fam-entry')
   const groups = all('.group-block')
+  const sections = all('.mission-section')
   const counter = $('.filter-count', bar)
   const validFilters = new Set(buttons.map(b => b.dataset.filter))
 
@@ -466,6 +579,10 @@ function initFamilyFilters() {
       const hasVisible = all('.fam-entry', group).some(e => !e.hidden)
       group.hidden = !hasVisible
     })
+    sections.forEach(sec => {
+      const hasVisible = all('.group-block', sec).some(g => !g.hidden)
+      sec.hidden = !hasVisible
+    })
     const idx = Math.max(0, buttons.findIndex(b => b.dataset.filter === filter))
     selectPressed(buttons, idx)
     if (counter) {
@@ -476,6 +593,7 @@ function initFamilyFilters() {
       const current = location.pathname + location.search
       if (current !== target) history.pushState(null, '', target)
     }
+    if (onFilterChange) onFilterChange()
   }
 
   function restore() {
@@ -565,6 +683,7 @@ all('.player').forEach(root => {
 initGroundingSwitcher(groundingSwapper)
 initPourSwitcher(teaSwapper)
 initRvpToggles()
-initFamilyFilters()
+const syncCatalogVideos = initCatalogVideos()
+initFamilyFilters(syncCatalogVideos)
 initTabs()
 initCopyButtons()

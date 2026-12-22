@@ -226,15 +226,20 @@ a.tag.result:hover{background:#285447;border-color:#285447;color:var(--paper)}
 .group-rows.single{grid-template-columns:minmax(0,1fr)}
 .fam-entry{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;padding-top:14px;border-top:1px solid var(--line);align-items:start}
 .fam-thumb{display:block;overflow:hidden;border-radius:6px}
-.fam-thumb img{transition:transform .25s ease}
-.fam-entry:hover .fam-thumb img{transform:scale(1.02)}
+.fam-thumb img,.fam-thumb video{transition:transform .25s ease}
+.fam-thumb video{pointer-events:none}
+.fam-entry:hover .fam-thumb img,.fam-entry:hover .fam-thumb video{transform:scale(1.02)}
 .fam-body h4{margin:4px 0 6px}
 .fam-body h4 a{text-decoration:none}
 .fam-body p{font-size:14.5px;color:var(--muted);margin-bottom:10px}
 .fam-meta-inline{font-size:12.5px;color:var(--muted);font-family:var(--mono);display:flex;flex-wrap:wrap;gap:10px}
+.mission-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:28px 0 10px;border-bottom:2px solid var(--ink)}
+.mission-section-head .eyebrow,.mission-section-head .note{margin:0}
 
 /* Homepage 12-Group Index */
-.home-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:24px}
+.home-groups-subhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.home-groups-subhead .eyebrow,.home-groups-subhead .note{margin:0}
+.home-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:16px}
 .home-group{border-top:1px solid var(--line);padding-top:12px}
 .home-group-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .home-group h3{font-size:21px}

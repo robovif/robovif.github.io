@@ -34,7 +34,7 @@ from data import (
     UC_RESULTS_MEAN,
 )
 
-ASSET_VER = "v2-20261222b"
+ASSET_VER = "v2-20261222c"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
     "Result": ("Result", "result", "result", "Result mission: judged only by the final state"),
@@ -191,20 +191,28 @@ def _shell(
 
 def render_homepage() -> str:
     r = "."
-    group_cards = []
-    for g in FAMILY_GROUPS:
-        fam_links = " · ".join(
-            f'<a href="families/{slug}/">{escape(FAMILIES_BY_SLUG[slug]["short_name"] if len(g["families"]) > 1 else FAMILIES_BY_SLUG[slug]["name"])}</a>'
-            for slug in g["families"]
-        )
-        group_cards.append(
-            f'<div class="home-group">'
-            f'<div class="home-group-top"><h3>{escape(g["name"])}</h3>'
-            f'{_tag_link(r, g["mission_class"])}</div>'
-            f'<p>{escape(g["summary"])}</p>'
-            f'<div class="home-group-links">{fam_links}</div>'
-            f'</div>'
-        )
+
+    def _group_cards(mission_class: str) -> str:
+        cards = []
+        for g in FAMILY_GROUPS:
+            if g["mission_class"] != mission_class:
+                continue
+            fam_links = " · ".join(
+                f'<a href="families/{slug}/">{escape(FAMILIES_BY_SLUG[slug]["short_name"] if len(g["families"]) > 1 else FAMILIES_BY_SLUG[slug]["name"])}</a>'
+                for slug in g["families"]
+            )
+            cards.append(
+                f'<div class="home-group">'
+                f'<div class="home-group-top"><h3>{escape(g["name"])}</h3>'
+                f'{_tag_link(r, g["mission_class"])}</div>'
+                f'<p>{escape(g["summary"])}</p>'
+                f'<div class="home-group-links">{fam_links}</div>'
+                f'</div>'
+            )
+        return "".join(cards)
+
+    process_group_cards = _group_cards("Process")
+    result_group_cards = _group_cards("Result")
 
     m = MAIN_RESULTS_MEAN
     uc = UC_RESULTS_MEAN
@@ -255,20 +263,20 @@ def render_homepage() -> str:
   </div>
   <div class="reel">
     <figure class="selected">
-      <video muted playsinline loop preload="none" poster="media/block_bridge-exec-thumb.jpg" src="media/block_bridge-exec.mp4" aria-label="Scripted execution of Block Build Bridge assembling a two-span bridge"></video>
+      <video autoplay muted loop playsinline preload="metadata" poster="media/block_bridge-exec-thumb.jpg" src="media/block_bridge-exec.mp4" aria-label="Scripted execution of Block Build Bridge assembling a two-span bridge"></video>
       <figcaption><b><a href="families/block-build-bridge/">Block Build Bridge</a></b> <small>3×</small></figcaption>
     </figure>
     <figure>
-      <video muted playsinline loop preload="none" poster="media/wand_circling-exec-thumb.jpg" src="media/wand_circling-exec.mp4" aria-label="Scripted execution of Wandwork Circling tracing clockwise and counterclockwise loops around rune stones"></video>
+      <video autoplay muted loop playsinline preload="metadata" poster="media/wand_circling-exec-thumb.jpg" src="media/wand_circling-exec.mp4" aria-label="Scripted execution of Wandwork Circling tracing clockwise and counterclockwise loops around rune stones"></video>
       <figcaption><b><a href="families/wandwork-circling/">Wandwork Circling</a></b> <small>2.5×</small></figcaption>
     </figure>
     <figure>
-      <video muted playsinline loop preload="none" poster="media/train_cargo-exec-thumb.jpg" src="media/train_cargo-exec.mp4" aria-label="Scripted execution of Train Cargo stacking top-labeled crates onto rail cars"></video>
+      <video autoplay muted loop playsinline preload="metadata" poster="media/train_cargo-exec-thumb.jpg" src="media/train_cargo-exec.mp4" aria-label="Scripted execution of Train Cargo stacking top-labeled crates onto rail cars"></video>
       <figcaption><b><a href="families/train-cargo/">Train Cargo</a></b> <small>1.5×</small></figcaption>
     </figure>
   </div>
   <div class="reel-tools">
-    <button id="reel-toggle" class="toggle" type="button">Play clips</button>
+    <button id="reel-toggle" class="toggle playing" type="button">Pause clips</button>
     <button id="reel-reset" type="button" aria-label="Replay showcase clips">↺ Replay</button>
     <p>640 × 512 scripted oracle simulations (playback speed shown per clip).</p>
   </div>
@@ -321,15 +329,15 @@ def render_homepage() -> str:
     </button>
   </div>
   <p aria-live="polite" id="ground-note" class="note" style="margin:14px 0 10px;color:var(--ink)">Touch in Order (Object): same four target toys and press order, while every toy moves to a new table position.</p>
-  <div class="player" data-pair="grounding" data-label="new-scene transfer" data-autoplay="false">
+  <div class="player" data-pair="grounding" data-label="new-scene transfer" data-autoplay="true">
     <div class="pair">
       <figure>
         <figcaption>Instruction video <small>Source scene · <span class="pair-speed">1.5×</span></small></figcaption>
-        <video preload="none" muted playsinline poster="media/touch_object-inst-poster.jpg" src="media/touch_object-inst.mp4" aria-label="Instruction video in source scene"></video>
+        <video preload="none" muted loop playsinline poster="media/touch_object-inst-poster.jpg" src="media/touch_object-inst.mp4" aria-label="Instruction video in source scene"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Rearranged test scene · <span class="pair-speed">1.5×</span></small></figcaption>
-        <video preload="none" muted playsinline poster="media/touch_object-exec-poster.jpg" src="media/touch_object-exec.mp4" aria-label="Robot execution in rearranged test scene"></video>
+        <video preload="none" muted loop playsinline poster="media/touch_object-exec-poster.jpg" src="media/touch_object-exec.mp4" aria-label="Robot execution in rearranged test scene"></video>
       </figure>
     </div>
   </div>
@@ -352,7 +360,7 @@ def render_homepage() -> str:
       </div>
       <div class="rvp-media">
         <img class="rvp-still" src="media/block_bridge-exec-end.jpg" alt="Final frame of Block Build Bridge showing two openings, two-cube piers, and slate blue then rust beams">
-        <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/block_bridge-exec-poster.jpg" data-src="media/block_bridge-exec.mp4" data-label="Full video · 3×"></video>
+        <video class="rvp-video" hidden muted loop playsinline controls preload="none" poster="media/block_bridge-exec-poster.jpg" data-src="media/block_bridge-exec.mp4" data-label="Full video · 3×"></video>
         <div class="media-badge"><span class="rvp-mode-label">Final frame</span><span>640 × 512</span></div>
       </div>
       <p class="rvp-desc">The final frame specifies the finished bridge (openings, pier height, and beam colors), while the full video shows a workable sequence for stacking piers before laying beams.</p>
@@ -369,7 +377,7 @@ def render_homepage() -> str:
       </div>
       <div class="rvp-media">
         <img class="rvp-still" src="media/train_cargo-exec-end.jpg" alt="Final frame of Train Cargo where the upper rust crate occludes the mustard yellow label underneath">
-        <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/train_cargo-exec-poster.jpg" data-src="media/train_cargo-exec.mp4" data-label="Full video · 1.5×"></video>
+        <video class="rvp-video" hidden muted loop playsinline controls preload="none" poster="media/train_cargo-exec-poster.jpg" data-src="media/train_cargo-exec.mp4" data-label="Full video · 1.5×"></video>
         <div class="media-badge"><span class="rvp-mode-label">Final frame</span><span>640 × 512</span></div>
       </div>
       <p class="rvp-desc">Each crate's color label sits only on its top face, so upper crates hide lower labels in the final frame; only watching the video reveals which crate was loaded first.</p>
@@ -386,7 +394,7 @@ def render_homepage() -> str:
       </div>
       <div class="rvp-media">
         <img class="rvp-still" src="media/wand_circling-exec-end.jpg" alt="Final frame of Wandwork Circling showing three lit rune stones and docked wand after the trail has faded">
-        <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/wand_circling-exec-poster.jpg" data-src="media/wand_circling-exec.mp4" data-label="Full video · 2.5×"></video>
+        <video class="rvp-video" hidden muted loop playsinline controls preload="none" poster="media/wand_circling-exec-poster.jpg" data-src="media/wand_circling-exec.mp4" data-label="Full video · 2.5×"></video>
         <div class="media-badge"><span class="rvp-mode-label">Final frame</span><span>640 × 512</span></div>
       </div>
       <p class="rvp-desc">Completed stones stay lit in the final frame, but the fading trail erases visiting order, loop count (1 or 2 turns), and direction (clockwise vs. counterclockwise).</p>
@@ -426,15 +434,15 @@ def render_homepage() -> str:
       </button>
     </div>
     <p aria-live="polite" id="change">Instruction 1: pour white (corner) → green (corner) → blue (back) → yellow (back).</p>
-    <div class="player" data-pair="tea" data-label="Pour Manner counterfactual" data-autoplay="false">
+    <div class="player" data-pair="tea" data-label="Pour Manner counterfactual" data-autoplay="true">
       <div class="pair">
         <figure>
           <figcaption>Instruction video <small>Different scene · 2×</small></figcaption>
-          <video preload="none" muted playsinline poster="media/pour_manner-inst-poster.jpg" src="media/pour_manner-inst.mp4" aria-label="Pour Manner instruction video in a different scene"></video>
+          <video preload="none" muted loop playsinline poster="media/pour_manner-inst-poster.jpg" src="media/pour_manner-inst.mp4" aria-label="Pour Manner instruction video in a different scene"></video>
         </figure>
         <figure>
           <figcaption>Robot execution <small>Fixed test scene · 2×</small></figcaption>
-          <video preload="none" muted playsinline poster="media/pour_manner-exec-poster.jpg" src="media/pour_manner-exec.mp4" aria-label="Pour Manner robot execution on fixed test table"></video>
+          <video preload="none" muted loop playsinline poster="media/pour_manner-exec-poster.jpg" src="media/pour_manner-exec.mp4" aria-label="Pour Manner robot execution on fixed test table"></video>
         </figure>
       </div>
     </div>
@@ -451,9 +459,18 @@ def render_homepage() -> str:
 <section id="families" class="wrap chapter" aria-labelledby="fam-heading">
   <div class="intro">
     <div><p class="eyebrow">04 / 22 Manipulation Families</p><h2 id="fam-heading">22 manipulation families, over 10 million missions.</h2></div>
-    <p>12 family groups spanning object rearrangement, block assembly, pouring, marker coloring, wand tracing, clamp sequencing, shelf placement, lamp adjustment, and paper cutting—each with automated grading and LeRobot v3.0 training data. <a href="families/">Browse filterable catalog →</a></p>
+    <p>12 family groups spanning pouring, toy sequencing, clamp connection, crate loading, wand tracing, shelf placement, box restacking, lamp adjustment, paper cutting, object organization, marker coloring, and block assembly—each with automated grading and LeRobot v3.0 training data. <a href="families/">Browse filterable catalog →</a></p>
   </div>
-  <div class="home-groups">{''.join(group_cards)}</div>
+  <div class="home-groups-subhead">
+    <p class="eyebrow">Process-mission families (8)</p>
+    <p class="note">Order, manner, or path matters beyond the final image.</p>
+  </div>
+  <div class="home-groups">{process_group_cards}</div>
+  <div class="home-groups-subhead">
+    <p class="eyebrow">Result-mission families (14)</p>
+    <p class="note">The final state specifies the goal; video still guides how to reach it.</p>
+  </div>
+  <div class="home-groups">{result_group_cards}</div>
 </section>
 
 <section id="results" class="wrap chapter" aria-labelledby="results-heading">
@@ -546,56 +563,80 @@ def render_homepage() -> str:
 
 def render_families_catalog() -> str:
     r = ".."
-    blocks = []
-    for g in FAMILY_GROUPS:
-        entries = []
-        for slug in g["families"]:
-            f = FAMILIES_BY_SLUG[slug]
-            tags = [f["mission_class"].lower()]
-            entries.append(
-                f'<article class="fam-entry" data-tags="{" ".join(tags)}">'
-                f'<a class="fam-thumb" href="{slug}/">'
-                f'<img loading="lazy" src="../media/{f["media_key"]}-exec-thumb.jpg" alt="{escape(f["name"])} scripted execution preview">'
-                f'</a>'
-                f'<div class="fam-body">'
-                f'<div class="tags">{_tag_link(r, f["mission_class"], same_page_families=True)}</div>'
-                f'<h4><a href="{slug}/">{escape(f["name"])}</a></h4>'
-                f'<p>{escape(f["summary"])}</p>'
-                f'<div class="fam-meta-inline"><span><code>{escape(f["cli_key"])}</code></span>'
-                f'<span>{f["k"]} instructions/case</span></div>'
-                f'</div>'
-                f'</article>'
+
+    def _mission_blocks(mission_class: str) -> str:
+        blocks = []
+        for g in FAMILY_GROUPS:
+            if g["mission_class"] != mission_class:
+                continue
+            entries = []
+            for slug in g["families"]:
+                f = FAMILIES_BY_SLUG[slug]
+                tags = [f["mission_class"].lower()]
+                entries.append(
+                    f'<article class="fam-entry" data-tags="{" ".join(tags)}">'
+                    f'<a class="fam-thumb" href="{slug}/" aria-label="{escape(f["name"])} scripted execution preview">'
+                    f'<video class="fam-video" muted loop playsinline preload="none" '
+                    f'poster="../media/{f["media_key"]}-exec-thumb.jpg" '
+                    f'data-src="../media/{f["media_key"]}-exec.mp4" '
+                    f'aria-label="{escape(f["name"])} scripted execution preview"></video>'
+                    f'</a>'
+                    f'<div class="fam-body">'
+                    f'<div class="tags">{_tag_link(r, f["mission_class"], same_page_families=True)}</div>'
+                    f'<h4><a href="{slug}/">{escape(f["name"])}</a></h4>'
+                    f'<p>{escape(f["summary"])}</p>'
+                    f'<div class="fam-meta-inline"><span><code>{escape(f["cli_key"])}</code></span>'
+                    f'<span>{f["k"]} instructions/case</span></div>'
+                    f'</div>'
+                    f'</article>'
+                )
+            single_cls = " single" if len(entries) == 1 else ""
+            blocks.append(
+                f'<section class="group-block" id="{g["id"]}">'
+                f'<div class="group-head"><div>'
+                f'<div class="group-title-row"><h2>{escape(g["name"])}</h2>{_tag_link(r, g["mission_class"], same_page_families=True)}</div>'
+                f'</div><p>{escape(g["summary"])}</p></div>'
+                f'<div class="group-rows{single_cls}">{"".join(entries)}</div>'
+                f'</section>'
             )
-        single_cls = " single" if len(entries) == 1 else ""
-        blocks.append(
-            f'<section class="group-block" id="{g["id"]}">'
-            f'<div class="group-head"><div>'
-            f'<div class="group-title-row"><h2>{escape(g["name"])}</h2>{_tag_link(r, g["mission_class"], same_page_families=True)}</div>'
-            f'</div><p>{escape(g["summary"])}</p></div>'
-            f'<div class="group-rows{single_cls}">{"".join(entries)}</div>'
-            f'</section>'
-        )
+        return "".join(blocks)
+
+    process_blocks = _mission_blocks("Process")
+    result_blocks = _mission_blocks("Result")
 
     body = f"""
 <section class="page-head wrap">
   <div class="crumb"><a href="../">Home</a> / <span>Families</span></div>
   <p class="eyebrow">Task Catalog</p>
   <h1>22 Manipulation Families</h1>
-  <p class="lead">Browse by mission type (Result vs. Process). Open any family for paired 640 × 512 instruction and execution videos, scene-transfer rules, grading criteria, and baseline results.</p>
+  <p class="lead">Ordered to match Paper Figure 2 (8 Process-mission families, then 14 Result-mission families). Open any family for paired 640 × 512 instruction and execution videos, scene-transfer rules, grading criteria, and baseline results.</p>
   <div class="taxonomy-legend" aria-label="Mission type legend">
-    <span class="taxonomy-legend-item">{_tag_link(r, "Result", same_page_families=True)} <span>Judged only by final state (14)</span></span>
     <span class="taxonomy-legend-item">{_tag_link(r, "Process", same_page_families=True)} <span>Order, approach direction, or intermediate actions also matter (8)</span></span>
+    <span class="taxonomy-legend-item">{_tag_link(r, "Result", same_page_families=True)} <span>Judged only by final state (14)</span></span>
     <a class="taxonomy-legend-link" href="../benchmark/#taxonomy">Benchmark design &amp; evaluation →</a>
   </div>
   <div class="filter-bar fam-filters" role="group" aria-label="Filter families">
     <button type="button" data-filter="all" aria-pressed="true">All (22)</button>
-    <button type="button" data-filter="result" aria-pressed="false">Result (14)</button>
     <button type="button" data-filter="process" aria-pressed="false">Process (8)</button>
+    <button type="button" data-filter="result" aria-pressed="false">Result (14)</button>
     <span class="filter-count" aria-live="polite">Showing 22 of 22 families</span>
   </div>
 </section>
 <div class="wrap">
-  {''.join(blocks)}
+  <div class="mission-section" data-mission-section="process">
+    <div class="mission-section-head">
+      <p class="eyebrow">Process-mission families (8)</p>
+      <p class="note">The video specifies order, manner, or path beyond the final image.</p>
+    </div>
+    {process_blocks}
+  </div>
+  <div class="mission-section" data-mission-section="result">
+    <div class="mission-section-head">
+      <p class="eyebrow">Result-mission families (14)</p>
+      <p class="note">The final image specifies the result; video still demonstrates how to reach it.</p>
+    </div>
+    {result_blocks}
+  </div>
 </div>
 """
     return _shell(
@@ -664,15 +705,15 @@ def render_family_page(idx: int) -> str:
     <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
     <p>{escape(f['example_caption'])} Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
-  <div class="player" data-pair="{slug}" data-label="{escape(f['name'])}" data-autoplay="false">
+  <div class="player" data-pair="{slug}" data-label="{escape(f['name'])}" data-autoplay="true">
     <div class="pair">
       <figure>
         <figcaption>Instruction video <small>Different scene · {escape(f['speed_label'])}</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/{f['media_key']}-inst-poster.jpg" src="../../media/{f['media_key']}-inst.mp4" aria-label="{escape(f['name'])} instruction video"></video>
+        <video autoplay muted loop playsinline preload="metadata" poster="../../media/{f['media_key']}-inst-poster.jpg" src="../../media/{f['media_key']}-inst.mp4" aria-label="{escape(f['name'])} instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · {escape(f['speed_label'])}</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/{f['media_key']}-exec-poster.jpg" src="../../media/{f['media_key']}-exec.mp4" aria-label="{escape(f['name'])} robot execution in test scene"></video>
+        <video autoplay muted loop playsinline preload="metadata" poster="../../media/{f['media_key']}-exec-poster.jpg" src="../../media/{f['media_key']}-exec.mp4" aria-label="{escape(f['name'])} robot execution in test scene"></video>
       </figure>
     </div>
   </div>
@@ -1146,7 +1187,7 @@ def render_guide_page() -> str:
       <tbody>
         {dataset_trs}
         <tr class="mean-row">
-          <td class="sticky-col">Total (22 repos)</td><td></td><td>14 Result · 8 Process</td>
+          <td class="sticky-col">Total (22 repos)</td><td></td><td>8 Process · 14 Result</td>
           <td class="num">39,252</td><td class="num">63.27</td>
         </tr>
       </tbody>
