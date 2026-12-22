@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#bookcase-shelves">Bookcase Shelves</a> / <span>Bookcase Shelves Basic</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag result" href="../../families/?filter=result" title="Result task: judged by the final outcome">Result</a>
+    <a class="tag result" href="../../families/?filter=result" title="Result mission: judged only by the final state">Result</a>
     <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Bookcase Shelves Basic</h1>
-  <p class="lead">Install 2–3 loose shelf boards into the instructed discrete slots among 8 positions across two bookcase columns.</p>
+  <p class="lead">Install 2–3 loose shelf boards with a suction cup into the demonstrated discrete slots across two bookcase columns.</p>
   <div class="variant-switch" aria-label="Families in Bookcase Shelves"><a href="../bookcase-shelves-basic/" aria-current="page">Bookcase Shelves Basic</a><a href="../bookcase-shelves-advanced/">Bookcase Shelves Advanced</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>bookcase_shelves/basic</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">1,518 steps (76 s) · 3 demos/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">1,518 steps (76 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Suction cup (rotation inert)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/bookcase_shelves-basic">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,800 eps · 0.76 GB)</span></div></div>
   </div>
@@ -54,14 +54,14 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
+    <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
     <p>Held-out environment example: two-column discrete shelf slot assignment across vertically shifted shelf-slot heights. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="bookcase-shelves-basic" data-label="Bookcase Shelves Basic" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>Different scene · 2×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/bookcase_basic-inst-poster.jpg" src="../../media/bookcase_basic-inst.mp4" aria-label="Bookcase Shelves Basic demonstration video"></video>
+        <figcaption>Instruction video <small>Different scene · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/bookcase_basic-inst-poster.jpg" src="../../media/bookcase_basic-inst.mp4" aria-label="Bookcase Shelves Basic instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 2×</small></figcaption>
@@ -73,11 +73,11 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Mission requirements, scene transfer &amp; grading.</h2>
   <div class="spec-grid">
     <div class="spec-block"><h3>What the robot must do</h3><p>Use the suction cup to pick loose boards and seat them into the instructed shelf slots in any valid order, leaving all boards released.</p></div>
-    <div class="spec-block"><h3>What changes in the new scene</h3><p>Between the instruction and test environments, the bookcase stays fixed in place while its shelf-slot heights shift vertically (keeping the shelf structure square to the cabinet), requiring slot-indexed placement rather than fixed coordinates.</p></div>
-    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Released boards occupy exactly the instructed slot set with no extra placements and no board held. Progress awards full credit per matched slot and half credit for a board off by one level.</p></div>
+    <div class="spec-block"><h3>What changes between instruction and test scenes</h3><p>Between the instruction and test environments, the bookcase stays fixed in place while its shelf-slot heights shift vertically (keeping the shelf structure square to the cabinet), requiring slot-indexed placement rather than fixed coordinates.</p></div>
+    <div class="spec-block"><h3>How rollouts are graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Released boards occupy exactly the instructed slot set with no extra placements and no board held. Progress awards full credit per matched slot and half credit for a board off by one level.</p></div>
     <div class="spec-block"><h3>What is held out · HE · HM</h3><p>Complete occupied-slot sets are partitioned into disjoint training and held-out sets; held-out mission sets never occur in training even when individual slots are familiar. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   
@@ -85,7 +85,7 @@
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
-  <h2 id="scores-heading">Policy performance on Bookcase Shelves Basic.</h2>
+  <h2 id="scores-heading">Baseline policy scores on Bookcase Shelves Basic.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>

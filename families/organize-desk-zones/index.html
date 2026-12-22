@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#organize">Organize</a> / <span>Organize Desk Zones</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag result" href="../../families/?filter=result" title="Result task: judged by the final outcome">Result</a>
+    <a class="tag result" href="../../families/?filter=result" title="Result mission: judged only by the final state">Result</a>
     <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Organize Desk Zones</h1>
-  <p class="lead">Assign four desk objects to book-relative zones (behind, in front, left, right from the reader&#x27;s viewpoint) without disturbing the book or mat.</p>
+  <p class="lead">Place four desk objects into demonstrated book-relative zones (behind, in front, left, or right from the reader&#x27;s viewpoint) without moving the book or mat.</p>
   <div class="variant-switch" aria-label="Families in Organize"><a href="../organize-placement/">Organize Placement</a><a href="../organize-desk-zones/" aria-current="page">Organize Desk Zones</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>organize/desk_zones</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">2,735 steps (137 s) · 3 demos/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">2,735 steps (137 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (continuous control)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/organize-desk_zones">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,800 eps · 4.25 GB)</span></div></div>
   </div>
@@ -54,14 +54,14 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
+    <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
     <p>Held-out environment example: glue stick left, sharpener and wrench behind, tape in front of the open book across rearranged initial layouts. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="organize-desk-zones" data-label="Organize Desk Zones" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>Different scene · 2×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/organize_desk-inst-poster.jpg" src="../../media/organize_desk-inst.mp4" aria-label="Organize Desk Zones demonstration video"></video>
+        <figcaption>Instruction video <small>Different scene · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/organize_desk-inst-poster.jpg" src="../../media/organize_desk-inst.mp4" aria-label="Organize Desk Zones instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 2×</small></figcaption>
@@ -73,11 +73,11 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Mission requirements, scene transfer &amp; grading.</h2>
   <div class="spec-grid">
     <div class="spec-block"><h3>What the robot must do</h3><p>Place every object cleanly inside its instructed zone without crossing zone borders, touching another object, or shifting the book or mat.</p></div>
-    <div class="spec-block"><h3>What changes in the new scene</h3><p>The open book and zone mat shift as a coupled reference frame while initial object positions vary between instruction and test environments. Left and right are defined in the book reader&#x27;s frame rather than camera coordinates.</p></div>
-    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Every object must rest inside its assigned zone without crossing borders or contacting the book or other objects, with book and mat unmoved. Progress is the fraction of objects placed in their assigned zones.</p></div>
+    <div class="spec-block"><h3>What changes between instruction and test scenes</h3><p>The open book and zone mat shift together as one reference frame while initial object positions change between instruction and test scenes. Left and right follow the book reader&#x27;s frame rather than camera coordinates.</p></div>
+    <div class="spec-block"><h3>How rollouts are graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Every object must rest inside its assigned zone without crossing borders or contacting the book or other objects, with book and mat unmoved. Progress is the fraction of objects placed in their assigned zones.</p></div>
     <div class="spec-block"><h3>What is held out · HE · UC · HM</h3><p>Five specific object-to-zone pairs are held out from training (marker behind, glue stick behind, tape left, sharpener right, paintbrush in front). Every held-out mission requires at least one reserved pairing even though every object and zone is individually familiar. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   
@@ -85,7 +85,7 @@
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
-  <h2 id="scores-heading">Policy performance on Organize Desk Zones.</h2>
+  <h2 id="scores-heading">Baseline policy scores on Organize Desk Zones.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>

@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#wandwork">Wandwork</a> / <span>Wandwork Circling</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag process" href="../../families/?filter=process" title="Process task: order, direction, or trajectory also matters">Process</a>
+    <a class="tag process" href="../../families/?filter=process" title="Process mission: order, approach direction, or intermediate actions also matter">Process</a>
     <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Wandwork Circling</h1>
-  <p class="lead">Circle up to four target rune stones in sequence with the instructed turn count (1 or 2) and direction (CW or CCW), then re-dock the wand.</p>
+  <p class="lead">Circle up to four target rune stones in order with the demonstrated loop count (1 or 2 turns) and direction (clockwise or counterclockwise), then re-dock the wand.</p>
   <div class="variant-switch" aria-label="Families in Wandwork"><a href="../wandwork-route/">Wandwork Route</a><a href="../wandwork-circling/" aria-current="page">Wandwork Circling</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>wandwork/circling</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">2,711 steps (136 s) · 3 demos/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">2,711 steps (136 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (continuous control)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/wandwork-circling">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,650 eps · 5.19 GB)</span></div></div>
   </div>
@@ -54,14 +54,14 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
-    <p>Representative example: the wand executes signed local turns around rearranged rune stones while the fading trail leaves turn counts unreadable from the last frame. Both clips are 640 × 512 scripted oracle simulations.</p>
+    <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
+    <p>Representative example: the wand circles rearranged rune stones in the demonstrated order, direction, and loop count while the fading trail leaves those details unreadable from the final frame. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="wandwork-circling" data-label="Wandwork Circling" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>Different scene · 2.5×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/wand_circling-inst-poster.jpg" src="../../media/wand_circling-inst.mp4" aria-label="Wandwork Circling demonstration video"></video>
+        <figcaption>Instruction video <small>Different scene · 2.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/wand_circling-inst-poster.jpg" src="../../media/wand_circling-inst.mp4" aria-label="Wandwork Circling instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 2.5×</small></figcaption>
@@ -73,11 +73,11 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Mission requirements, scene transfer &amp; grading.</h2>
   <div class="spec-grid">
-    <div class="spec-block"><h3>What the robot must do</h3><p>Lift the wand from its holder, maintain board contact and continuous grip while executing local 360° loops within 75 mm of each target stone without touching stone collars, and return the wand to its holder.</p></div>
-    <div class="spec-block"><h3>What changes in the new scene</h3><p>Rune stones are scattered at new 2D coordinates (≥150 mm apart) between instruction and test boards. Rune identity links the two boards; stones illuminate upon completing their final required turn, but fading trails conceal order, turn count, and direction at rollout end.</p></div>
-    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Signed angular accumulation within each target stone&#x27;s 75 mm disk must match required turn count and direction, completed in exact mission order with zero full turns around non-targets, zero collar contacts, no mid-air drop (≥100 ms), and wand re-seated. Progress is the fraction of targets completed in order.</p></div>
+    <div class="spec-block"><h3>What the robot must do</h3><p>Lift the wand from its holder, keep tip contact and continuous grip while tracing 360° loops within 75 mm of each target stone without touching stone collars, and return the wand to its holder.</p></div>
+    <div class="spec-block"><h3>What changes between instruction and test scenes</h3><p>Rune stones are scattered at new 2D coordinates (≥150 mm apart) between instruction and test boards. Rune identity links the two boards; stones light up upon completing their final required turn, but fading trails conceal order, loop count, and direction at the end.</p></div>
+    <div class="spec-block"><h3>How rollouts are graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>The net turning angle within each target stone&#x27;s 75 mm disk must match the required loop count and direction (clockwise or counterclockwise), completed in exact mission order with zero full turns around non-targets, zero collar contacts, no mid-air drop (≥100 ms), and wand re-seated. Progress is the fraction of targets completed in order.</p></div>
     <div class="spec-block"><h3>What is held out · HE · UC · HM</h3><p>Runes r6 and r7 plus six directed consecutive action pairs (1 CCW turn on r_i immediately followed by 1 CW turn on r_(i+1 mod 6)) are excluded from training; every held-out mission includes at least one. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   
@@ -85,7 +85,7 @@
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
-  <h2 id="scores-heading">Policy performance on Wandwork Circling.</h2>
+  <h2 id="scores-heading">Baseline policy scores on Wandwork Circling.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>

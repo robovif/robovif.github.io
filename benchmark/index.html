@@ -39,27 +39,27 @@
   <div class="crumb"><a href="../">Home</a> / <span>Benchmark</span></div>
   <p class="eyebrow">Design, Evaluation &amp; Results</p>
   <h1>Benchmark Design &amp; Results</h1>
-  <p class="lead">How RoboVIF tests visual instruction following across new scenes and unseen missions, plus complete baseline tables for all 22 manipulation families (0–100 scale, one decimal).</p>
+  <p class="lead">Formal task structure, counterfactual evaluation protocol, and verified baseline results across all 22 manipulation families (0–100 scale, one decimal).</p>
 </section>
 
 <section id="taxonomy" class="wrap chapter" aria-labelledby="tax-h">
   <p class="eyebrow">01 / Benchmark Design &amp; Evaluation</p>
-  <h2 id="tax-h">How RoboVIF tests visual instruction following.</h2>
+  <h2 id="tax-h">How RoboVIF separates instruction following from scene memorization.</h2>
   <div class="taxonomy-grid">
     <article class="taxonomy-card accent">
       <div class="taxonomy-card-head">
-        <h3>Result Tasks (14 families)</h3>
-        <a class="tag result" href="../families/?filter=result" title="Result task: judged by the final outcome">Result</a>
+        <h3>Result Missions (14 families)</h3>
+        <a class="tag result" href="../families/?filter=result" title="Result mission: judged only by the final state">Result</a>
       </div>
-      <p>Success depends only on the settled final state of the scene. Watching the full demonstration still helps whenever the video shows a feasible build order or manipulation strategy.</p>
+      <p>Fulfillment depends only on the settled final state of the scene. Watching the full video still helps whenever the demonstration shows a workable build order or joint-adjustment sequence.</p>
     </article>
 
     <article class="taxonomy-card accent">
       <div class="taxonomy-card-head">
-        <h3>Process Tasks (8 families)</h3>
-        <a class="tag process" href="../families/?filter=process" title="Process task: order, direction, or trajectory also matters">Process</a>
+        <h3>Process Missions (8 families)</h3>
+        <a class="tag process" href="../families/?filter=process" title="Process mission: order, approach direction, or intermediate actions also matter">Process</a>
       </div>
-      <p>Success also depends on visiting order, direction, approach side, or hidden steps along the rollout—so conflicting demonstrations can finish in identical final scenes.</p>
+      <p>Fulfillment also constrains visiting order, approach direction, loop count, or intermediate actions—so conflicting instructions can finish in identical final scenes.</p>
     </article>
 
     <article class="taxonomy-card">
@@ -73,28 +73,28 @@
       <div class="taxonomy-card-head">
         <h3>Unseen Scenes, Missions &amp; Combos (HE / HM / UC)</h3>
       </div>
-      <p><strong>Unseen Scene (HE)</strong> tests trained missions in rearranged scenes (22 families). <strong>Unseen Mission (HM)</strong> tests brand-new missions absent from training in new scenes (22 families). <strong>Unseen Combo (UC)</strong> tests withheld recombinations of familiar parts (9 participating families). <a href="#splits">Split rules ↓</a></p>
+      <p><strong>Unseen Scene (HE)</strong> evaluates training missions in rearranged unseen scenes (22 families). <strong>Unseen Mission (HM)</strong> evaluates missions absent from both training trajectories and training instructions (22 families). <strong>Unseen Combo (UC)</strong> evaluates withheld recombinations of familiar training components (9 participating families). <a href="#splits">Split rules ↓</a></p>
     </article>
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
         <h3>Counterfactual Testing</h3>
       </div>
-      <p>Each test case fixes the robot's starting scene and pairs it with conflicting demonstrations filmed in separate scenes (3 per case in 21 families; 2 in Jump Start Basic; 4 in the multimodal Wandwork Circling study), capping blind guessing from the table alone at 1 in 3 (or 1 in 2).</p>
+      <p>Each test case fixes one execution scene and pairs it with mutually exclusive sibling demonstrations filmed in different scenes (3 per case in 21 families; 2 in Jump Start Basic; 4 in the multimodal Wandwork Circling study). Ignoring the video caps accuracy at 1/3 (or 1/2).</p>
     </article>
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
         <h3>Grading: Success, Confusion &amp; Progress</h3>
       </div>
-      <p>Every rollout is checked against all conflicting instructions for that test scene and marked as <strong>Success</strong>, <strong>Confusion</strong> (fulfilling one of the other instructions by mistake), or <strong>Fail</strong>, alongside a 0–100 <strong>Progress</strong> score (100.0 only on full success).</p>
+      <p>Every rollout is evaluated against all sibling missions for that test scene and classified as <strong>Success</strong>, <strong>Confusion</strong> (fulfilling a different sibling mission), or <strong>Fail</strong>, alongside a 0–100 <strong>Progress</strong> score (100.0 only on full success).</p>
     </article>
   </div>
 </section>
 
 <section id="splits" class="wrap chapter" aria-labelledby="splits-h">
   <p class="eyebrow">02 / Evaluation Splits &amp; Rules</p>
-  <h2 id="splits-h">How policies are tested and scored.</h2>
+  <h2 id="splits-h">Evaluation splits, observation boundaries, and step limits.</h2>
   <div class="table-scroll">
     <table>
       <thead><tr><th>Split</th><th>CLI key</th><th>Missions</th><th>Scenes</th><th>Role</th></tr></thead>
@@ -108,15 +108,15 @@
     </table>
   </div>
   <ul id="protocol" class="takeaways">
-    <li><strong>Observation-only video boundary:</strong> At reset, policies receive only the 224 × 224 20 fps RGB demonstration clip (no demonstrator actions, joint states, or text in the main video benchmark). At each control step, policies receive the 224 × 224 front camera image and 24-D robot state.</li>
-    <li><strong>Shared time budget:</strong> All conflicting demonstrations for a family share the same fixed 20 Hz step limit (3× the 95th-percentile oracle length, minimum 300 steps), so episode length never leaks which instruction was given.</li>
-    <li><strong>Verified solvability:</strong> Every published test case is oracle-checked so the scripted demonstrator solves all conflicting instructions for that scene without accidentally satisfying another one.</li>
+    <li><strong>Observation-only video boundary:</strong> At reset, policies receive only the 224 × 224, 20 fps RGB demonstration clip (no demonstrator actions, proprioception, or text in the video track). At each control step, policies receive the 224 × 224 front camera image and 24-D robot state.</li>
+    <li><strong>Shared step limit:</strong> All sibling demonstrations in a family share the same fixed 20 Hz step limit (3× the 95th-percentile oracle length, minimum 300 steps), so episode duration never leaks which mission was instructed.</li>
+    <li><strong>Oracle-verified admissibility:</strong> Every published test case is verified by a privileged-state oracle that fulfills each sibling mission without accidentally fulfilling any other sibling in that scene.</li>
   </ul>
 </section>
 
 <section id="results" class="wrap chapter" aria-labelledby="res-h">
   <p class="eyebrow">03 / Baseline Results</p>
-  <h2 id="res-h">How current policies perform across all 22 families.</h2>
+  <h2 id="res-h">Baseline scores across all 22 manipulation families.</h2>
   <p class="note" style="margin-top:8px">Results on a 0–100 scale as <span class="sr">Success</span> <span class="pg">(Progress)</span> across <strong>Unseen Scene (HE)</strong>, <strong>Unseen Mission (HM)</strong>, and <strong>Unseen Combo (UC)</strong>. Open any family below for paired videos and task rules.</p>
 
   <div data-tabs style="margin-top:18px">
@@ -202,7 +202,7 @@
 
 <section id="formats" class="wrap chapter no-border" aria-labelledby="fmt-h">
   <p class="eyebrow">04 / Instruction Format Comparisons</p>
-  <h2 id="fmt-h">Video vs. goal images, text, pointers, and multimodal inputs.</h2>
+  <h2 id="fmt-h">Controlled comparisons: goal images, technical language, pointers, schematics, and multimodal inputs.</h2>
   <p class="note" style="margin-top:8px">Hugging Face hosts standard video + ordinary language demonstrations; code recipes for generating additional instruction formats (goal images, technical language, schematics, pointers, multimodal) live in <a href="https://github.com/robovif/robovif/blob/main/docs/instruction_formats.md">docs/instruction_formats.md ↗</a>.</p>
   <div class="columns">
     <div>

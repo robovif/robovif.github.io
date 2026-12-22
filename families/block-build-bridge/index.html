@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#block-build">Block Build</a> / <span>Block Build Bridge</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag result" href="../../families/?filter=result" title="Result task: judged by the final outcome">Result</a>
+    <a class="tag result" href="../../families/?filter=result" title="Result mission: judged only by the final state">Result</a>
     <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Block Build Bridge</h1>
-  <p class="lead">Construct a multi-span block bridge matching instructed opening count (1–3), pier height (1–3 cubes), and beam color order.</p>
+  <p class="lead">Build a multi-span block bridge matching the demonstrated number of openings (1–3), pier height (1–3 cubes), and beam color order.</p>
   <div class="variant-switch" aria-label="Families in Block Build"><a href="../block-build-bridge/" aria-current="page">Block Build Bridge</a><a href="../block-build-castle/">Block Build Castle</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>block_build/bridge</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">4,255 steps (213 s) · 3 demos/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">4,255 steps (213 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (continuous control)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/block_build-bridge">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,793 eps · 7.10 GB)</span></div></div>
   </div>
@@ -54,14 +54,14 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
+    <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
     <p>Held-out environment example: two-opening, two-cube-pier bridge with slate blue then rust beams read from the reference house. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="block-build-bridge" data-label="Block Build Bridge" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>Different scene · 3×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/block_bridge-inst-poster.jpg" src="../../media/block_bridge-inst.mp4" aria-label="Block Build Bridge demonstration video"></video>
+        <figcaption>Instruction video <small>Different scene · 3×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/block_bridge-inst-poster.jpg" src="../../media/block_bridge-inst.mp4" aria-label="Block Build Bridge instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 3×</small></figcaption>
@@ -73,11 +73,11 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Mission requirements, scene transfer &amp; grading.</h2>
   <div class="spec-grid">
     <div class="spec-block"><h3>What the robot must do</h3><p>Stack support piers and lay colored beams across the building mat so every beam is stably supported at both ends, leaving unused blocks in the supply zone.</p></div>
-    <div class="spec-block"><h3>What changes in the new scene</h3><p>The building mat and loose block supply translate between environments without rotating; the reference house fixes the reading direction of the beam color sequence.</p></div>
-    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>The instructed bridge stands stably on the mat with every beam dual-supported and unused pieces apart in the supply area. Progress is the fraction of bridge pieces correctly placed and supported.</p></div>
+    <div class="spec-block"><h3>What changes between instruction and test scenes</h3><p>The building mat and loose block supply translate between environments without rotating; the reference house fixes the reading direction of the beam color sequence.</p></div>
+    <div class="spec-block"><h3>How rollouts are graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>The instructed bridge stands stably on the mat with every beam dual-supported and unused pieces apart in the supply area. Progress is the fraction of bridge pieces correctly placed and supported.</p></div>
     <div class="spec-block"><h3>What is held out · HE · HM</h3><p>Five directed adjacent beam-color pairs (read away from the reference house) are excluded from training. Because all 345 training-eligible missions appear in training, this family has no unseen-combination split. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   
@@ -85,7 +85,7 @@
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
-  <h2 id="scores-heading">Policy performance on Block Build Bridge.</h2>
+  <h2 id="scores-heading">Baseline policy scores on Block Build Bridge.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>

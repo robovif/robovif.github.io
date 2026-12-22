@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#train-cargo">Train Cargo</a> / <span>Train Cargo</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag process" href="../../families/?filter=process" title="Process task: order, direction, or trajectory also matters">Process</a>
+    <a class="tag process" href="../../families/?filter=process" title="Process mission: order, approach direction, or intermediate actions also matter">Process</a>
     <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Train Cargo</h1>
-  <p class="lead">Stack up to six top-labeled wooden crates onto rail cars in bottom-to-top order, where upper crates occlude every lower label.</p>
+  <p class="lead">Stack up to six top-labeled wooden crates onto rail cars in bottom-to-top order, where upper crates hide every lower color label at the end.</p>
   
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>train_cargo/load</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">1,641 steps (82 s) · 3 demos/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">1,641 steps (82 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (continuous control)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/train_cargo-load">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,800 eps · 3.14 GB)</span></div></div>
   </div>
@@ -54,14 +54,14 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
+    <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
     <p>Held-out environment example: car 1 stacks mustard yellow under rust; car 2 loads slate blue—demonstrated and executed across shifted table layouts. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="train-cargo" data-label="Train Cargo" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>Different scene · 1.5×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/train_cargo-inst-poster.jpg" src="../../media/train_cargo-inst.mp4" aria-label="Train Cargo demonstration video"></video>
+        <figcaption>Instruction video <small>Different scene · 1.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/train_cargo-inst-poster.jpg" src="../../media/train_cargo-inst.mp4" aria-label="Train Cargo instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 1.5×</small></figcaption>
@@ -73,11 +73,11 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Mission requirements, scene transfer &amp; grading.</h2>
   <div class="spec-grid">
     <div class="spec-block"><h3>What the robot must do</h3><p>Execute up to six precision pick-and-place moves (at most three crates per car) while leaving uninstructed crates undisturbed at their initial coordinates.</p></div>
-    <div class="spec-block"><h3>What changes in the new scene</h3><p>The train assembly and loose crate supply translate between environments without turning. Car identity is indexed relative to the locomotive rather than absolute table coordinates.</p></div>
-    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Every instructed crate must rest in its target car and stack slot within 7 mm in plan, 5 mm in height, and 8° tilt (covering any lower label cleanly), while unused crates stay within 3 mm plan / 1 mm height of start. Progress is the fraction of correctly placed and supported crates.</p></div>
+    <div class="spec-block"><h3>What changes between instruction and test scenes</h3><p>The train assembly and loose crate supply translate between environments without turning. Car identity is indexed relative to the locomotive rather than absolute table coordinates.</p></div>
+    <div class="spec-block"><h3>How rollouts are graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Every instructed crate must rest in its target car and stack slot within 7 mm in plan, 5 mm in height, and 8° tilt (covering any lower label cleanly), while unused crates stay within 3 mm plan / 1 mm height of start. Progress is the fraction of correctly placed and supported crates.</p></div>
     <div class="spec-block"><h3>What is held out · HE · UC · HM</h3><p>Five directed lower-to-upper crate-color support pairs are excluded from training (including temporary stacks). Training uses 1,800 distinct eligible missions, with 150 eligible missions withheld for unseen combinations. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   
@@ -85,7 +85,7 @@
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
-  <h2 id="scores-heading">Policy performance on Train Cargo.</h2>
+  <h2 id="scores-heading">Baseline policy scores on Train Cargo.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>

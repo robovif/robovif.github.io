@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#box-modules">Box Modules</a> / <span>Box Modules Advanced</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag result" href="../../families/?filter=result" title="Result task: judged by the final outcome">Result</a>
+    <a class="tag result" href="../../families/?filter=result" title="Result mission: judged only by the final state">Result</a>
     <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Box Modules Advanced</h1>
-  <p class="lead">Restack 10 identical open boxes across 5 columns (height ≤3, including empty columns) to realize the target profile.</p>
+  <p class="lead">Restack 10 identical open boxes across 5 columns (0–3 per column) to match the demonstrated column-height profile.</p>
   <div class="variant-switch" aria-label="Families in Box Modules"><a href="../box-modules-basic/">Box Modules Basic</a><a href="../box-modules-advanced/" aria-current="page">Box Modules Advanced</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>box_modules/advanced</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">2,335 steps (117 s) · 3 demos/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">2,335 steps (117 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (rotation inert)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/box_modules-advanced">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,800 eps · 0.77 GB)</span></div></div>
   </div>
@@ -54,14 +54,14 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
+    <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
     <p>Held-out environment example: restacking from 2 / 3 / 1 / 1 / 3 to 2 / 3 / 3 / 0 / 2 across scaled and translated 5-column kits. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="box-modules-advanced" data-label="Box Modules Advanced" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>Different scene · 1.5×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/box_hard-inst-poster.jpg" src="../../media/box_hard-inst.mp4" aria-label="Box Modules Advanced demonstration video"></video>
+        <figcaption>Instruction video <small>Different scene · 1.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/box_hard-inst-poster.jpg" src="../../media/box_hard-inst.mp4" aria-label="Box Modules Advanced instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 1.5×</small></figcaption>
@@ -73,11 +73,11 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Mission requirements, scene transfer &amp; grading.</h2>
   <div class="spec-grid">
     <div class="spec-block"><h3>What the robot must do</h3><p>Adapt pickup and placement coordinates to the test kit&#x27;s scale and offset to produce the exact 5-column height profile.</p></div>
-    <div class="spec-block"><h3>What changes in the new scene</h3><p>Both environments begin from the same starting height profile while sampling independent rigid-kit scale (0.9–1.1×) and ±20 mm horizontal translation jitter, invalidating raw coordinate replay.</p></div>
-    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Exact match of all occupied cells with every box released. Progress is target cells filled net of stack breakage.</p></div>
+    <div class="spec-block"><h3>What changes between instruction and test scenes</h3><p>Both environments begin from the same starting height profile while sampling independent rigid-kit scale (0.9–1.1×) and ±20 mm horizontal translation jitter, invalidating raw coordinate replay.</p></div>
+    <div class="spec-block"><h3>How rollouts are graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Exact match of all occupied cells with every box released. Progress is target cells filled net of stack breakage.</p></div>
     <div class="spec-block"><h3>What is held out · HE · HM</h3><p>Twenty of the 101 legal 5-column profiles are reserved for held-out missions (81 training profiles). Reserved targets may still occur as initial layouts in training. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   
@@ -85,7 +85,7 @@
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
-  <h2 id="scores-heading">Policy performance on Box Modules Advanced.</h2>
+  <h2 id="scores-heading">Baseline policy scores on Box Modules Advanced.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>

@@ -37,10 +37,10 @@ from data import (
 ASSET_VER = "v2-20261222b"
 
 _TAG_SPECS: dict[str, tuple[str, str, str, str]] = {
-    "Result": ("Result", "result", "result", "Result task: judged by the final outcome"),
-    "Result Mission": ("Result", "result", "result", "Result task: judged by the final outcome"),
-    "Process": ("Process", "process", "process", "Process task: order, direction, or trajectory also matters"),
-    "Process Mission": ("Process", "process", "process", "Process task: order, direction, or trajectory also matters"),
+    "Result": ("Result", "result", "result", "Result mission: judged only by the final state"),
+    "Result Mission": ("Result", "result", "result", "Result mission: judged only by the final state"),
+    "Process": ("Process", "process", "process", "Process mission: order, approach direction, or intermediate actions also matter"),
+    "Process Mission": ("Process", "process", "process", "Process mission: order, approach direction, or intermediate actions also matter"),
 }
 
 _ICON_PAPER = (
@@ -247,7 +247,7 @@ def render_homepage() -> str:
     <p class="affiliation">{escape(PAPER_AFFILIATION)}</p>
     <p class="author-notes"><sup>*</sup> Equal contribution · <sup>†</sup> Corresponding author</p>
   </div>
-  <p class="lead">A natural way to explain a task to a robot is to show it being done—conveying both what to achieve and how to do it. RoboVIF tests whether changing the demonstration changes the robot's behavior as intended, and whether that intent transfers to a new scene.</p>
+  <p class="lead">A visual demonstration can communicate both what to achieve and how to do it—including spatial and procedural details that are cumbersome to express in words. RoboVIF tests whether a robot infers the intended task from a video demonstration and fulfills it in a different scene.</p>
   <div class="mobile-picks" role="group" aria-label="Select showcase recording">
     <button type="button" aria-pressed="true">Block Build</button>
     <button type="button" aria-pressed="false">Wandwork</button>
@@ -259,7 +259,7 @@ def render_homepage() -> str:
       <figcaption><b><a href="families/block-build-bridge/">Block Build Bridge</a></b> <small>3×</small></figcaption>
     </figure>
     <figure>
-      <video muted playsinline loop preload="none" poster="media/wand_circling-exec-thumb.jpg" src="media/wand_circling-exec.mp4" aria-label="Scripted execution of Wandwork Circling executing signed loops around rune stones"></video>
+      <video muted playsinline loop preload="none" poster="media/wand_circling-exec-thumb.jpg" src="media/wand_circling-exec.mp4" aria-label="Scripted execution of Wandwork Circling tracing clockwise and counterclockwise loops around rune stones"></video>
       <figcaption><b><a href="families/wandwork-circling/">Wandwork Circling</a></b> <small>2.5×</small></figcaption>
     </figure>
     <figure>
@@ -288,8 +288,8 @@ def render_homepage() -> str:
 
 <section id="grounding" class="wrap chapter" aria-labelledby="ground-heading">
   <div class="intro">
-    <div><p class="eyebrow">01 / Ground, Don't Copy</p><h2 id="ground-heading">Follow the intent in a new scene—not the arm trajectory.</h2></div>
-    <p>A demonstration is filmed in one scene, while the robot acts in a rearranged scene where objects and targets have moved. Simply copying the arm trajectory misses completely—the policy must infer what the demonstration intends and re-ground it to its own environment.</p>
+    <div><p class="eyebrow">01 / Ground, Don't Copy</p><h2 id="ground-heading">Follow the task across a rearranged scene.</h2></div>
+    <p>Same mission, different object positions. Each video instruction is recorded in one scene while the robot acts in a rearranged test scene—so replaying demonstrated arm motions fails, and the policy must re-ground the demonstrated targets and relations to its own environment.</p>
   </div>
   <div class="picks" role="group" aria-label="Select new-scene transfer example">
     <button type="button" aria-pressed="true" data-family="touch-in-order-object"
@@ -298,7 +298,7 @@ def render_homepage() -> str:
       data-speed="1.5×"
       data-href="families/touch-in-order-object/"
       data-link-label="Inspect Touch in Order (Object) →"
-      data-note="Touch in Order (Object): press the same four toys in the demonstrated order after their table positions are shuffled.">
+      data-note="Touch in Order (Object): same four target toys and press order, while every toy moves to a new table position.">
       Touch in Order (Object)
     </button>
     <button type="button" aria-pressed="false" data-family="organize-placement"
@@ -307,7 +307,7 @@ def render_homepage() -> str:
       data-speed="2×"
       data-href="families/organize-placement/"
       data-link-label="Inspect Organize Placement →"
-      data-note="Organize Placement: match each object to its instructed container across a rearranged tabletop layout.">
+      data-note="Organize Placement: same four object-to-container assignments, while both loose objects and containers move to new table positions.">
       Organize Placement
     </button>
     <button type="button" aria-pressed="false" data-family="bookcase-shelves-basic"
@@ -316,16 +316,16 @@ def render_homepage() -> str:
       data-speed="2×"
       data-href="families/bookcase-shelves-basic/"
       data-link-label="Inspect Bookcase Shelves Basic →"
-      data-note="Bookcase Shelves Basic: install loose boards into the same shelf slots even after the cabinet's slot heights shift vertically.">
+      data-note="Bookcase Shelves Basic: same target shelf slots across the two columns, while the cabinet's slot heights shift vertically.">
       Bookcase Shelves Basic
     </button>
   </div>
-  <p aria-live="polite" id="ground-note" class="note" style="margin:14px 0 10px;color:var(--ink)">Touch in Order (Object): press the same four toys in the demonstrated order after their table positions are shuffled.</p>
+  <p aria-live="polite" id="ground-note" class="note" style="margin:14px 0 10px;color:var(--ink)">Touch in Order (Object): same four target toys and press order, while every toy moves to a new table position.</p>
   <div class="player" data-pair="grounding" data-label="new-scene transfer" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>One scene · <span class="pair-speed">1.5×</span></small></figcaption>
-        <video preload="none" muted playsinline poster="media/touch_object-inst-poster.jpg" src="media/touch_object-inst.mp4" aria-label="Demonstration video in source scene"></video>
+        <figcaption>Instruction video <small>Source scene · <span class="pair-speed">1.5×</span></small></figcaption>
+        <video preload="none" muted playsinline poster="media/touch_object-inst-poster.jpg" src="media/touch_object-inst.mp4" aria-label="Instruction video in source scene"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Rearranged test scene · <span class="pair-speed">1.5×</span></small></figcaption>
@@ -334,15 +334,15 @@ def render_homepage() -> str:
     </div>
   </div>
   <div class="under">
-    <p>Every RoboVIF evaluation pairs an observation-only demonstration video (no demonstrator actions or joint states) with a newly rearranged test scene.</p>
+    <p>Every RoboVIF evaluation pairs an observation-only video demonstration (no demonstrator actions or proprioception) with a rearranged test scene.</p>
     <a id="ground-link" href="families/touch-in-order-object/">Inspect Touch in Order (Object) →</a>
   </div>
 </section>
 
 <section id="result-vs-process" class="wrap chapter" aria-labelledby="rvp-heading">
   <div class="intro">
-    <div><p class="eyebrow">02 / Result &amp; Process Missions</p><h2 id="rvp-heading">What to achieve—and how to do it.</h2></div>
-    <p>In <strong>Result</strong> tasks (<a href="families/?filter=result">14 families</a>), the final outcome defines success—yet watching the full video still shows a feasible build order and strategy. In <strong>Process</strong> tasks (<a href="families/?filter=process">8 families</a>), order, direction, or hidden steps also matter, so different instructions can end in the exact same scene. Toggle between the final frame and the full video below.</p>
+    <div><p class="eyebrow">02 / Result &amp; Process Missions</p><h2 id="rvp-heading">When the final state defines the task—and when motion carries the task.</h2></div>
+    <p>In <strong>Result</strong> missions (<a href="families/?filter=result">14 families</a>), the final arrangement uniquely defines what to achieve, yet watching the full video still demonstrates a workable execution strategy (such as build order or joint adjustment). In <strong>Process</strong> missions (<a href="families/?filter=process">8 families</a>), order, approach direction, or intermediate actions matter: different missions can end in the exact same scene, so only the motion in the video specifies the task. Toggle between the final frame and the full video below.</p>
   </div>
   <div class="rvp-grid">
     <article class="rvp-col">
@@ -355,7 +355,7 @@ def render_homepage() -> str:
         <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/block_bridge-exec-poster.jpg" data-src="media/block_bridge-exec.mp4" data-label="Full video · 3×"></video>
         <div class="media-badge"><span class="rvp-mode-label">Final frame</span><span>640 × 512</span></div>
       </div>
-      <p class="rvp-desc">The final frame specifies the finished bridge, while the full video shows how to assemble piers and beams in a feasible order.</p>
+      <p class="rvp-desc">The final frame specifies the finished bridge (openings, pier height, and beam colors), while the full video shows a workable sequence for stacking piers before laying beams.</p>
       <div class="rvp-switch" role="group" aria-label="Toggle Block Build Bridge view">
         <button type="button" aria-pressed="true">Final frame</button>
         <button type="button" aria-pressed="false">Full video</button>
@@ -372,7 +372,7 @@ def render_homepage() -> str:
         <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/train_cargo-exec-poster.jpg" data-src="media/train_cargo-exec.mp4" data-label="Full video · 1.5×"></video>
         <div class="media-badge"><span class="rvp-mode-label">Final frame</span><span>640 × 512</span></div>
       </div>
-      <p class="rvp-desc">Upper crates conceal the color labels underneath at the end, so only the full video reveals the bottom-to-top stacking order.</p>
+      <p class="rvp-desc">Each crate's color label sits only on its top face, so upper crates hide lower labels in the final frame; only watching the video reveals which crate was loaded first.</p>
       <div class="rvp-switch" role="group" aria-label="Toggle Train Cargo view">
         <button type="button" aria-pressed="true">Final frame</button>
         <button type="button" aria-pressed="false">Full video</button>
@@ -389,57 +389,57 @@ def render_homepage() -> str:
         <video class="rvp-video" hidden muted playsinline controls preload="none" poster="media/wand_circling-exec-poster.jpg" data-src="media/wand_circling-exec.mp4" data-label="Full video · 2.5×"></video>
         <div class="media-badge"><span class="rvp-mode-label">Final frame</span><span>640 × 512</span></div>
       </div>
-      <p class="rvp-desc">Lit runes mark completed targets, but the fading trail leaves visiting order, turn count, and clockwise vs. counterclockwise direction invisible at the end.</p>
+      <p class="rvp-desc">Completed stones stay lit in the final frame, but the fading trail erases visiting order, loop count (1 or 2 turns), and direction (clockwise vs. counterclockwise).</p>
       <div class="rvp-switch" role="group" aria-label="Toggle Wandwork Circling view">
         <button type="button" aria-pressed="true">Final frame</button>
         <button type="button" aria-pressed="false">Full video</button>
       </div>
     </article>
   </div>
-  <p class="note" style="margin-top:18px">Even on Result tasks, watching the full video outperforms a final goal image when manipulation strategy matters—for example, Box Modules Basic unseen missions: 30.7 vs. 12.2. <a href="benchmark/#formats">Format comparisons →</a></p>
+  <p class="note" style="margin-top:18px">Even on Result missions, watching the full video outperforms a final goal image when execution strategy matters—for example, Box Modules Basic unseen missions: 30.7 vs. 12.2. <a href="benchmark/#formats">Format comparisons →</a></p>
 </section>
 
 <section id="missions" class="dark" aria-labelledby="pour-heading">
   <div class="wrap chapter no-border">
     <div class="intro">
-      <div><p class="eyebrow">03 / Counterfactual Evaluation</p><h2 id="pour-heading">Same starting table, different demonstrations.</h2></div>
-      <p>A robot can complete a familiar task without watching the video at all. Every RoboVIF test case fixes the robot's starting scene and pairs it with conflicting demonstrations recorded in rearranged scenes (3 per case in 21 families; 2 in Jump Start Basic). Changing the video must change the robot's behavior—guessing from the scene alone succeeds at most 1 in 3 times.</p>
+      <div><p class="eyebrow">03 / Counterfactual Evaluation</p><h2 id="pour-heading">One execution scene, three conflicting instructions.</h2></div>
+      <p>A robot can complete a familiar task without watching the demonstration at all. To test whether it actually follows the video, each test case fixes the robot's initial scene and pairs it with three conflicting demonstrations recorded in different scenes (two in Jump Start Basic). The shared starting scene does not determine what is required—changing the video must change the robot's behavior, and guessing from the scene alone succeeds at most 1/3 of the time.</p>
     </div>
-    <div class="picks" role="group" aria-label="Select conflicting demonstration for Pour Manner">
+    <div class="picks" role="group" aria-label="Select conflicting instruction for Pour Manner">
       <button type="button" aria-pressed="true" data-order="white-green"
         data-inst-src="media/pour_manner-inst.mp4" data-inst-poster="media/pour_manner-inst-poster.jpg"
         data-exec-src="media/pour_manner-exec.mp4" data-exec-poster="media/pour_manner-exec-poster.jpg"
-        data-note="Demonstration 1: pour white (corner) → green (corner) → blue (back) → yellow (back).">
+        data-note="Instruction 1: pour white (corner) → green (corner) → blue (back) → yellow (back).">
         <i class="dot"></i>White → <i class="dot green"></i>Green → <i class="dot blue"></i>Blue → <i class="dot yellow"></i>Yellow
       </button>
       <button type="button" aria-pressed="false" data-order="white-blue"
         data-inst-src="media/pour_manner_s1-inst.mp4" data-inst-poster="media/pour_manner_s1-inst-poster.jpg"
         data-exec-src="media/pour_manner_s1-exec.mp4" data-exec-poster="media/pour_manner_s1-exec-poster.jpg"
-        data-note="Demonstration 2: pour white (back) → blue (back) → yellow (corner) → green (back).">
+        data-note="Instruction 2: pour white (back) → blue (back) → yellow (corner) → green (back).">
         <i class="dot"></i>White → <i class="dot blue"></i>Blue → <i class="dot yellow"></i>Yellow → <i class="dot green"></i>Green
       </button>
       <button type="button" aria-pressed="false" data-order="yellow-blue"
         data-inst-src="media/pour_manner_s2-inst.mp4" data-inst-poster="media/pour_manner_s2-inst-poster.jpg"
         data-exec-src="media/pour_manner_s2-exec.mp4" data-exec-poster="media/pour_manner_s2-exec-poster.jpg"
-        data-note="Demonstration 3: pour yellow (back) → blue (corner) → green (corner) → white (far).">
+        data-note="Instruction 3: pour yellow (back) → blue (corner) → green (corner) → white (far).">
         <i class="dot yellow"></i>Yellow → <i class="dot blue"></i>Blue → <i class="dot green"></i>Green → <i class="dot"></i>White
       </button>
     </div>
-    <p aria-live="polite" id="change">Demonstration 1: pour white (corner) → green (corner) → blue (back) → yellow (back).</p>
+    <p aria-live="polite" id="change">Instruction 1: pour white (corner) → green (corner) → blue (back) → yellow (back).</p>
     <div class="player" data-pair="tea" data-label="Pour Manner counterfactual" data-autoplay="false">
       <div class="pair">
         <figure>
-          <figcaption>Demonstration video <small>Different scene · 2×</small></figcaption>
-          <video preload="none" muted playsinline poster="media/pour_manner-inst-poster.jpg" src="media/pour_manner-inst.mp4" aria-label="Pour Manner demonstration video in a different scene"></video>
+          <figcaption>Instruction video <small>Different scene · 2×</small></figcaption>
+          <video preload="none" muted playsinline poster="media/pour_manner-inst-poster.jpg" src="media/pour_manner-inst.mp4" aria-label="Pour Manner instruction video in a different scene"></video>
         </figure>
         <figure>
-          <figcaption>Robot execution <small>Fixed test table · 2×</small></figcaption>
+          <figcaption>Robot execution <small>Fixed test scene · 2×</small></figcaption>
           <video preload="none" muted playsinline poster="media/pour_manner-exec-poster.jpg" src="media/pour_manner-exec.mp4" aria-label="Pour Manner robot execution on fixed test table"></video>
         </figure>
       </div>
     </div>
     <div class="under">
-      <p>Same starting tray, three conflicting demonstrations: all finish with four full cups, so success requires matching both pouring order and spout side across rearranged scenes.</p>
+      <p>Read the target cup, order, and pouring side from motion. All three demonstrations end with four full cups on the same starting tray.</p>
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
         <a id="permalink" href="?order=white-green#missions">Copy pair link</a>
         <a href="families/pour-manner/">Pour Manner details →</a>
@@ -450,22 +450,22 @@ def render_homepage() -> str:
 
 <section id="families" class="wrap chapter" aria-labelledby="fam-heading">
   <div class="intro">
-    <div><p class="eyebrow">04 / The Benchmark</p><h2 id="fam-heading">22 manipulation families, over 10 million missions.</h2></div>
-    <p>Covering everyday object rearrangement, block assembly, pouring, drawing, articulated lamp adjustment, and more—each with a rearranged test scene, automated grading, and LeRobot v3.0 training data. <a href="families/">Browse filterable catalog →</a></p>
+    <div><p class="eyebrow">04 / 22 Manipulation Families</p><h2 id="fam-heading">22 manipulation families, over 10 million missions.</h2></div>
+    <p>12 family groups spanning object rearrangement, block assembly, pouring, marker coloring, wand tracing, clamp sequencing, shelf placement, lamp adjustment, and paper cutting—each with automated grading and LeRobot v3.0 training data. <a href="families/">Browse filterable catalog →</a></p>
   </div>
   <div class="home-groups">{''.join(group_cards)}</div>
 </section>
 
 <section id="results" class="wrap chapter" aria-labelledby="results-heading">
   <div class="intro">
-    <div><p class="eyebrow">05 / Key Findings</p><h2 id="results-heading">What current robot policies can—and cannot—follow.</h2></div>
-    <p>We evaluated five policy families across 22 tasks (39,252 training episodes) on new scenes, unseen missions, and novel recombinations of familiar parts. <a href="benchmark/#results">All 22-family tables →</a></p>
+    <div><p class="eyebrow">05 / Key Findings</p><h2 id="results-heading">Baseline performance across unseen scenes and unseen missions.</h2></div>
+    <p>Five representative policy families evaluated across all 22 manipulation families (39,252 training episodes) on held-out scenes, held-out missions, and unseen combinations of training components. <a href="benchmark/#results">All 22-family tables →</a></p>
   </div>
   <div class="stat-strip" aria-label="Benchmark scale summary">
     <div><div class="stat-val">22</div><div class="stat-lbl">Manipulation families (<a href="families/?filter=result">14 Result</a> · <a href="families/?filter=process">8 Process</a>)</div></div>
     <div><div class="stat-val">&gt;10M</div><div class="stat-lbl">Distinct missions (17 discrete + 5 continuous families)</div></div>
     <div><div class="stat-val">39,252</div><div class="stat-lbl">Valid LeRobot v3.0 training episodes (63.27 GB; <a href="guide/#datasets">40,501 total on HF</a>)</div></div>
-    <div><div class="stat-val">3×</div><div class="stat-lbl">Conflicting demos per test scene (<a href="benchmark/#taxonomy">2×</a> in Jump Start Basic)</div></div>
+    <div><div class="stat-val">3×</div><div class="stat-lbl">Conflicting instructions per test scene (<a href="benchmark/#taxonomy">2×</a> in Jump Start Basic)</div></div>
   </div>
 
   <div style="margin-top:28px">
@@ -490,10 +490,10 @@ def render_homepage() -> str:
     </div>
     <p class="table-caption">Macro mean averages paired Basic/Advanced variants first (matching paper Table 1). †Zero-shot VLM agent (Qwen3.8-Flash) runs 10 unseen-mission cases per family (1 demo each). <a href="benchmark/#results">Inspect all 22 rows &amp; format studies →</a></p>
     <ul class="takeaways">
-      <li><strong>Generalizing to new scenes is much easier than generalizing to new missions:</strong> A compact behavior-cloning policy trained on RoboVIF (BC-Aux) leads overall on video (49.2 unseen scenes), drops to 37.1 on unseen missions, and falls to 18.2 when recombining familiar parts into unseen combinations (X-VLA: 1.9).</li>
-      <li><strong>Video beats final goal images and ordinary words when strategy or spatial precision matters:</strong> Full video outperforms last-frame goal images when strategy matters (Box Modules Basic unseen missions: 30.7 vs. 12.2) and wins on identical spatial targets (X-VLA Touch Spatial unseen scenes: 94.6 vs. 5.4), while ordinary text works well when targets have unambiguous names (Touch Object unseen scenes: 100.0 vs. 2.0).</li>
-      <li><strong>Precise technical language narrows the gap to video—and pairing channels helps when they complement each other:</strong> Coordinate-level text lifts Paper Cut Basic unseen missions from 3.6 to 66.7 (video: 71.3), and combining video + text on Wandwork Circling reaches 64.0 on unseen scenes versus 29.0 for text alone and 0.0 for video alone.</li>
-      <li><strong>Seeing a new instruction format is not enough to transfer to it:</strong> Controlled studies with pointing cues, schematic drawings, and a zero-shot VLM agent separate learning an instruction format from transferring to it—and interpreting a mission from executing it.</li>
+      <li><strong>Unseen missions are much harder than unseen scenes:</strong> A compact behavior-cloning policy trained on RoboVIF (BC-Aux) leads overall with video instructions (49.2 on unseen scenes), drops to 37.1 on unseen missions, and falls to 18.2 on unseen combinations of familiar components (X-VLA: 1.9).</li>
+      <li><strong>Video outperforms goal images and ordinary language when execution strategy or spatial identity matters:</strong> Full video beats final goal images when action order matters (Box Modules Basic unseen missions: 30.7 vs. 12.2) and beats ordinary text on identical spatial targets (X-VLA Touch Spatial unseen scenes: 94.6 vs. 5.4), while ordinary language works well when targets have distinct names (Touch Object unseen scenes: 100.0 vs. 2.0).</li>
+      <li><strong>Technical language narrows the gap to video, and multimodal inputs combine complementary cues:</strong> Specifying exact coordinates lifts Paper Cut Basic unseen missions from 3.6 to 66.7 (video: 71.3), and pairing video with language on Wandwork Circling reaches 64.0 on unseen scenes versus 29.0 for language alone and 0.0 for video alone.</li>
+      <li><strong>Learning an instruction format differs from zero-shot transfer to a new format:</strong> Controlled studies with pointer videos, schematic diagrams, and a zero-shot VLM agent show that policies trained on robot video fail to transfer directly to pointer cues (0.0–1.3) even when they can learn pointer instructions from scratch (86.7 / 79.3), separating mission interpretation from motor execution.</li>
     </ul>
   </div>
 </section>
@@ -562,7 +562,7 @@ def render_families_catalog() -> str:
                 f'<h4><a href="{slug}/">{escape(f["name"])}</a></h4>'
                 f'<p>{escape(f["summary"])}</p>'
                 f'<div class="fam-meta-inline"><span><code>{escape(f["cli_key"])}</code></span>'
-                f'<span>{f["k"]} demos/scene</span></div>'
+                f'<span>{f["k"]} instructions/case</span></div>'
                 f'</div>'
                 f'</article>'
             )
@@ -581,10 +581,10 @@ def render_families_catalog() -> str:
   <div class="crumb"><a href="../">Home</a> / <span>Families</span></div>
   <p class="eyebrow">Task Catalog</p>
   <h1>22 Manipulation Families</h1>
-  <p class="lead">Browse by task type. Open any family for paired 640 × 512 demonstration and test-scene videos, task rules, and baseline results.</p>
-  <div class="taxonomy-legend" aria-label="Task type legend">
-    <span class="taxonomy-legend-item">{_tag_link(r, "Result", same_page_families=True)} <span>Judged by final outcome (14)</span></span>
-    <span class="taxonomy-legend-item">{_tag_link(r, "Process", same_page_families=True)} <span>Order, direction, or trajectory also matters (8)</span></span>
+  <p class="lead">Browse by mission type (Result vs. Process). Open any family for paired 640 × 512 instruction and execution videos, scene-transfer rules, grading criteria, and baseline results.</p>
+  <div class="taxonomy-legend" aria-label="Mission type legend">
+    <span class="taxonomy-legend-item">{_tag_link(r, "Result", same_page_families=True)} <span>Judged only by final state (14)</span></span>
+    <span class="taxonomy-legend-item">{_tag_link(r, "Process", same_page_families=True)} <span>Order, approach direction, or intermediate actions also matter (8)</span></span>
     <a class="taxonomy-legend-link" href="../benchmark/#taxonomy">Benchmark design &amp; evaluation →</a>
   </div>
   <div class="filter-bar fam-filters" role="group" aria-label="Filter families">
@@ -653,7 +653,7 @@ def render_family_page(idx: int) -> str:
   {variant_html}
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>{escape(f['cli_key'])}</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">{f['budget']:,} steps ({f['budget']/20:.0f} s) · {f['k']} demos/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">{f['budget']:,} steps ({f['budget']/20:.0f} s) · {f['k']} instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">{escape(f['end_effector'])}</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="{hf_url}">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">({escape(f['train_eps'])} eps · {escape(f['size_gb'])} GB)</span></div></div>
   </div>
@@ -661,14 +661,14 @@ def render_family_page(idx: int) -> str:
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
+    <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
     <p>{escape(f['example_caption'])} Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="{slug}" data-label="{escape(f['name'])}" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>Different scene · {escape(f['speed_label'])}</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/{f['media_key']}-inst-poster.jpg" src="../../media/{f['media_key']}-inst.mp4" aria-label="{escape(f['name'])} demonstration video"></video>
+        <figcaption>Instruction video <small>Different scene · {escape(f['speed_label'])}</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/{f['media_key']}-inst-poster.jpg" src="../../media/{f['media_key']}-inst.mp4" aria-label="{escape(f['name'])} instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · {escape(f['speed_label'])}</small></figcaption>
@@ -680,11 +680,11 @@ def render_family_page(idx: int) -> str:
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Mission requirements, scene transfer &amp; grading.</h2>
   <div class="spec-grid">
     <div class="spec-block"><h3>What the robot must do</h3><p>{escape(f['robot_must_do'])}</p></div>
-    <div class="spec-block"><h3>What changes in the new scene</h3><p>{escape(f['environment_transfer'])}</p></div>
-    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>{escape(f['success_and_progress'])}</p></div>
+    <div class="spec-block"><h3>What changes between instruction and test scenes</h3><p>{escape(f['environment_transfer'])}</p></div>
+    <div class="spec-block"><h3>How rollouts are graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>{escape(f['success_and_progress'])}</p></div>
     <div class="spec-block"><h3>What is held out · {splits_badge}</h3><p>{escape(f['held_out_rule'])} <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   {caveat_html}
@@ -692,7 +692,7 @@ def render_family_page(idx: int) -> str:
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
-  <h2 id="scores-heading">Policy performance on {escape(f['name'])}.</h2>
+  <h2 id="scores-heading">Baseline policy scores on {escape(f['name'])}.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>
@@ -834,27 +834,27 @@ def render_benchmark_page() -> str:
   <div class="crumb"><a href="../">Home</a> / <span>Benchmark</span></div>
   <p class="eyebrow">Design, Evaluation &amp; Results</p>
   <h1>Benchmark Design &amp; Results</h1>
-  <p class="lead">How RoboVIF tests visual instruction following across new scenes and unseen missions, plus complete baseline tables for all 22 manipulation families (0–100 scale, one decimal).</p>
+  <p class="lead">Formal task structure, counterfactual evaluation protocol, and verified baseline results across all 22 manipulation families (0–100 scale, one decimal).</p>
 </section>
 
 <section id="taxonomy" class="wrap chapter" aria-labelledby="tax-h">
   <p class="eyebrow">01 / Benchmark Design &amp; Evaluation</p>
-  <h2 id="tax-h">How RoboVIF tests visual instruction following.</h2>
+  <h2 id="tax-h">How RoboVIF separates instruction following from scene memorization.</h2>
   <div class="taxonomy-grid">
     <article class="taxonomy-card accent">
       <div class="taxonomy-card-head">
-        <h3>Result Tasks (14 families)</h3>
+        <h3>Result Missions (14 families)</h3>
         {_tag_link(r, "Result")}
       </div>
-      <p>Success depends only on the settled final state of the scene. Watching the full demonstration still helps whenever the video shows a feasible build order or manipulation strategy.</p>
+      <p>Fulfillment depends only on the settled final state of the scene. Watching the full video still helps whenever the demonstration shows a workable build order or joint-adjustment sequence.</p>
     </article>
 
     <article class="taxonomy-card accent">
       <div class="taxonomy-card-head">
-        <h3>Process Tasks (8 families)</h3>
+        <h3>Process Missions (8 families)</h3>
         {_tag_link(r, "Process")}
       </div>
-      <p>Success also depends on visiting order, direction, approach side, or hidden steps along the rollout—so conflicting demonstrations can finish in identical final scenes.</p>
+      <p>Fulfillment also constrains visiting order, approach direction, loop count, or intermediate actions—so conflicting instructions can finish in identical final scenes.</p>
     </article>
 
     <article class="taxonomy-card">
@@ -868,28 +868,28 @@ def render_benchmark_page() -> str:
       <div class="taxonomy-card-head">
         <h3>Unseen Scenes, Missions &amp; Combos (HE / HM / UC)</h3>
       </div>
-      <p><strong>Unseen Scene (HE)</strong> tests trained missions in rearranged scenes (22 families). <strong>Unseen Mission (HM)</strong> tests brand-new missions absent from training in new scenes (22 families). <strong>Unseen Combo (UC)</strong> tests withheld recombinations of familiar parts (9 participating families). <a href="#splits">Split rules ↓</a></p>
+      <p><strong>Unseen Scene (HE)</strong> evaluates training missions in rearranged unseen scenes (22 families). <strong>Unseen Mission (HM)</strong> evaluates missions absent from both training trajectories and training instructions (22 families). <strong>Unseen Combo (UC)</strong> evaluates withheld recombinations of familiar training components (9 participating families). <a href="#splits">Split rules ↓</a></p>
     </article>
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
         <h3>Counterfactual Testing</h3>
       </div>
-      <p>Each test case fixes the robot's starting scene and pairs it with conflicting demonstrations filmed in separate scenes (3 per case in 21 families; 2 in Jump Start Basic; 4 in the multimodal Wandwork Circling study), capping blind guessing from the table alone at 1 in 3 (or 1 in 2).</p>
+      <p>Each test case fixes one execution scene and pairs it with mutually exclusive sibling demonstrations filmed in different scenes (3 per case in 21 families; 2 in Jump Start Basic; 4 in the multimodal Wandwork Circling study). Ignoring the video caps accuracy at 1/3 (or 1/2).</p>
     </article>
 
     <article class="taxonomy-card">
       <div class="taxonomy-card-head">
         <h3>Grading: Success, Confusion &amp; Progress</h3>
       </div>
-      <p>Every rollout is checked against all conflicting instructions for that test scene and marked as <strong>Success</strong>, <strong>Confusion</strong> (fulfilling one of the other instructions by mistake), or <strong>Fail</strong>, alongside a 0–100 <strong>Progress</strong> score (100.0 only on full success).</p>
+      <p>Every rollout is evaluated against all sibling missions for that test scene and classified as <strong>Success</strong>, <strong>Confusion</strong> (fulfilling a different sibling mission), or <strong>Fail</strong>, alongside a 0–100 <strong>Progress</strong> score (100.0 only on full success).</p>
     </article>
   </div>
 </section>
 
 <section id="splits" class="wrap chapter" aria-labelledby="splits-h">
   <p class="eyebrow">02 / Evaluation Splits &amp; Rules</p>
-  <h2 id="splits-h">How policies are tested and scored.</h2>
+  <h2 id="splits-h">Evaluation splits, observation boundaries, and step limits.</h2>
   <div class="table-scroll">
     <table>
       <thead><tr><th>Split</th><th>CLI key</th><th>Missions</th><th>Scenes</th><th>Role</th></tr></thead>
@@ -903,15 +903,15 @@ def render_benchmark_page() -> str:
     </table>
   </div>
   <ul id="protocol" class="takeaways">
-    <li><strong>Observation-only video boundary:</strong> At reset, policies receive only the 224 × 224 20 fps RGB demonstration clip (no demonstrator actions, joint states, or text in the main video benchmark). At each control step, policies receive the 224 × 224 front camera image and 24-D robot state.</li>
-    <li><strong>Shared time budget:</strong> All conflicting demonstrations for a family share the same fixed 20 Hz step limit (3× the 95th-percentile oracle length, minimum 300 steps), so episode length never leaks which instruction was given.</li>
-    <li><strong>Verified solvability:</strong> Every published test case is oracle-checked so the scripted demonstrator solves all conflicting instructions for that scene without accidentally satisfying another one.</li>
+    <li><strong>Observation-only video boundary:</strong> At reset, policies receive only the 224 × 224, 20 fps RGB demonstration clip (no demonstrator actions, proprioception, or text in the video track). At each control step, policies receive the 224 × 224 front camera image and 24-D robot state.</li>
+    <li><strong>Shared step limit:</strong> All sibling demonstrations in a family share the same fixed 20 Hz step limit (3× the 95th-percentile oracle length, minimum 300 steps), so episode duration never leaks which mission was instructed.</li>
+    <li><strong>Oracle-verified admissibility:</strong> Every published test case is verified by a privileged-state oracle that fulfills each sibling mission without accidentally fulfilling any other sibling in that scene.</li>
   </ul>
 </section>
 
 <section id="results" class="wrap chapter" aria-labelledby="res-h">
   <p class="eyebrow">03 / Baseline Results</p>
-  <h2 id="res-h">How current policies perform across all 22 families.</h2>
+  <h2 id="res-h">Baseline scores across all 22 manipulation families.</h2>
   <p class="note" style="margin-top:8px">Results on a 0–100 scale as <span class="sr">Success</span> <span class="pg">(Progress)</span> across <strong>Unseen Scene (HE)</strong>, <strong>Unseen Mission (HM)</strong>, and <strong>Unseen Combo (UC)</strong>. Open any family below for paired videos and task rules.</p>
 
   <div data-tabs style="margin-top:18px">
@@ -997,7 +997,7 @@ def render_benchmark_page() -> str:
 
 <section id="formats" class="wrap chapter no-border" aria-labelledby="fmt-h">
   <p class="eyebrow">04 / Instruction Format Comparisons</p>
-  <h2 id="fmt-h">Video vs. goal images, text, pointers, and multimodal inputs.</h2>
+  <h2 id="fmt-h">Controlled comparisons: goal images, technical language, pointers, schematics, and multimodal inputs.</h2>
   <p class="note" style="margin-top:8px">Hugging Face hosts standard video + ordinary language demonstrations; code recipes for generating additional instruction formats (goal images, technical language, schematics, pointers, multimodal) live in <a href="{INSTRUCTION_FORMATS_DOC_URL}">docs/instruction_formats.md ↗</a>.</p>
   <div class="columns">
     <div>
@@ -1102,12 +1102,12 @@ def render_guide_page() -> str:
   <div class="crumb"><a href="../">Home</a> / <span>Quickstart &amp; Data</span></div>
   <p class="eyebrow">Code &amp; Datasets</p>
   <h1>Quickstart &amp; 22-Family Datasets</h1>
-  <p class="lead">Start in four steps: install the simulator, load the 22 Hugging Face datasets, evaluate a policy, or generate additional instruction formats in the <a href="{GITHUB_REPO_URL}">GitHub codebase ↗</a>.</p>
+  <p class="lead">Install the simulator, load the 22 Hugging Face datasets in LeRobot v3.0 format, run policy evaluation, or generate additional instruction formats in the <a href="{GITHUB_REPO_URL}">GitHub codebase ↗</a>.</p>
 </section>
 
 <section id="quickstart" class="wrap chapter" aria-labelledby="qs-h">
   <p class="eyebrow">01 / Install &amp; Evaluate</p>
-  <h2 id="qs-h">Docker setup &amp; evaluation CLI.</h2>
+  <h2 id="qs-h">Container setup and evaluation CLI.</h2>
   <div class="columns">
     <div id="install">
       <h3>Container setup</h3>

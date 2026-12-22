@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#desk-lamp">Desk Lamp</a> / <span>Desk Lamp Basic</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag result" href="../../families/?filter=result" title="Result task: judged by the final outcome">Result</a>
+    <a class="tag result" href="../../families/?filter=result" title="Result mission: judged only by the final state">Result</a>
     <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Desk Lamp Basic</h1>
-  <p class="lead">Nudge a friction-jointed planar desk lamp (3 active hinges) with a pointer ball to a continuous head height and beam direction.</p>
+  <p class="lead">Nudge a planar 3-hinge desk lamp with a pointer ball to a demonstrated continuous head height and beam direction.</p>
   <div class="variant-switch" aria-label="Families in Desk Lamp"><a href="../desk-lamp-basic/" aria-current="page">Desk Lamp Basic</a><a href="../desk-lamp-advanced/">Desk Lamp Advanced</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>desk_lamp/basic</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">1,566 steps (78 s) · 3 demos/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">1,566 steps (78 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Contact pointer (rotation and tool inert)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/desk_lamp-basic">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,800 eps · 0.32 GB)</span></div></div>
   </div>
@@ -54,14 +54,14 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
+    <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
     <p>Held-out environment example: planar 3-hinge lamp nudged to matching head height and beam elevation across distinct visual finishes. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="desk-lamp-basic" data-label="Desk Lamp Basic" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>Different scene · 1.5×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/lamp_basic-inst-poster.jpg" src="../../media/lamp_basic-inst.mp4" aria-label="Desk Lamp Basic demonstration video"></video>
+        <figcaption>Instruction video <small>Different scene · 1.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/lamp_basic-inst-poster.jpg" src="../../media/lamp_basic-inst.mp4" aria-label="Desk Lamp Basic instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 1.5×</small></figcaption>
@@ -73,11 +73,11 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Mission requirements, scene transfer &amp; grading.</h2>
   <div class="spec-grid">
     <div class="spec-block"><h3>What the robot must do</h3><p>Drive the pointer ball into contact with the lamp links and shade until the settled head lies within 30 mm in height and 15° in beam direction.</p></div>
-    <div class="spec-block"><h3>What changes in the new scene</h3><p>Two joints are locked so the lamp moves in a plane; instruction and test environments preserve the mechanism geometry and initial pose while varying room/lamp color finishes across six schemes.</p></div>
-    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Settled head height within 30 mm and beam direction within 15° of target regardless of which joint angles realize that head pose. Progress is the evaluator&#x27;s continuous closeness score.</p></div>
+    <div class="spec-block"><h3>What changes between instruction and test scenes</h3><p>Two joints are locked so the lamp moves in a plane; instruction and test environments preserve the mechanism geometry and initial pose while varying room/lamp color finishes across six schemes.</p></div>
+    <div class="spec-block"><h3>How rollouts are graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Settled head height within 30 mm and beam direction within 15° of target regardless of which joint angles realize that head pose. Progress is the evaluator&#x27;s continuous closeness score.</p></div>
     <div class="spec-block"><h3>What is held out · HE · HM</h3><p>Held-out missions are sampled from reserved goal-space cells strictly outside every training goal&#x27;s 30 mm / 15° success region (with a guard band). Validation and held-out environments reuse exact training goals under held-out finishes. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   <div class="callout"><strong>Note:</strong> On Desk Lamp Basic HE, video exceeds goal-image conditioning by +8.4 points for BC-Aux (57.3 vs. 48.4), and remains ahead of both ordinary and technical language on HE and HM.</div>
@@ -85,7 +85,7 @@
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
-  <h2 id="scores-heading">Policy performance on Desk Lamp Basic.</h2>
+  <h2 id="scores-heading">Baseline policy scores on Desk Lamp Basic.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>

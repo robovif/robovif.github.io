@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#organize">Organize</a> / <span>Organize Placement</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag result" href="../../families/?filter=result" title="Result task: judged by the final outcome">Result</a>
+    <a class="tag result" href="../../families/?filter=result" title="Result mission: judged only by the final state">Result</a>
     <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Organize Placement</h1>
-  <p class="lead">Transfer four object-to-receptacle assignments from a demonstration to a rearranged table (9.87M mission space).</p>
+  <p class="lead">Place four everyday objects into their demonstrated containers on a rearranged table (9.87M distinct missions).</p>
   <div class="variant-switch" aria-label="Families in Organize"><a href="../organize-placement/" aria-current="page">Organize Placement</a><a href="../organize-desk-zones/">Organize Desk Zones</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>organize/copy_placement</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">2,085 steps (104 s) · 3 demos/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">2,085 steps (104 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (continuous control)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/organize-copy_placement">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,800 eps · 4.77 GB)</span></div></div>
   </div>
@@ -54,14 +54,14 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
+    <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
     <p>Held-out environment example: orange → cork mat, pliers → wooden tray, screwdriver → white plate, tape → shallow bowl across two distinct layouts. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="organize-placement" data-label="Organize Placement" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>Different scene · 2×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/organize_copy-inst-poster.jpg" src="../../media/organize_copy-inst.mp4" aria-label="Organize Placement demonstration video"></video>
+        <figcaption>Instruction video <small>Different scene · 2×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/organize_copy-inst-poster.jpg" src="../../media/organize_copy-inst.mp4" aria-label="Organize Placement instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 2×</small></figcaption>
@@ -73,11 +73,11 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Mission requirements, scene transfer &amp; grading.</h2>
   <div class="spec-grid">
-    <div class="spec-block"><h3>What the robot must do</h3><p>Grasp, transport, and release all four objects into their instructed receptacles regardless of placement order.</p></div>
-    <div class="spec-block"><h3>What changes in the new scene</h3><p>All loose objects and receptacles are repositioned between the instruction and test tables. Receptacle identity—not image coordinates—defines the target correspondence.</p></div>
-    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Success requires each object to rest inside its assigned receptacle; on flat receptacles (placemat, cutting board), the full projected footprint must lie inside the usable surface with lowest point within 2 mm of the top. Progress is the fraction of correctly placed objects.</p></div>
+    <div class="spec-block"><h3>What the robot must do</h3><p>Grasp, carry, and release all four objects into their demonstrated containers in any order.</p></div>
+    <div class="spec-block"><h3>What changes between instruction and test scenes</h3><p>All loose objects and containers move to new table positions between the instruction and test scenes. Container identity—not image coordinates—defines where each object belongs.</p></div>
+    <div class="spec-block"><h3>How rollouts are graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Success requires every object to rest inside its assigned container; on flat surfaces (placemat, cutting board), the full projected footprint must lie inside the usable surface with its lowest point within 2 mm of the top. Progress is the fraction of correctly placed objects.</p></div>
     <div class="spec-block"><h3>What is held out · HE · UC · HM</h3><p>Five object kinds (pear, banana, hammer, strawberry, grapes) and two receptacles (fabric placemat, cutting board) are excluded from training; every held-out mission includes at least one held-out receptacle. 150 training-eligible missions are reserved as the unseen-combination pool. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   
@@ -85,7 +85,7 @@
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
-  <h2 id="scores-heading">Policy performance on Organize Placement.</h2>
+  <h2 id="scores-heading">Baseline policy scores on Organize Placement.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>

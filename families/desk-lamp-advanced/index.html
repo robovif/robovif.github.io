@@ -38,15 +38,15 @@
 <section class="page-head wrap">
   <div class="crumb"><a href="../../">Home</a> / <a href="../">Families</a> / <a href="../#desk-lamp">Desk Lamp</a> / <span>Desk Lamp Advanced</span></div>
   <div class="tags" style="margin-bottom:10px">
-    <a class="tag result" href="../../families/?filter=result" title="Result task: judged by the final outcome">Result</a>
+    <a class="tag result" href="../../families/?filter=result" title="Result mission: judged only by the final state">Result</a>
     <a class="taxonomy-ref" href="../../benchmark/#taxonomy">Benchmark design &amp; splits →</a>
   </div>
   <h1>Desk Lamp Advanced</h1>
-  <p class="lead">Adjust a full 5-hinge desk lamp (including base yaw and lateral head motion) with a pointer ball to a 3D head height and beam aim.</p>
+  <p class="lead">Nudge a full 5-hinge desk lamp (including base yaw and lateral head motion) with a pointer ball to a demonstrated 3D head height and beam direction.</p>
   <div class="variant-switch" aria-label="Families in Desk Lamp"><a href="../desk-lamp-basic/">Desk Lamp Basic</a><a href="../desk-lamp-advanced/" aria-current="page">Desk Lamp Advanced</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>desk_lamp/advanced</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Time limit &amp; demos</a></div><div class="meta-v">1,344 steps (67 s) · 3 demos/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">1,344 steps (67 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Contact pointer (rotation and tool inert)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/desk_lamp-advanced">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,800 eps · 0.26 GB)</span></div></div>
   </div>
@@ -54,14 +54,14 @@
 
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
-    <div><p class="eyebrow">Paired Demonstration &amp; Execution</p><h2 id="media-heading">Demonstration video vs. test-scene execution.</h2></div>
+    <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
     <p>Representative 5-hinge desk lamp example: staged arm reconfiguration and head aiming across distinct visual finish schemes. Both clips are 640 × 512 scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="desk-lamp-advanced" data-label="Desk Lamp Advanced" data-autoplay="false">
     <div class="pair">
       <figure>
-        <figcaption>Demonstration video <small>Different scene · 1.5×</small></figcaption>
-        <video preload="none" muted playsinline poster="../../media/lamp_hard-inst-poster.jpg" src="../../media/lamp_hard-inst.mp4" aria-label="Desk Lamp Advanced demonstration video"></video>
+        <figcaption>Instruction video <small>Different scene · 1.5×</small></figcaption>
+        <video preload="none" muted playsinline poster="../../media/lamp_hard-inst-poster.jpg" src="../../media/lamp_hard-inst.mp4" aria-label="Desk Lamp Advanced instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 1.5×</small></figcaption>
@@ -73,11 +73,11 @@
 
 <section class="wrap chapter" aria-labelledby="spec-heading">
   <p class="eyebrow">Task Specification</p>
-  <h2 id="spec-heading">Task rules, scene transfer &amp; evaluation.</h2>
+  <h2 id="spec-heading">Mission requirements, scene transfer &amp; grading.</h2>
   <div class="spec-grid">
     <div class="spec-block"><h3>What the robot must do</h3><p>Reconfigure base yaw, arm links, and shade orientation via pointer contacts until settled head pose meets the 30 mm / 15° criterion.</p></div>
-    <div class="spec-block"><h3>What changes in the new scene</h3><p>Instruction and test environments share the 5-hinge mechanism and initial pose while swapping room/lamp finishes; advanced cases also vary the lamp&#x27;s initial pose across test cases.</p></div>
-    <div class="spec-block"><h3>How it is graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Settled head height within 30 mm and 3D beam angle within 15° of target (joint redundancy allowed). Progress is the evaluator&#x27;s continuous proximity score.</p></div>
+    <div class="spec-block"><h3>What changes between instruction and test scenes</h3><p>Instruction and test environments share the 5-hinge mechanism and initial pose while swapping room/lamp finishes; advanced cases also vary the lamp&#x27;s initial pose across test cases.</p></div>
+    <div class="spec-block"><h3>How rollouts are graded (<a href="../../benchmark/#taxonomy">Success &amp; Progress</a>)</h3><p>Settled head height within 30 mm and 3D beam angle within 15° of target (joint redundancy allowed). Progress is the evaluator&#x27;s continuous proximity score.</p></div>
     <div class="spec-block"><h3>What is held out · HE · HM</h3><p>Full-mechanism held-out missions reserve head heights in [975, 1025] mm (all beam directions) with a 35 mm guard band excluding training goals from [940, 1060] mm, paired with new initial poses. <a href="../../benchmark/#splits">Split rules →</a></p></div>
   </div>
   
@@ -85,7 +85,7 @@
 
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
-  <h2 id="scores-heading">Policy performance on Desk Lamp Advanced.</h2>
+  <h2 id="scores-heading">Baseline policy scores on Desk Lamp Advanced.</h2>
   <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>
