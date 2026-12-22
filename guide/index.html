@@ -20,16 +20,16 @@
 <meta name="twitter:title" content="Quickstart &amp; Data · RoboVIF">
 <meta name="twitter:description" content="Minimal RoboVIF quickstart, LeRobot v3.0 loader snippet, and all 22 Hugging Face dataset repositories.">
 <meta name="twitter:image" content="https://robovif.github.io/og-card.png">
-<link rel="icon" href="../favicon.ico?v=v2-20261222h" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="../mark.svg?v=v2-20261222h">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=v2-20261222h">
-<link rel="stylesheet" href="../style.css?v=v2-20261222h">
-<script src="../site.js?v=v2-20261222h" defer></script>
+<link rel="icon" href="../favicon.ico?v=v2-20261222i" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../mark.svg?v=v2-20261222i">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=v2-20261222i">
+<link rel="stylesheet" href="../style.css?v=v2-20261222i">
+<script src="../site.js?v=v2-20261222i" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222h" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222i" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary"><a href="../">Overview</a><a href="../families/">Families (22)</a><a href="../benchmark/">Benchmark</a><a href="../guide/" aria-current="page">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
@@ -62,7 +62,7 @@ robovif-eval --policy examples.random_policy:RandomPolicy \
   --cases 1 --rollout-seeds 0 --allow-generated \
   --out results/random_touch_object
 
-# Full 22-family evaluation (--quick runs 10 cases per split)
+# Quick 22-family check (--quick: 10 cases each of heldout_scene &amp; heldout_mission, 1 rollout seed)
 robovif-eval --policy examples.adapters.custom_policy_adapter:CustomAdapterPolicy \
   --all-families --quick --allow-generated --out results/custom_all</code></pre></div>
       <p class="note" style="margin-top:10px">Note: CPU OSMesa video-instruction rendering plus rollout takes several minutes per counterfactual sibling; pass <code>--condition text</code> for a faster wiring check or <code>--instruction-cache-dir</code> to cache rendered videos.</p>
@@ -72,8 +72,8 @@ robovif-eval --policy examples.adapters.custom_policy_adapter:CustomAdapterPolic
 
 <section id="datasets" class="wrap chapter no-border" aria-labelledby="data-h">
   <p class="eyebrow">02 / Training Datasets (LeRobot v3.0)</p>
-  <h2 id="data-h">22 Hugging Face repositories (39,252 episodes, 63.27 GB).</h2>
-  <p class="note" style="margin-top:6px">Hosted under <a href="https://huggingface.co/robovif">huggingface.co/robovif ↗</a> in the <a href="https://huggingface.co/collections/robovif/robovif-v10-full-22-family-dataset-suite-6b1ae87f20c3feec016cd99a">Full Suite (22 families) ↗</a> collection. Each repository provides ~1,800 oracle episodes (roughly half with perturbations and oracle recoveries) paired with clean 224 × 224 video instructions and ordinary-language captions.</p>
+  <h2 id="data-h">22 Hugging Face repositories (39,252 valid training episodes; 40,501 total, 63.27 GB).</h2>
+  <p class="note" style="margin-top:6px">Hosted under <a href="https://huggingface.co/robovif">huggingface.co/robovif ↗</a> in the <a href="https://huggingface.co/collections/robovif/robovif-v10-full-22-family-dataset-suite-6b1ae87f20c3feec016cd99a">Full Suite (22 families) ↗</a> collection. Each repository provides 1,650–1,800 training episodes (plus offline validation splits in 14 repos)—roughly half with perturbations and oracle recoveries—paired with clean 224 × 224 video instructions and ordinary-language captions.</p>
   <p class="note" style="margin-top:8px">Hugging Face hosts standard video + ordinary language demonstrations; code recipes for generating additional instruction formats (goal images, technical language, schematics, pointers, multimodal) live in <a href="https://github.com/robovif/robovif/blob/main/docs/instruction_formats.md">docs/instruction_formats.md ↗</a>.</p>
   <div class="code-wrap"><button class="copy-btn" type="button" aria-label="Copy install command">Copy install command</button><pre tabindex="0"><code># Optional CPU-only PyTorch wheel index: --extra-index-url https://download.pytorch.org/whl/cpu
 pip install &quot;lerobot==0.4.4&quot; huggingface-hub av</code></pre></div>
@@ -115,7 +115,7 @@ print(len(ds), tuple(sample[&quot;observation.images.front&quot;].shape), clip_p
 
 </main>
 <footer class="wrap">
-  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222h" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../"><img src="../mark.svg?v=v2-20261222i" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../families/">22 Families</a>
     <a href="../benchmark/#taxonomy">Design &amp; Protocol</a>

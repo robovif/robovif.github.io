@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Desk Lamp Advanced (Result): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.">
+<meta name="description" content="Desk Lamp Advanced (Result): paired scripted recordings, task rules, and RoboVIF paper benchmark results.">
 <meta name="referrer" content="no-referrer">
 <title>Desk Lamp Advanced · RoboVIF</title>
 <link rel="canonical" href="https://robovif.github.io/families/desk-lamp-advanced/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RoboVIF">
 <meta property="og:title" content="Desk Lamp Advanced · RoboVIF">
-<meta property="og:description" content="Desk Lamp Advanced (Result): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.">
+<meta property="og:description" content="Desk Lamp Advanced (Result): paired scripted recordings, task rules, and RoboVIF paper benchmark results.">
 <meta property="og:url" content="https://robovif.github.io/families/desk-lamp-advanced/">
 <meta property="og:image" content="https://robovif.github.io/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -18,18 +18,18 @@
 <meta property="og:image:alt" content="RoboVIF: Do Robots Follow What They Are Shown? — 22 Manipulation Families">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Desk Lamp Advanced · RoboVIF">
-<meta name="twitter:description" content="Desk Lamp Advanced (Result): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.">
+<meta name="twitter:description" content="Desk Lamp Advanced (Result): paired scripted recordings, task rules, and RoboVIF paper benchmark results.">
 <meta name="twitter:image" content="https://robovif.github.io/og-card.png">
-<link rel="icon" href="../../favicon.ico?v=v2-20261222h" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="../../mark.svg?v=v2-20261222h">
-<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=v2-20261222h">
-<link rel="stylesheet" href="../../style.css?v=v2-20261222h">
-<script src="../../site.js?v=v2-20261222h" defer></script>
+<link rel="icon" href="../../favicon.ico?v=v2-20261222i" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../../mark.svg?v=v2-20261222i">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=v2-20261222i">
+<link rel="stylesheet" href="../../style.css?v=v2-20261222i">
+<script src="../../site.js?v=v2-20261222i" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222h" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222i" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
@@ -46,7 +46,7 @@
   <div class="variant-switch" aria-label="Families in Desk Lamp"><a href="../desk-lamp-basic/">Desk Lamp Basic</a><a href="../desk-lamp-advanced/" aria-current="page">Desk Lamp Advanced</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>desk_lamp/advanced</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">1,344 steps (67 s) · 3 instructions/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">1,344 steps (67.2 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Contact pointer (rotation and tool inert)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/desk_lamp-advanced">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,800 eps · 0.26 GB)</span></div></div>
   </div>
@@ -55,17 +55,17 @@
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
     <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
-    <p>Representative 5-hinge desk lamp example: staged arm reconfiguration and head aiming across distinct visual finish schemes. Both clips are 640 × 512 scripted oracle simulations.</p>
+    <p>Representative 5-hinge desk lamp example: staged arm reconfiguration and head aiming across distinct visual finish schemes. Both clips are scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="desk-lamp-advanced" data-label="Desk Lamp Advanced" data-autoplay="true">
     <div class="pair">
       <figure>
         <figcaption>Instruction video <small>Different scene · 1.5×</small></figcaption>
-        <video autoplay muted loop playsinline preload="metadata" poster="../../media/lamp_hard-inst-poster.jpg" src="../../media/lamp_hard-inst.mp4" aria-label="Desk Lamp Advanced instruction video"></video>
+        <video muted playsinline preload="metadata" poster="../../media/lamp_hard-inst-poster.jpg" src="../../media/lamp_hard-inst.mp4" aria-label="Desk Lamp Advanced instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 1.5×</small></figcaption>
-        <video autoplay muted loop playsinline preload="metadata" poster="../../media/lamp_hard-exec-poster.jpg" src="../../media/lamp_hard-exec.mp4" aria-label="Desk Lamp Advanced robot execution in test scene"></video>
+        <video muted playsinline preload="metadata" poster="../../media/lamp_hard-exec-poster.jpg" src="../../media/lamp_hard-exec.mp4" aria-label="Desk Lamp Advanced robot execution in test scene"></video>
       </figure>
     </div>
   </div>
@@ -86,7 +86,7 @@
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
   <h2 id="scores-heading">Baseline policy scores on Desk Lamp Advanced.</h2>
-  <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
+  <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across held-out environments (HE), held-out missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -108,7 +108,7 @@
       </thead>
       <tbody>
         <tr>
-          <td class="sticky-col"><strong>Unseen scene (HE)</strong></td>
+          <td class="sticky-col"><strong>Held-out Environment (HE)</strong></td>
           <td class="num"><span class="sr">17.3</span><span class="pg">(32.0)</span></td><td class="num"><span class="sr">5.8</span><span class="pg">(20.8)</span></td>
           <td class="num"><span class="sr">6.3</span><span class="pg">(19.3)</span></td><td class="num"><span class="sr">3.6</span><span class="pg">(10.2)</span></td>
           <td class="num"><span class="sr">8.3</span><span class="pg">(12.1)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(2.9)</span></td>
@@ -116,7 +116,7 @@
           <td class="num">—</td><td class="num">—</td>
         </tr>
         <tr>
-          <td class="sticky-col"><strong>Unseen mission (HM)</strong></td>
+          <td class="sticky-col"><strong>Held-out Mission (HM)</strong></td>
           <td class="num"><span class="sr">1.1</span><span class="pg">(17.3)</span></td><td class="num"><span class="sr">0.7</span><span class="pg">(14.3)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(10.7)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(7.2)</span></td>
           <td class="num"><span class="sr">3.3</span><span class="pg">(13.3)</span></td><td class="num"><span class="sr">0.0</span><span class="pg">(1.8)</span></td>
@@ -136,7 +136,7 @@
 
 </main>
 <footer class="wrap">
-  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222h" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222i" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../../families/">22 Families</a>
     <a href="../../benchmark/#taxonomy">Design &amp; Protocol</a>

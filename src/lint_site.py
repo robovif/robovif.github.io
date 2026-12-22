@@ -195,6 +195,7 @@ class _PageAuditor(HTMLParser):
             "data-exec-src",
             "data-inst-poster",
             "data-exec-poster",
+            "data-full-src",
         ):
             if url_attr in attr_map:
                 self._check_url(attr_map[url_attr], url_attr, allow_site_canonical=allow_canonical)

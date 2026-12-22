@@ -99,7 +99,7 @@ pre code{background:none;padding:0;color:inherit;font-size:inherit}
 /* Uniform 5:4 HD Media */
 img{max-width:100%}
 video,figure img,.fam-thumb img{display:block;width:100%;height:auto;background:#182a27;border-radius:6px;object-fit:cover;aspect-ratio:5/4}
-.hero-mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:940px;margin:0 auto}
+.hero-mosaic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:1020px;margin:0 auto}
 .hero-tile{display:block;border-radius:5px;overflow:hidden;background:#182a27;aspect-ratio:5/4;transition:transform 160ms ease,box-shadow 160ms ease}
 .hero-tile:hover,.hero-tile:focus-visible{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,28,25,.16)}
 .hero-tile video{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;aspect-ratio:auto}

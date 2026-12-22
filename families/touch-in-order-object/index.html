@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Touch in Order Object (Process): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.">
+<meta name="description" content="Touch in Order Object (Process): paired scripted recordings, task rules, and RoboVIF paper benchmark results.">
 <meta name="referrer" content="no-referrer">
 <title>Touch in Order Object · RoboVIF</title>
 <link rel="canonical" href="https://robovif.github.io/families/touch-in-order-object/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RoboVIF">
 <meta property="og:title" content="Touch in Order Object · RoboVIF">
-<meta property="og:description" content="Touch in Order Object (Process): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.">
+<meta property="og:description" content="Touch in Order Object (Process): paired scripted recordings, task rules, and RoboVIF paper benchmark results.">
 <meta property="og:url" content="https://robovif.github.io/families/touch-in-order-object/">
 <meta property="og:image" content="https://robovif.github.io/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -18,18 +18,18 @@
 <meta property="og:image:alt" content="RoboVIF: Do Robots Follow What They Are Shown? — 22 Manipulation Families">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Touch in Order Object · RoboVIF">
-<meta name="twitter:description" content="Touch in Order Object (Process): paired 640x512 scripted recordings, task rules, and RoboVIF paper benchmark results.">
+<meta name="twitter:description" content="Touch in Order Object (Process): paired scripted recordings, task rules, and RoboVIF paper benchmark results.">
 <meta name="twitter:image" content="https://robovif.github.io/og-card.png">
-<link rel="icon" href="../../favicon.ico?v=v2-20261222h" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="../../mark.svg?v=v2-20261222h">
-<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=v2-20261222h">
-<link rel="stylesheet" href="../../style.css?v=v2-20261222h">
-<script src="../../site.js?v=v2-20261222h" defer></script>
+<link rel="icon" href="../../favicon.ico?v=v2-20261222i" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../../mark.svg?v=v2-20261222i">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=v2-20261222i">
+<link rel="stylesheet" href="../../style.css?v=v2-20261222i">
+<script src="../../site.js?v=v2-20261222i" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222h" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222i" width="34" height="34" alt="">RoboVIF</a>
   <nav aria-label="Primary"><a href="../../">Overview</a><a href="../../families/" aria-current="page">Families (22)</a><a href="../../benchmark/">Benchmark</a><a href="../../guide/">Quickstart &amp; Data</a></nav>
   <a class="github" href="https://github.com/robovif/robovif">GitHub ↗</a>
 </header>
@@ -46,7 +46,7 @@
   <div class="variant-switch" aria-label="Families in Touch in Order"><a href="../touch-in-order-spatial/">Touch in Order Spatial</a><a href="../touch-in-order-object/" aria-current="page">Touch in Order Object</a></div>
   <div class="meta-grid">
     <div><div class="meta-k">Family key</div><div class="meta-v"><code>touch_in_order/object</code></div></div>
-    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">884 steps (44 s) · 3 instructions/case</div></div>
+    <div><div class="meta-k"><a href="../../benchmark/#taxonomy">Step limit &amp; instructions</a></div><div class="meta-v">884 steps (44.2 s) · 3 instructions/case</div></div>
     <div><div class="meta-k">End-effector</div><div class="meta-v" style="font-weight:400">Parallel-jaw gripper (closed; tool channel inert)</div></div>
     <div><div class="meta-k">Training dataset</div><div class="meta-v"><a href="https://huggingface.co/datasets/robovif/touch_in_order-object">Hugging Face ↗</a> <span style="font-weight:400;color:var(--muted)">(1,793 eps · 2.30 GB)</span></div></div>
   </div>
@@ -55,17 +55,17 @@
 <section class="wrap chapter" aria-labelledby="media-heading">
   <div class="intro">
     <div><p class="eyebrow">Paired Instruction &amp; Execution</p><h2 id="media-heading">Instruction video vs. test-scene execution.</h2></div>
-    <p>Held-out environment example: the instruction video and test execution press the same four toys in order (ladybug → penguin → duck → frog) among eight toys across rearranged positions. Both clips are 640 × 512 scripted oracle simulations.</p>
+    <p>Held-out environment example: the instruction video and test execution press the same four toys in order (ladybug → penguin → duck → frog) among eight toys across rearranged positions. Both clips are scripted oracle simulations.</p>
   </div>
   <div class="player" data-pair="touch-in-order-object" data-label="Touch in Order Object" data-autoplay="true">
     <div class="pair">
       <figure>
         <figcaption>Instruction video <small>Different scene · 2×</small></figcaption>
-        <video autoplay muted loop playsinline preload="metadata" poster="../../media/touch_object-inst-poster.jpg" src="../../media/touch_object-inst.mp4" aria-label="Touch in Order Object instruction video"></video>
+        <video muted playsinline preload="metadata" poster="../../media/touch_object-inst-poster.jpg?v=20261222r2" src="../../media/touch_object-inst.mp4?v=20261222r2" aria-label="Touch in Order Object instruction video"></video>
       </figure>
       <figure>
         <figcaption>Robot execution <small>Test scene · 2×</small></figcaption>
-        <video autoplay muted loop playsinline preload="metadata" poster="../../media/touch_object-exec-poster.jpg" src="../../media/touch_object-exec.mp4" aria-label="Touch in Order Object robot execution in test scene"></video>
+        <video muted playsinline preload="metadata" poster="../../media/touch_object-exec-poster.jpg?v=20261222r2" src="../../media/touch_object-exec.mp4?v=20261222r2" aria-label="Touch in Order Object robot execution in test scene"></video>
       </figure>
     </div>
   </div>
@@ -86,7 +86,7 @@
 <section class="wrap chapter no-border" aria-labelledby="scores-heading">
   <p class="eyebrow">Baseline Results</p>
   <h2 id="scores-heading">Baseline policy scores on Touch in Order Object.</h2>
-  <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across unseen scenes (HE), unseen missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
+  <p class="note" style="margin-top:8px">0–100 scale, shown as <span class="sr">Success</span> <span class="pg">(Progress)</span> across held-out environments (HE), held-out missions (HM), and unseen combinations (UC). See <a href="../../benchmark/#taxonomy">design &amp; scoring</a>, <a href="../../benchmark/#results">all 22-family tables</a>, or <a href="../../guide/#quickstart">Quickstart &amp; Data</a>.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -108,7 +108,7 @@
       </thead>
       <tbody>
         <tr>
-          <td class="sticky-col"><strong>Unseen scene (HE)</strong></td>
+          <td class="sticky-col"><strong>Held-out Environment (HE)</strong></td>
           <td class="num"><span class="sr">65.3</span><span class="pg">(82.4)</span></td><td class="num"><span class="sr">100.0</span><span class="pg">(100.0)</span></td>
           <td class="num"><span class="sr">2.0</span><span class="pg">(5.5)</span></td><td class="num"><span class="sr">100.0</span><span class="pg">(100.0)</span></td>
           <td class="num"><span class="sr">85.3</span><span class="pg">(91.2)</span></td><td class="num"><span class="sr">96.7</span><span class="pg">(98.3)</span></td>
@@ -116,7 +116,7 @@
           <td class="num">—</td><td class="num">—</td>
         </tr>
         <tr>
-          <td class="sticky-col"><strong>Unseen mission (HM)</strong></td>
+          <td class="sticky-col"><strong>Held-out Mission (HM)</strong></td>
           <td class="num"><span class="sr">46.0</span><span class="pg">(66.1)</span></td><td class="num"><span class="sr">14.0</span><span class="pg">(41.9)</span></td>
           <td class="num"><span class="sr">0.0</span><span class="pg">(5.8)</span></td><td class="num"><span class="sr">19.3</span><span class="pg">(43.3)</span></td>
           <td class="num"><span class="sr">80.0</span><span class="pg">(88.6)</span></td><td class="num"><span class="sr">58.3</span><span class="pg">(70.3)</span></td>
@@ -136,7 +136,7 @@
 
 </main>
 <footer class="wrap">
-  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222h" width="34" height="34" alt="">RoboVIF</a>
+  <a class="logo" href="../../"><img src="../../mark.svg?v=v2-20261222i" width="34" height="34" alt="">RoboVIF</a>
   <div class="foot-links">
     <a href="../../families/">22 Families</a>
     <a href="../../benchmark/#taxonomy">Design &amp; Protocol</a>

@@ -176,17 +176,31 @@ function createSyncedVideoLoop(container, videos, options) {
     const dt = Math.min(0.25, Math.max(0, (now - lastTickMs) / 1000))
     lastTickMs = now
 
-    const anyAdvancing = videos.some(
-      v => v.readyState >= 2 && !v.paused && !v.seeking && Number.isFinite(v.duration) && v.duration > 0
-    )
-    if (anyAdvancing) {
+    const readyNorms = []
+    videos.forEach(v => {
+      if (v.readyState >= 2 && !v.paused && !v.seeking && Number.isFinite(v.duration) && v.duration > 0) {
+        readyNorms.push(v.currentTime / v.duration)
+      }
+    })
+    if (readyNorms.length) {
+      readyNorms.sort((a, b) => a - b)
+      const medianNorm = readyNorms[Math.floor(readyNorms.length / 2)]
+      const allEndedOrNear = videos.every(
+        v => !Number.isFinite(v.duration) || v.duration <= 0 || v.ended || v.currentTime / v.duration >= 0.992
+      )
+      if (allEndedOrNear || medianNorm >= 0.992) {
+        restartCycle(now)
+        rafId = requestAnimationFrame(tick)
+        return
+      }
+      cycleElapsed = medianNorm * targetLoopSec
+    } else {
       cycleElapsed += dt
-    }
-
-    if (cycleElapsed >= targetLoopSec) {
-      restartCycle(now)
-      rafId = requestAnimationFrame(tick)
-      return
+      if (cycleElapsed >= targetLoopSec) {
+        restartCycle(now)
+        rafId = requestAnimationFrame(tick)
+        return
+      }
     }
 
     const phase = currentPhase()
@@ -194,7 +208,7 @@ function createSyncedVideoLoop(container, videos, options) {
       if (video.readyState < 2 || !applyRate(video)) return
       if (video.seeking) return
       const norm = video.currentTime / video.duration
-      if (video.readyState >= 3 && phase < 0.95 && Math.abs(norm - phase) > 0.045 && now - lastResyncMs[idx] > 1500) {
+      if (video.readyState >= 3 && phase < 0.92 && Math.abs(norm - phase) > 0.06 && now - lastResyncMs[idx] > 2500) {
         alignVideoToPhase(video, phase, true)
         lastResyncMs[idx] = now
       }
@@ -243,7 +257,7 @@ function createSyncedVideoLoop(container, videos, options) {
   motion.addEventListener('change', sync)
 }
 
-/* 1. Homepage 12-tile (4×3) synchronized 8.0s autoplaying video mosaic */
+/* 1. Homepage 15-tile (5×3) synchronized 8.0s autoplaying video mosaic */
 function initReel() {
   const mosaic = $('.hero-mosaic')
   if (!mosaic) return
@@ -770,7 +784,7 @@ function initFamilyFilters(onFilterChange) {
   restore()
 }
 
-/* 6. Accessible split tabs (Benchmark 22-family table) */
+/* 8. Accessible split tabs (Benchmark 22-family table) */
 function initTabs() {
   all('[data-tabs]').forEach(container => {
     const tabs = all('[role="tab"]', container)
@@ -806,7 +820,7 @@ function initTabs() {
   })
 }
 
-/* 7. Copy code buttons */
+/* 9. Copy code buttons */
 function initCopyButtons() {
   all('.copy-btn').forEach(btn => {
     let timer = null
